@@ -87,6 +87,26 @@ side, rerun `build_runner`, and commit the result.
 On Windows, enable hardware acceleration if the emulator is slow: *Windows
 Features* → **Windows Hypervisor Platform**.
 
+**Troubleshooting: antivirus HTTPS scanning (Norton, Avast, AVG, Kaspersky...).**
+These products re-sign HTTPS traffic with their own root certificate. Symptoms:
+Gradle fails with `PKIX path building failed`, and on the emulator the map is
+blank while the log shows `CERTIFICATE_VERIFY_FAILED` for tiles.
+- *Best fix:* turn off the antivirus's HTTPS / encrypted-connection scanning
+  (in Norton: Web Shield settings → HTTPS scanning), or exclude
+  `java.exe` and `qemu-system-x86_64.exe`.
+- *Gradle-only workaround:* copy the JDK's `lib/security/cacerts`, add the
+  antivirus root with `keytool -importcert`, and point Gradle at it in your
+  **user** `~/.gradle/gradle.properties` (never the repo):
+  `systemProp.javax.net.ssl.trustStore=...` and
+  `systemProp.javax.net.ssl.trustStorePassword=changeit`.
+- Android apps don't trust user-installed CAs, so map tiles on the emulator
+  need the antivirus setting changed. Real phones are unaffected.
+
+> Before release, move off the public OpenStreetMap tile servers. Their
+> [usage policy](https://operations.osmfoundation.org/policies/tiles) doesn't
+> allow app traffic at scale. Use a hosted tile provider (MapTiler, Stadia,
+> Thunderforest...) by changing `urlTemplate` in `scan_screen.dart`.
+
 **iOS (macOS only):** install Xcode, run `open -a Simulator`, then
 `flutter run`. Fake location via *Features → Location* (try *City Run* for
 Drive Mode).
