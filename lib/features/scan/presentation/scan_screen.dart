@@ -1,3 +1,4 @@
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
@@ -40,6 +41,7 @@ class ScanScreen extends ConsumerStatefulWidget {
 class _ScanScreenState extends ConsumerState<ScanScreen> {
   final _map = MapController();
   final _sheet = DraggableScrollableController();
+  late final _sheetChanges = _FrameSafeListenable(_sheet);
 
   /// True once the user pans/zooms away from the last scanned area.
   bool _moved = false;
@@ -55,6 +57,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   @override
   void dispose() {
     _map.dispose();
+    _sheetChanges.dispose();
     _sheet.dispose();
     super.dispose();
   }
@@ -69,7 +72,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     return EdgeInsets.fromLTRB(28, top + 84, 28, _kPeekHeight + 24);
   }
 
-  void _fitArea(ScanArea area) {
+  CameraFit _cameraFitFor(ScanArea area) {
     final b = switch (area) {
       RadiusArea(:final center, :final radiusMiles) => GeoBounds.around(
         center,
@@ -77,12 +80,26 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       ),
       BoundsArea(:final bounds) => bounds,
     };
-    _map.fitCamera(
-      CameraFit.bounds(
-        bounds: LatLngBounds(LatLng(b.south, b.west), LatLng(b.north, b.east)),
-        padding: _cameraPadding,
-      ),
+    return CameraFit.bounds(
+      bounds: LatLngBounds(LatLng(b.south, b.west), LatLng(b.north, b.east)),
+      padding: _cameraPadding,
     );
+  }
+
+  /// Fitting into a zero-sized map yields a degenerate camera (no tiles,
+  /// everything in one cluster). On a cold start the map can report ready
+  /// before layout, so wait for a real size before fitting.
+  void _fitArea(ScanArea area) {
+    final size = _map.camera.nonRotatedSize;
+    if (size.width <= 0 ||
+        size.height <= 0 ||
+        size == MapCamera.kImpossibleSize) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _fitArea(area);
+      });
+      return;
+    }
+    _map.fitCamera(_cameraFitFor(area));
   }
 
   GeoBounds _visibleBounds() {
@@ -103,20 +120,21 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   // ---------------------------------------------------------------------------
   // Actions
 
+  /// The area the map opens on: the previous scan, else a radius around the
+  /// user (or the default metro). Applied via `initialCameraFit`, which
+  /// flutter_map defers until the map has a real size.
+  late final ScanArea _initialArea =
+      ref.read(scanControllerProvider).area ??
+      ScanArea.radius(
+        center: ref.read(lastKnownLocationProvider) ?? kDefaultCenter,
+        radiusMiles: ref.read(scanControllerProvider).radiusMiles,
+      );
+
   Future<void> _onMapReady() async {
-    final controller = ref.read(scanControllerProvider.notifier);
-    final state = ref.read(scanControllerProvider);
-    if (state.area != null) {
-      _fitArea(state.area!);
-      return;
-    }
-    final center = ref.read(lastKnownLocationProvider) ?? kDefaultCenter;
-    final area = ScanArea.radius(
-      center: center,
-      radiusMiles: state.radiusMiles,
-    );
-    _fitArea(area);
-    await controller.scanRadius(center);
+    if (ref.read(scanControllerProvider).area != null) return;
+    await ref
+        .read(scanControllerProvider.notifier)
+        .scanRadius(_initialArea.center);
 
     // If permission was already granted, quietly upgrade to the real location.
     final location = ref.read(locationServiceProvider);
@@ -262,6 +280,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 ),
                 _FloatingControls(
                   sheet: _sheet,
+                  sheetChanges: _sheetChanges,
                   peekFraction: peek,
                   maxHeight: constraints.maxHeight,
                   locating: _locating,
@@ -320,8 +339,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     return FlutterMap(
       mapController: _map,
       options: MapOptions(
-        initialCenter: _ll(userLoc ?? kDefaultCenter),
+        initialCenter: _ll(_initialArea.center),
         initialZoom: 12,
+        initialCameraFit: _cameraFitFor(_initialArea),
         minZoom: 4,
         maxZoom: 18,
         backgroundColor: p.isDark
@@ -665,6 +685,7 @@ class _ScanThisAreaPill extends StatelessWidget {
 class _FloatingControls extends StatelessWidget {
   const _FloatingControls({
     required this.sheet,
+    required this.sheetChanges,
     required this.peekFraction,
     required this.maxHeight,
     required this.locating,
@@ -674,6 +695,9 @@ class _FloatingControls extends StatelessWidget {
   });
 
   final DraggableScrollableController sheet;
+
+  /// [sheet] changes, made safe to rebuild from (see [_FrameSafeListenable]).
+  final Listenable sheetChanges;
   final double peekFraction;
   final double maxHeight;
   final bool locating;
@@ -684,7 +708,7 @@ class _FloatingControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: sheet,
+      animation: sheetChanges,
       builder: (context, child) {
         final size = sheet.isAttached ? sheet.size : peekFraction;
         final bottom = size * maxHeight + AppSpacing.md;
@@ -839,5 +863,43 @@ class _Attribution extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Forwards [source] notifications, deferring any that arrive while the
+/// framework is building or laying out to the end of the frame.
+///
+/// The sheet's controller notifies synchronously when its min size changes
+/// during layout (e.g. the first real screen height on a cold start).
+/// Rebuilding a listening sibling at that moment throws "markNeedsBuild()
+/// called during build".
+class _FrameSafeListenable extends ChangeNotifier {
+  _FrameSafeListenable(this._source) {
+    _source.addListener(_onSourceChanged);
+  }
+
+  final Listenable _source;
+  bool _scheduled = false;
+  bool _disposed = false;
+
+  void _onSourceChanged() {
+    final phase = SchedulerBinding.instance.schedulerPhase;
+    if (phase != SchedulerPhase.persistentCallbacks) {
+      notifyListeners();
+      return;
+    }
+    if (_scheduled) return;
+    _scheduled = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _scheduled = false;
+      if (!_disposed) notifyListeners();
+    });
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _source.removeListener(_onSourceChanged);
+    super.dispose();
   }
 }
