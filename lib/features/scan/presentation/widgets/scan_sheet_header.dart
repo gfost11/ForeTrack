@@ -55,7 +55,8 @@ class _ScanSheetHeaderState extends State<ScanSheetHeader> {
     final p = context.palette;
     final t = Theme.of(context).textTheme;
     final s = widget.state;
-    final loading = s.status == ScanStatus.loading || s.status == ScanStatus.idle;
+    final loading =
+        s.status == ScanStatus.loading || s.status == ScanStatus.idle;
     final count = s.results.length;
     final index = _dragIndex ?? _currentIndex.toDouble();
     final radius = kRadiusStops[index.round()];

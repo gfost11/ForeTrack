@@ -89,7 +89,9 @@ class AppFilterChip extends StatelessWidget {
                       label,
                       style: text.copyWith(
                         color: selected ? p.textPrimary : p.textSecondary,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                       ),
                     ),
                   ],
@@ -162,9 +164,8 @@ class RemovableChip extends StatelessWidget {
                     ],
                     Text(
                       label,
-                      style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                        color: p.textPrimary,
-                      ),
+                      style: Theme.of(context).textTheme.labelMedium!
+                          .copyWith(color: p.textPrimary),
                     ),
                     const SizedBox(width: 4),
                     Icon(AppIcons.close, size: 14, color: p.textSecondary),

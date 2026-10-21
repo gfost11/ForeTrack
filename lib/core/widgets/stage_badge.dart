@@ -25,7 +25,9 @@ class StageBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final pin = palette.stagePin(stage);
-    final fg = onImage ? const Color(0xFF0B0F14) : palette.stageForeground(stage);
+    final fg = onImage
+        ? const Color(0xFF0B0F14)
+        : palette.stageForeground(stage);
     final bg = onImage ? pin : palette.stageBackground(stage);
 
     return Semantics(
@@ -36,10 +38,7 @@ class StageBadge extends StatelessWidget {
           horizontal: AppSpacing.sm + 2,
           vertical: AppSpacing.xs,
         ),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: AppRadius.chipAll,
-        ),
+        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.chipAll),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -53,10 +52,8 @@ class StageBadge extends StatelessWidget {
             ],
             Text(
               compact ? stage.shortLabel : stage.label,
-              style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                color: fg,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.labelSmall!
+                  .copyWith(color: fg, fontWeight: FontWeight.w700),
             ),
           ],
         ),

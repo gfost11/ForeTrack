@@ -148,10 +148,12 @@ class MockPropertyRepository
     // 1. A new filing.
     final anchor = pool[_random.nextInt(pool.length)];
     _generated++;
-    final value = ((anchor.estimatedValue * (0.85 + _random.nextDouble() * 0.3)) / 1000)
+    final value =
+        ((anchor.estimatedValue * (0.85 + _random.nextDouble() * 0.3)) / 1000)
             .round() *
         1000;
-    final equity = (value * (0.15 + _random.nextDouble() * 0.4) / 500).round() * 500;
+    final equity =
+        (value * (0.15 + _random.nextDouble() * 0.4) / 500).round() * 500;
     final fresh = anchor.copyWith(
       id: 'new-${now.millisecondsSinceEpoch}-$_generated',
       address: anchor.address.copyWith(
@@ -188,7 +190,9 @@ class MockPropertyRepository
       final p = auctions[_random.nextInt(auctions.length)];
       final Property updated;
       if (_random.nextBool()) {
-        final moved = p.auctionDate!.add(Duration(days: 7 * (1 + _random.nextInt(3))));
+        final moved = p.auctionDate!.add(
+          Duration(days: 7 * (1 + _random.nextInt(3))),
+        );
         updated = p.copyWith(
           auctionDate: moved,
           lastUpdated: now,

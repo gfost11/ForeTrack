@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -151,7 +152,9 @@ abstract final class AppTheme {
           foregroundColor: p.textPrimary,
           minimumSize: const Size(kMinTapTarget, 52),
           side: BorderSide(color: p.border),
-          textStyle: textTheme.labelLarge!.copyWith(fontWeight: FontWeight.w600),
+          textStyle: textTheme.labelLarge!.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.chipAll),
         ),
       ),
@@ -159,7 +162,9 @@ abstract final class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: p.accent,
           minimumSize: const Size(kMinTapTarget, kMinTapTarget),
-          textStyle: textTheme.labelLarge!.copyWith(fontWeight: FontWeight.w600),
+          textStyle: textTheme.labelLarge!.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.chipAll),
         ),
       ),
@@ -180,7 +185,8 @@ abstract final class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? p.onAccent : p.textSecondary,
+          (s) =>
+              s.contains(WidgetState.selected) ? p.onAccent : p.textSecondary,
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? p.accent : p.elevated,
@@ -191,7 +197,8 @@ abstract final class AppTheme {
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? p.accent : Colors.transparent,
+          (s) =>
+              s.contains(WidgetState.selected) ? p.accent : Colors.transparent,
         ),
         checkColor: WidgetStatePropertyAll(p.onAccent),
         side: BorderSide(color: p.textSecondary, width: 1.5),
@@ -229,8 +236,12 @@ abstract final class AppTheme {
         iconColor: p.textSecondary,
         textColor: p.textPrimary,
         minVerticalPadding: AppSpacing.md,
-        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
-        titleTextStyle: textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.gutter,
+        ),
+        titleTextStyle: textTheme.bodyLarge!.copyWith(
+          fontWeight: FontWeight.w500,
+        ),
         subtitleTextStyle: textTheme.bodySmall,
       ),
       tooltipTheme: TooltipThemeData(
@@ -297,8 +308,6 @@ extension AppTextStyles on TextTheme {
       headlineSmall!.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.4);
 
   /// Uppercase micro-label used above stats.
-  TextStyle get overline => labelSmall!.copyWith(
-    letterSpacing: 0.8,
-    fontWeight: FontWeight.w700,
-  );
+  TextStyle get overline =>
+      labelSmall!.copyWith(letterSpacing: 0.8, fontWeight: FontWeight.w700);
 }

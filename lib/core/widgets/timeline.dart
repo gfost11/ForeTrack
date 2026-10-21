@@ -173,7 +173,10 @@ class _TimelineRow extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          Text(entry.date ?? 'Not yet scheduled', style: t.bodySmall),
+                          Text(
+                            entry.date ?? 'Not yet scheduled',
+                            style: t.bodySmall,
+                          ),
                         ],
                       ),
                     ),

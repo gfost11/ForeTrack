@@ -104,16 +104,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     shimmerBase: Color(0xFFE9EDF2),
     shimmerHighlight: Color(0xFFF6F8FA),
     shadow: [
-      BoxShadow(
-        color: Color(0x140B0F14),
-        blurRadius: 24,
-        offset: Offset(0, 8),
-      ),
-      BoxShadow(
-        color: Color(0x0A0B0F14),
-        blurRadius: 4,
-        offset: Offset(0, 1),
-      ),
+      BoxShadow(color: Color(0x140B0F14), blurRadius: 24, offset: Offset(0, 8)),
+      BoxShadow(color: Color(0x0A0B0F14), blurRadius: 4, offset: Offset(0, 1)),
     ],
     isDark: false,
   );
@@ -191,7 +183,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
       accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       shimmerBase: Color.lerp(shimmerBase, other.shimmerBase, t)!,
-      shimmerHighlight: Color.lerp(shimmerHighlight, other.shimmerHighlight, t)!,
+      shimmerHighlight: Color.lerp(
+        shimmerHighlight,
+        other.shimmerHighlight,
+        t,
+      )!,
       shadow: t < 0.5 ? shadow : other.shadow,
       isDark: t < 0.5 ? isDark : other.isDark,
     );
