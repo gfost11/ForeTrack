@@ -98,7 +98,8 @@ class ClusterBubble extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Cluster of ${stages.length} properties: $summary. Tap to zoom in.',
+      label:
+          'Cluster of ${stages.length} properties: $summary. Tap to zoom in.',
       excludeSemantics: true,
       child: CustomPaint(
         painter: _DonutPainter(
@@ -116,10 +117,8 @@ class ClusterBubble extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               '${stages.length}',
-              style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                fontWeight: FontWeight.w800,
-                color: p.textPrimary,
-              ),
+              style: Theme.of(context).textTheme.labelLarge!
+                  .copyWith(fontWeight: FontWeight.w800, color: p.textPrimary),
             ),
           ),
         ),
@@ -179,8 +178,10 @@ class _DonutPainter extends CustomPainter {
   bool shouldRepaint(_DonutPainter old) =>
       old.track != track || !_mapEquals(old.counts, counts);
 
-  static bool _mapEquals(Map<PropertyStage, int> a, Map<PropertyStage, int> b) =>
-      a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
+  static bool _mapEquals(
+    Map<PropertyStage, int> a,
+    Map<PropertyStage, int> b,
+  ) => a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
 }
 
 /// Pulsing "you are here" dot.

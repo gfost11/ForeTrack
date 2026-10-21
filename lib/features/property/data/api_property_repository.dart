@@ -23,7 +23,9 @@ class ApiPropertyRepository implements PropertyRepository {
           baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 15),
-          headers: {'Authorization': ?(apiKey == null ? null : 'Bearer $apiKey')},
+          headers: {
+            'Authorization': ?(apiKey == null ? null : 'Bearer $apiKey'),
+          },
         ),
       ),
     );
@@ -76,10 +78,8 @@ class ApiPropertyRepository implements PropertyRepository {
   }
 
   @override
-  Future<List<Property>> getUpdatesSince(DateTime since) => _list(
-    '/properties/updates',
-    {'since': since.toUtc().toIso8601String()},
-  );
+  Future<List<Property>> getUpdatesSince(DateTime since) =>
+      _list('/properties/updates', {'since': since.toUtc().toIso8601String()});
 
   Future<List<Property>> _list(String path, Map<String, Object?> params) async {
     try {

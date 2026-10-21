@@ -91,7 +91,9 @@ class _FilterSheetState extends State<FilterSheet> {
 
   _AuctionPreset get _activePreset {
     if (_preset != null) return _preset!;
-    if (_f.auctionFrom == null && _f.auctionTo == null) return _AuctionPreset.any;
+    if (_f.auctionFrom == null && _f.auctionTo == null) {
+      return _AuctionPreset.any;
+    }
     for (final p in _AuctionPreset.values) {
       if (p.days != null &&
           _f.auctionFrom == _today &&
@@ -277,9 +279,8 @@ class _FilterSheetState extends State<FilterSheet> {
                       : '${_f.minEquityPercent!.round()}%+',
                   semanticFormatterCallback: (v) =>
                       v == 0 ? 'Any equity' : 'At least ${v.round()} percent',
-                  onChanged: (v) => _update(
-                    _f.copyWith(minEquityPercent: v == 0 ? null : v),
-                  ),
+                  onChanged: (v) =>
+                      _update(_f.copyWith(minEquityPercent: v == 0 ? null : v)),
                 ),
               ),
               _Section(
@@ -330,8 +331,12 @@ class _FilterSheetState extends State<FilterSheet> {
 
   String _priceLabel() {
     if (_f.minPrice == null && _f.maxPrice == null) return 'Any price';
-    final min = _f.minPrice == null ? r'$0' : Formatters.moneyCompact(_f.minPrice);
-    final max = _f.maxPrice == null ? 'No max' : Formatters.moneyCompact(_f.maxPrice);
+    final min = _f.minPrice == null
+        ? r'$0'
+        : Formatters.moneyCompact(_f.minPrice);
+    final max = _f.maxPrice == null
+        ? 'No max'
+        : Formatters.moneyCompact(_f.maxPrice);
     return '$min – $max';
   }
 }
@@ -407,9 +412,8 @@ class _PriceRange extends StatelessWidget {
       _indexOf(minPrice, isMax: false).toDouble(),
       _indexOf(maxPrice, isMax: true).toDouble(),
     );
-    String label(double i) => i == last
-        ? 'No max'
-        : Formatters.moneyCompact(kPriceStops[i.round()]);
+    String label(double i) =>
+        i == last ? 'No max' : Formatters.moneyCompact(kPriceStops[i.round()]);
 
     return RangeSlider(
       values: values,

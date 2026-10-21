@@ -79,10 +79,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     };
     _map.fitCamera(
       CameraFit.bounds(
-        bounds: LatLngBounds(
-          LatLng(b.south, b.west),
-          LatLng(b.north, b.east),
-        ),
+        bounds: LatLngBounds(LatLng(b.south, b.west), LatLng(b.north, b.east)),
         padding: _cameraPadding,
       ),
     );
@@ -114,7 +111,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       return;
     }
     final center = ref.read(lastKnownLocationProvider) ?? kDefaultCenter;
-    final area = ScanArea.radius(center: center, radiusMiles: state.radiusMiles);
+    final area = ScanArea.radius(
+      center: center,
+      radiusMiles: state.radiusMiles,
+    );
     _fitArea(area);
     await controller.scanRadius(center);
 
@@ -169,7 +169,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   Future<void> _scanVisibleArea() async {
     Haptics.light();
     setState(() => _moved = false);
-    await ref.read(scanControllerProvider.notifier).scanBounds(_visibleBounds());
+    await ref
+        .read(scanControllerProvider.notifier)
+        .scanBounds(_visibleBounds());
   }
 
   Future<void> _applyRadius(double miles) async {
@@ -376,7 +378,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
             builder: (context, markers) => ClusterBubble(
               stages: [
                 for (final m in markers)
-                  if (_byId[(m.key as ValueKey<String>?)?.value] case final prop?)
+                  if (_byId[(m.key as ValueKey<String>?)?.value]
+                      case final prop?)
                     prop.stage,
               ],
             ),
@@ -508,7 +511,11 @@ class _TopBar extends StatelessWidget {
       borderRadius: AppRadius.chipAll,
       border: p.isDark ? Border.all(color: p.border) : null,
       boxShadow: const [
-        BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 4)),
+        BoxShadow(
+          color: Color(0x33000000),
+          blurRadius: 16,
+          offset: Offset(0, 4),
+        ),
       ],
     );
 
@@ -535,7 +542,11 @@ class _TopBar extends StatelessWidget {
                       decoration: decoration,
                       child: Row(
                         children: [
-                          Icon(AppIcons.search, size: 20, color: p.textSecondary),
+                          Icon(
+                            AppIcons.search,
+                            size: 20,
+                            color: p.textSecondary,
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
@@ -782,10 +793,7 @@ class _RoundButton extends StatelessWidget {
                           color: accent ? p.onAccent : p.accent,
                         ),
                       )
-                    : Icon(
-                        icon,
-                        color: accent ? p.onAccent : p.textPrimary,
-                      ),
+                    : Icon(icon, color: accent ? p.onAccent : p.textPrimary),
               ),
             ),
           ),

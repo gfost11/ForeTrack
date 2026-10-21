@@ -148,8 +148,7 @@ class OfflineState extends StatelessWidget {
     icon: AppIcons.offline,
     iconColor: context.palette.textSecondary,
     title: 'You\'re offline',
-    message:
-        'Check your connection. Saved properties and notes are still available in your Watchlist.',
+    message: 'Check your connection. Saved properties and notes are still available in your Watchlist.',
     actionLabel: onRetry == null ? null : 'Retry',
     onAction: onRetry,
     compact: compact,

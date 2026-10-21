@@ -34,9 +34,7 @@ class AuctionUrgency extends StatelessWidget {
     final days = Formatters.daysUntil(date, now: now);
     final rel = Formatters.relativeDays(date, now: now);
     final past = days < 0;
-    final color = urgent
-        ? p.danger
-        : (past ? p.textSecondary : p.textPrimary);
+    final color = urgent ? p.danger : (past ? p.textSecondary : p.textPrimary);
     final style =
         (dense
                 ? Theme.of(context).textTheme.labelMedium

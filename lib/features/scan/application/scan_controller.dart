@@ -102,7 +102,10 @@ class ScanController extends _$ScanController {
           radiusMiles,
           filter: filter,
         ),
-        BoundsArea(:final bounds) => repo.searchByBounds(bounds, filter: filter),
+        BoundsArea(:final bounds) => repo.searchByBounds(
+          bounds,
+          filter: filter,
+        ),
       };
       if (request != _request || !ref.mounted) return;
       state = state.copyWith(

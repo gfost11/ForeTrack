@@ -98,10 +98,7 @@ abstract class PropertyFilter with _$PropertyFilter {
         _ => '',
       };
       out.add(
-        ActiveFilter(
-          label,
-          () => copyWith(auctionFrom: null, auctionTo: null),
-        ),
+        ActiveFilter(label, () => copyWith(auctionFrom: null, auctionTo: null)),
       );
     }
     if (minEquityPercent != null) {
@@ -164,11 +161,7 @@ abstract final class PropertyFilterEngine {
     return tokens.every(haystack.contains);
   }
 
-  static bool matches(
-    Property p,
-    PropertyFilter f, {
-    List<String>? tokens,
-  }) {
+  static bool matches(Property p, PropertyFilter f, {List<String>? tokens}) {
     if (!matchesQuery(p, tokens ?? tokenize(f.query))) return false;
 
     final stages = f.stages.isEmpty ? PropertyStage.active : f.stages;
@@ -181,7 +174,8 @@ abstract final class PropertyFilterEngine {
     if (f.minBeds != null && p.beds < f.minBeds!) return false;
     if (f.minBaths != null && p.baths < f.minBaths!) return false;
 
-    if (f.propertyTypes.isNotEmpty && !f.propertyTypes.contains(p.propertyType)) {
+    if (f.propertyTypes.isNotEmpty &&
+        !f.propertyTypes.contains(p.propertyType)) {
       return false;
     }
 
