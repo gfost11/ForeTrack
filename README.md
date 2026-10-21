@@ -1,1 +1,188 @@
 # ForeTrack
+
+Find, track, and analyze foreclosure properties. A mobile-first Flutter app
+(iOS + Android): **see every foreclosure around you in seconds, and never miss
+a new one.**
+
+> **Data disclaimer:** ForeTrack ships with *synthetic sample data*. All
+> lenders, trustees, case numbers, and addresses are fictional. Real data shown
+> in the app is for informational purposes only, may be incomplete or delayed,
+> and should be verified with county records.
+
+---
+
+## Project status
+
+| Area | Status | Owner | Spec |
+|---|---|---|---|
+| Design system + core widgets | ✅ Done | Foundation | [docs/COMPONENTS.md](docs/COMPONENTS.md) |
+| Models, filter engine, repositories, mock data | ✅ Done | Foundation | below |
+| Local database (watchlist, notes, saved searches) | ✅ Done | Foundation | below |
+| Map Scanner (home) | ✅ Done | Foundation | — |
+| Property Detail + deal calculator | 🔲 To build | Workstream A | [01](docs/tasks/01-property-detail.md) |
+| Search & Filters screen | 🔲 To build | Workstream B | [02](docs/tasks/02-search.md) |
+| Watchlist | 🔲 To build | Workstream B | [03](docs/tasks/03-watchlist.md) |
+| Saved Searches & Alerts | 🔲 To build | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
+| Drive Mode | 🔲 To build | Workstream A | [05](docs/tasks/05-drive-mode.md) |
+| Onboarding & Settings | 🔲 To build | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
+
+Unbuilt screens show a `FeaturePlaceholder` naming the workstream and task doc,
+so the app always runs end-to-end.
+
+---
+
+## Setup
+
+**Requirements:** Flutter 3.47+ (stable), Dart 3.13+.
+
+```bash
+flutter pub get
+flutter run                 # pick a device (see "Emulators" below)
+flutter test                # 60 tests
+flutter analyze             # must stay clean
+```
+
+### Code generation
+
+Riverpod providers, freezed models, JSON, and the drift database are generated.
+**Generated files (`*.g.dart`, `*.freezed.dart`) are committed**, so a fresh
+clone runs without extra steps. After you change an annotated file, regenerate
+and commit the output with your change:
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+# or keep it running while you work:
+dart run build_runner watch --delete-conflicting-outputs
+```
+
+If two branches conflict in a generated file, don't hand-merge it: take either
+side, rerun `build_runner`, and commit the result.
+
+### Emulators
+
+**Android (Windows/macOS/Linux)**
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Android Studio → *More Actions* → **SDK Manager**:
+   - *SDK Platforms*: latest Android (API 35+)
+   - *SDK Tools*: **Android SDK Command-line Tools**, **Android Emulator**,
+     **Android SDK Platform-Tools**
+3. *More Actions* → **Virtual Device Manager** → *Create device* → Pixel 8 →
+   a system image with **Google APIs** (needed for location) → Finish.
+4. Point Flutter at the SDK (only if `flutter doctor` can't find it) and accept
+   licenses:
+   ```bash
+   flutter config --android-sdk "%LOCALAPPDATA%\Android\Sdk"   # Windows
+   flutter doctor --android-licenses
+   ```
+5. Run it:
+   ```bash
+   flutter emulators                    # list
+   flutter emulators --launch <id>      # start
+   flutter run
+   ```
+6. **Fake a location** for the map and Drive Mode: emulator `⋯` (Extended
+   controls) → *Location*. Search "Baton Rouge, LA", set the point, and for
+   Drive Mode load a route and press play.
+
+On Windows, enable hardware acceleration if the emulator is slow: *Windows
+Features* → **Windows Hypervisor Platform**.
+
+**iOS (macOS only):** install Xcode, run `open -a Simulator`, then
+`flutter run`. Fake location via *Features → Location* (try *City Run* for
+Drive Mode).
+
+**Windows desktop target:** plugins need symlink support. Turn on
+*Settings → System → For developers → Developer Mode*.
+
+---
+
+## Architecture
+
+```
+lib/
+  main.dart / app.dart        # bootstrap, MaterialApp.router, theming
+  core/
+    theme/                    # tokens, AppPalette (ThemeExtension), AppTheme
+    widgets/                  # reusable components (see docs/COMPONENTS.md)
+    routing/                  # go_router + bottom-nav shell
+    database/                 # drift AppDatabase + providers
+    services/                 # LocationService (geolocator wrapper)
+    utils/                    # formatters, geo math, haptics
+    errors.dart
+  features/
+    property/   data/ domain/ presentation/
+    scan/       application/ presentation/
+    search/     application/ data/ domain/ presentation/
+    watchlist/  data/ domain/ presentation/
+    settings/   application/ presentation/
+    onboarding/ presentation/
+```
+
+- **State:** Riverpod 3 with code generation (`@riverpod`). Notifiers live in
+  `application/`; screens are `ConsumerWidget`s.
+- **Navigation:** go_router with a `StatefulShellRoute` (Scan, Search,
+  Watchlist, Settings keep their state). `/property/:id` and `/drive` push
+  full-screen over the shell. Onboarding is a redirect.
+- **Models:** freezed + json_serializable (`Property`, `PropertyFilter`,
+  `SavedSearch`, `WatchlistEntry`...).
+- **Data flow:** screens → providers → `PropertyRepository` (remote) and the
+  drift repositories (local). `PropertyFilterEngine` is the single source of
+  truth for filtering and sorting. The mock repo, saved-search alerts, and
+  tests all use it.
+- **UI library:** Flutter 3.47 moved Material out of the SDK. Import
+  `package:material_ui/material_ui.dart`, **not** `package:flutter/material.dart`.
+- **Icons:** Lucide only, via `AppIcons` (`core/widgets/app_icons.dart`).
+  Don't import icon packages in feature code.
+
+### Data layer
+
+`PropertyRepository` (`features/property/data/property_repository.dart`):
+
+| Method | Used by |
+|---|---|
+| `searchByBounds(bounds, filter)` | Scan "Scan this area" |
+| `searchByRadius(center, miles, filter)` | Scan radius / Near me, Drive Mode, saved-search alerts |
+| `searchByQuery(query, filter)` | Search |
+| `getById(id)` / `getByIds(ids)` | Detail, Watchlist |
+| `getUpdatesSince(time)` | Watchlist status sync, alerts |
+
+`MockPropertyRepository` serves `assets/data/properties.json`: 150 synthetic
+properties in Baton Rouge, Houston, and Atlanta. Regenerate them with
+`python tool/generate_mock_data.py assets/data/properties.json`. Dates are
+shifted forward in whole weeks at load, so auctions stay upcoming. The repo can
+also simulate offline mode and "market activity" (new filings, postponed
+auctions, REO conversions) for testing alerts.
+
+### Plugging in a real data provider
+
+Everything above the repository is provider-agnostic. To switch:
+
+1. **Implement** `PropertyRepository`. Two starting points:
+   - **Paid API:** adapt `ApiPropertyRepository` (dio). If the vendor's JSON
+     differs from `Property`, add a DTO + mapper in `features/property/data/`
+     and change `_parse`. Map network failures to `OfflineException` and
+     others to `AppException` so the UI shows the right state.
+   - **County CSV import:** write `CsvPropertyRepository` that parses rows into
+     `Property`, keeps them in memory or drift, and answers queries with
+     `PropertyFilterEngine` (exactly what the mock does).
+2. **Swap it in** at the composition root,
+   `propertyRepositoryProvider` in `features/property/data/property_providers.dart`:
+   ```dart
+   @Riverpod(keepAlive: true)
+   PropertyRepository propertyRepository(Ref ref) =>
+       ApiPropertyRepository.withBaseUrl(
+         const String.fromEnvironment('FORETRACK_API_URL'),
+         apiKey: const String.fromEnvironment('FORETRACK_API_KEY'),
+       );
+   ```
+   Pass secrets with `--dart-define`; never commit keys.
+3. **Real alerts** need `getUpdatesSince` backed by the provider plus a real
+   background scheduler (e.g. `workmanager`); see task 04.
+4. Run `flutter test`. The repository tests document the expected behavior.
+
+---
+
+## Team workflow
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, PRs, and the
+definition of done.
