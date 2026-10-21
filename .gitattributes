@@ -1,0 +1,10 @@
+# Normalize line endings so Windows and macOS teammates produce identical diffs.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ttf binary
+*.jar binary
