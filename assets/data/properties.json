@@ -1,0 +1,6559 @@
+{
+ "source": "ForeTrack synthetic sample data. Fictional records for demo purposes only.",
+ "generatedAt": "2026-10-20T12:00:00Z",
+ "properties": [
+  {
+   "id": "la-0001",
+   "address": {
+    "street": "4133 Stanford Ave",
+    "city": "Denham Springs",
+    "state": "LA",
+    "zip": "70726",
+    "county": "Livingston Parish"
+   },
+   "lat": 30.470918,
+   "lng": -90.950463,
+   "stage": "bank_owned",
+   "estimatedValue": 260000,
+   "listPrice": 200000,
+   "estimatedEquity": 60000,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 2030,
+   "lotSize": 1567,
+   "yearBuilt": 1956,
+   "propertyType": "townhouse",
+   "apn": "0588159",
+   "lender": "Pinecrest Home Loans, LLC",
+   "caseNumber": "C-743336 Sec. 23",
+   "defaultDate": "2025-09-24T12:00:00Z",
+   "auctionDate": "2026-05-13T10:00:00Z",
+   "reoDate": "2026-05-17T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T12:13:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-24T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-09T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-05-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-01T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $200,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0002",
+   "address": {
+    "street": "7601 Siegen Ln",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.486922,
+   "lng": -91.155521,
+   "stage": "auction",
+   "estimatedValue": 89000,
+   "openingBid": 41300,
+   "estimatedEquity": 47700,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1780,
+   "lotSize": 1590,
+   "yearBuilt": 1974,
+   "propertyType": "townhouse",
+   "apn": "0826922",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-736256 Sec. 21",
+   "defaultDate": "2026-06-29T12:00:00Z",
+   "auctionDate": "2026-11-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T14:55:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-28T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-10-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0003",
+   "address": {
+    "street": "7955 Acadian Thruway",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.640712,
+   "lng": -91.165978,
+   "stage": "bank_owned",
+   "estimatedValue": 202000,
+   "listPrice": 154000,
+   "estimatedEquity": 48000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1760,
+   "lotSize": 2218,
+   "yearBuilt": 1984,
+   "propertyType": "townhouse",
+   "apn": "0818189",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-747911 Sec. 25",
+   "defaultDate": "2025-11-07T12:00:00Z",
+   "auctionDate": "2026-06-03T10:00:00Z",
+   "reoDate": "2026-06-07T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T12:11:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-07T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-28T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-06-07T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $154,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0004",
+   "address": {
+    "street": "4816 Perkins Rd Unit 288",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.370395,
+   "lng": -91.068604,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 411000,
+   "estimatedEquity": 129500,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1510,
+   "yearBuilt": 1968,
+   "propertyType": "condo",
+   "apn": "0329998",
+   "lender": "Lone Star Lending Corp.",
+   "caseNumber": "C-744387 Sec. 26",
+   "defaultDate": "2026-07-20T22:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T23:30:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-20T22:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0005",
+   "address": {
+    "street": "2387 Live Oak Blvd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.442742,
+   "lng": -91.127052,
+   "stage": "bank_owned",
+   "estimatedValue": 133000,
+   "listPrice": 111000,
+   "estimatedEquity": 22000,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2220,
+   "lotSize": 11051,
+   "yearBuilt": 2005,
+   "propertyType": "single_family",
+   "apn": "0632370",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-749357 Sec. 27",
+   "defaultDate": "2025-12-17T12:00:00Z",
+   "auctionDate": "2026-05-20T10:00:00Z",
+   "reoDate": "2026-05-31T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T19:42:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-05T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-05-31T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-11T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $111,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0006",
+   "address": {
+    "street": "8338 Church St Unit 277",
+    "city": "Denham Springs",
+    "state": "LA",
+    "zip": "70726",
+    "county": "Livingston Parish"
+   },
+   "lat": 30.484331,
+   "lng": -90.947823,
+   "stage": "auction",
+   "estimatedValue": 148000,
+   "openingBid": 72900,
+   "estimatedEquity": 75100,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1320,
+   "yearBuilt": 1954,
+   "propertyType": "condo",
+   "apn": "0326806",
+   "lender": "Cardinal Mortgage Company",
+   "caseNumber": "C-745563 Sec. 24",
+   "defaultDate": "2026-07-16T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-16T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-13T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-10-15T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0007",
+   "address": {
+    "street": "1127 Burbank Dr",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.473918,
+   "lng": -91.136942,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 63000,
+   "estimatedEquity": 10000,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 1720,
+   "lotSize": 13001,
+   "yearBuilt": 1961,
+   "propertyType": "single_family",
+   "apn": "0795805",
+   "lender": "Crescent Capital Lending",
+   "caseNumber": "C-741690 Sec. 27",
+   "defaultDate": "2026-10-13T12:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T17:23:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0008",
+   "address": {
+    "street": "8555 Jefferson Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.45512,
+   "lng": -91.133528,
+   "stage": "auction",
+   "estimatedValue": 175000,
+   "openingBid": 138500,
+   "estimatedEquity": 36500,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1430,
+   "lotSize": 7651,
+   "yearBuilt": 1991,
+   "propertyType": "single_family",
+   "apn": "0730727",
+   "lender": "Cardinal Mortgage Company",
+   "caseNumber": "C-735633 Sec. 21",
+   "defaultDate": "2026-06-20T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T11:11:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-20T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-07-28T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0009",
+   "address": {
+    "street": "2074 Bayou Fountain Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.467059,
+   "lng": -91.12368,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 220000,
+   "estimatedEquity": 81500,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 1950,
+   "lotSize": 11296,
+   "yearBuilt": 2014,
+   "propertyType": "single_family",
+   "apn": "0793892",
+   "lender": "Peachtree Mortgage Trust",
+   "caseNumber": "C-732515 Sec. 24",
+   "defaultDate": "2026-08-03T05:00:00Z",
+   "auctionDate": "2026-11-25T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T06:10:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-03T05:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-15T05:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0010",
+   "address": {
+    "street": "8364 Old Hammond Hwy",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.644438,
+   "lng": -91.146074,
+   "stage": "auction",
+   "estimatedValue": 244000,
+   "openingBid": 183600,
+   "estimatedEquity": 60400,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2190,
+   "lotSize": 9806,
+   "yearBuilt": 1971,
+   "propertyType": "single_family",
+   "apn": "0347512",
+   "lender": "Keystone Loan Servicing, LLC",
+   "caseNumber": "C-742222 Sec. 22",
+   "defaultDate": "2026-02-24T12:00:00Z",
+   "auctionDate": "2026-11-18T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T06:23:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-24T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-25T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0011",
+   "address": {
+    "street": "7278 Hundred Oaks Ave",
+    "city": "Baker",
+    "state": "LA",
+    "zip": "70714",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.574593,
+   "lng": -91.167264,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 116000,
+   "estimatedEquity": 48500,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1660,
+   "lotSize": 14544,
+   "yearBuilt": 1970,
+   "propertyType": "single_family",
+   "apn": "0638990",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-747041 Sec. 25",
+   "defaultDate": "2026-08-08T01:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T03:42:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-08T01:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0012",
+   "address": {
+    "street": "2293 Bayou Fountain Ave Unit 141",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.413736,
+   "lng": -91.129633,
+   "stage": "auction",
+   "estimatedValue": 283000,
+   "openingBid": 176700,
+   "estimatedEquity": 106300,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1930,
+   "yearBuilt": 1994,
+   "propertyType": "condo",
+   "apn": "0738710",
+   "lender": "Cardinal Mortgage Company",
+   "caseNumber": "C-746780 Sec. 23",
+   "defaultDate": "2026-07-22T12:00:00Z",
+   "auctionDate": "2026-11-25T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T00:25:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-22T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-05T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0013",
+   "address": {
+    "street": "3416 Old Hammond Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.35491,
+   "lng": -91.113617,
+   "stage": "auction",
+   "estimatedValue": 420000,
+   "openingBid": 324000,
+   "estimatedEquity": 96000,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 2310,
+   "lotSize": 13245,
+   "yearBuilt": 1983,
+   "propertyType": "single_family",
+   "apn": "0872269",
+   "lender": "Bluewater Home Finance",
+   "caseNumber": "C-741403 Sec. 27",
+   "defaultDate": "2026-05-04T12:00:00Z",
+   "auctionDate": "2026-12-09T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T06:36:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-04T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-04T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-08-02T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0014",
+   "address": {
+    "street": "3859 Range Ave Unit 376",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.648322,
+   "lng": -91.134274,
+   "stage": "auction",
+   "estimatedValue": 277000,
+   "openingBid": 129100,
+   "estimatedEquity": 147900,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1220,
+   "yearBuilt": 1953,
+   "propertyType": "condo",
+   "apn": "0220788",
+   "lender": "Lone Star Lending Corp.",
+   "caseNumber": "C-736365 Sec. 27",
+   "defaultDate": "2026-02-11T12:00:00Z",
+   "auctionDate": "2026-11-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T01:01:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-11T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-03-19T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0015",
+   "address": {
+    "street": "5975 Hundred Oaks Ave",
+    "city": "Denham Springs",
+    "state": "LA",
+    "zip": "70726",
+    "county": "Livingston Parish"
+   },
+   "lat": 30.485143,
+   "lng": -90.95722,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 142000,
+   "estimatedEquity": 11000,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1300,
+   "lotSize": 14429,
+   "yearBuilt": 2015,
+   "propertyType": "single_family",
+   "apn": "0124737",
+   "lender": "Cardinal Mortgage Company",
+   "caseNumber": "C-738029 Sec. 22",
+   "defaultDate": "2026-08-24T16:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T05:12:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-24T16:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0016",
+   "address": {
+    "street": "996 Main St",
+    "city": "Denham Springs",
+    "state": "LA",
+    "zip": "70726",
+    "county": "Livingston Parish"
+   },
+   "lat": 30.46606,
+   "lng": -90.949543,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 272000,
+   "estimatedEquity": 14000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2240,
+   "lotSize": 7614,
+   "yearBuilt": 1991,
+   "propertyType": "multi_family",
+   "apn": "0840385",
+   "lender": "Magnolia Federal Savings",
+   "caseNumber": "C-742445 Sec. 24",
+   "defaultDate": "2026-09-05T10:00:00Z",
+   "auctionDate": "2026-11-11T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T11:42:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-05T10:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-24T10:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0017",
+   "address": {
+    "street": "975 Hundred Oaks Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.414837,
+   "lng": -91.144964,
+   "stage": "sold_removed",
+   "estimatedValue": 282000,
+   "openingBid": 175400,
+   "estimatedEquity": 106600,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2110,
+   "lotSize": 2621,
+   "yearBuilt": 2005,
+   "propertyType": "townhouse",
+   "apn": "0345742",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-731172 Sec. 25",
+   "defaultDate": "2025-09-23T12:00:00Z",
+   "auctionDate": "2026-08-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T11:11:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-23T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-05T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "la-0018",
+   "address": {
+    "street": "5592 Highland Rd",
+    "city": "Prairieville",
+    "state": "LA",
+    "zip": "70769",
+    "county": "Ascension Parish"
+   },
+   "lat": 30.302454,
+   "lng": -90.965609,
+   "stage": "auction",
+   "estimatedValue": 364000,
+   "openingBid": 274200,
+   "estimatedEquity": 89800,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 4080,
+   "lotSize": 7529,
+   "yearBuilt": 1961,
+   "propertyType": "multi_family",
+   "apn": "0134778",
+   "lender": "Crescent Capital Lending",
+   "caseNumber": "C-732544 Sec. 21",
+   "defaultDate": "2026-05-18T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T15:47:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-18T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-07-07T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0019",
+   "address": {
+    "street": "2221 Airline Hwy Unit 227",
+    "city": "Baker",
+    "state": "LA",
+    "zip": "70714",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.598556,
+   "lng": -91.166586,
+   "stage": "bank_owned",
+   "estimatedValue": 133000,
+   "listPrice": 117000,
+   "estimatedEquity": 16000,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1260,
+   "yearBuilt": 1951,
+   "propertyType": "condo",
+   "apn": "0341324",
+   "lender": "Magnolia Federal Savings",
+   "caseNumber": "C-749591 Sec. 26",
+   "defaultDate": "2025-12-29T12:00:00Z",
+   "auctionDate": "2026-08-05T10:00:00Z",
+   "reoDate": "2026-08-09T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T07:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-24T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-08-09T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-08T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $117,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0020",
+   "address": {
+    "street": "3251 Old Hammond Hwy",
+    "city": "Baker",
+    "state": "LA",
+    "zip": "70714",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.587154,
+   "lng": -91.166731,
+   "stage": "auction",
+   "estimatedValue": 91000,
+   "openingBid": 71500,
+   "estimatedEquity": 19500,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2730,
+   "lotSize": 9878,
+   "yearBuilt": 1953,
+   "propertyType": "single_family",
+   "apn": "0140134",
+   "lender": "Crescent Capital Lending",
+   "caseNumber": "C-747110 Sec. 21",
+   "defaultDate": "2026-03-19T12:00:00Z",
+   "auctionDate": "2026-10-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T19:41:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-19T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-01T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0021",
+   "address": {
+    "street": "8695 Stanford Ave",
+    "city": "Baker",
+    "state": "LA",
+    "zip": "70714",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.590788,
+   "lng": -91.172952,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 120000,
+   "estimatedEquity": 39500,
+   "beds": 2,
+   "baths": 1.5,
+   "sqft": 1180,
+   "lotSize": 13484,
+   "yearBuilt": 2004,
+   "propertyType": "single_family",
+   "apn": "0534461",
+   "lender": "Cardinal Mortgage Company",
+   "caseNumber": "C-737072 Sec. 25",
+   "defaultDate": "2026-07-25T09:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T18:19:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-25T09:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0022",
+   "address": {
+    "street": "1581 Stanford Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.443739,
+   "lng": -91.114198,
+   "stage": "auction",
+   "estimatedValue": 241000,
+   "openingBid": 185400,
+   "estimatedEquity": 55600,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3350,
+   "lotSize": 10045,
+   "yearBuilt": 1987,
+   "propertyType": "multi_family",
+   "apn": "0831295",
+   "lender": "Harbor Point Mortgage",
+   "caseNumber": "C-730372 Sec. 26",
+   "defaultDate": "2026-08-06T12:00:00Z",
+   "auctionDate": "2026-10-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T09:44:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-06T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-13T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-10-11T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0023",
+   "address": {
+    "street": "4241 Magnolia Wood Ave",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.646513,
+   "lng": -91.161692,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 289000,
+   "estimatedEquity": 145500,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 2110,
+   "lotSize": 5071,
+   "yearBuilt": 2019,
+   "propertyType": "single_family",
+   "apn": "0314315",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-733996 Sec. 27",
+   "defaultDate": "2026-08-23T19:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T23:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-23T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0024",
+   "address": {
+    "street": "6143 Hundred Oaks Ave Unit B197",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.443591,
+   "lng": -91.127111,
+   "stage": "auction",
+   "estimatedValue": 146000,
+   "openingBid": 91100,
+   "estimatedEquity": 54900,
+   "beds": 1,
+   "baths": 1.0,
+   "sqft": 630,
+   "yearBuilt": 1971,
+   "propertyType": "condo",
+   "apn": "0318906",
+   "lender": "Bluewater Home Finance",
+   "caseNumber": "C-747733 Sec. 25",
+   "defaultDate": "2026-05-18T12:00:00Z",
+   "auctionDate": "2026-11-25T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T06:38:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-18T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-23T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0025",
+   "address": {
+    "street": "2406 Magnolia Wood Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.487521,
+   "lng": -91.168847,
+   "stage": "bank_owned",
+   "estimatedValue": 67000,
+   "listPrice": 51000,
+   "estimatedEquity": 16000,
+   "beds": 8,
+   "baths": 4.0,
+   "sqft": 4120,
+   "lotSize": 12098,
+   "yearBuilt": 1978,
+   "propertyType": "multi_family",
+   "apn": "0983620",
+   "lender": "Magnolia Federal Savings",
+   "caseNumber": "C-740838 Sec. 25",
+   "defaultDate": "2025-09-01T12:00:00Z",
+   "auctionDate": "2026-09-02T10:00:00Z",
+   "reoDate": "2026-09-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-07-30T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-09-03T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-10-03T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $54,000"
+    },
+    {
+     "date": "2026-10-18T12:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $51,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0026",
+   "address": {
+    "street": "4028 Staring Ln",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.649152,
+   "lng": -91.153739,
+   "stage": "bank_owned",
+   "estimatedValue": 236000,
+   "listPrice": 188000,
+   "estimatedEquity": 48000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1330,
+   "lotSize": 13119,
+   "yearBuilt": 1984,
+   "propertyType": "single_family",
+   "apn": "0809934",
+   "lender": "Bluewater Home Finance",
+   "caseNumber": "C-746117 Sec. 22",
+   "defaultDate": "2025-11-02T12:00:00Z",
+   "auctionDate": "2026-05-20T10:00:00Z",
+   "reoDate": "2026-05-26T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T22:41:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-10T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-05-26T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-16T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $203,000"
+    },
+    {
+     "date": "2026-07-21T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $188,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0027",
+   "address": {
+    "street": "6485 Church St",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.407832,
+   "lng": -91.140762,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 410000,
+   "estimatedEquity": 174500,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 2220,
+   "lotSize": 13224,
+   "yearBuilt": 1951,
+   "propertyType": "single_family",
+   "apn": "0350054",
+   "lender": "Peachtree Mortgage Trust",
+   "caseNumber": "C-733276 Sec. 23",
+   "defaultDate": "2026-09-30T23:00:00Z",
+   "auctionDate": "2026-12-02T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T23:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-30T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-10-19T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0028",
+   "address": {
+    "street": "8140 Stanford Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.494911,
+   "lng": -91.149347,
+   "stage": "bank_owned",
+   "estimatedValue": 66000,
+   "listPrice": 63000,
+   "estimatedEquity": 3000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1780,
+   "lotSize": 14632,
+   "yearBuilt": 1967,
+   "propertyType": "single_family",
+   "apn": "0721701",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-739304 Sec. 25",
+   "defaultDate": "2026-01-25T12:00:00Z",
+   "auctionDate": "2026-07-15T10:00:00Z",
+   "reoDate": "2026-07-20T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T09:36:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-01-25T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-27T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-07-20T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-10T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $63,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0029",
+   "address": {
+    "street": "164 Pecan Grove Dr",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.379444,
+   "lng": -91.128251,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 340000,
+   "estimatedEquity": 26500,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2390,
+   "lotSize": 12994,
+   "yearBuilt": 2000,
+   "propertyType": "multi_family",
+   "apn": "0156628",
+   "lender": "Keystone Loan Servicing, LLC",
+   "caseNumber": "C-746422 Sec. 26",
+   "defaultDate": "2026-08-17T16:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T20:38:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-17T16:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0030",
+   "address": {
+    "street": "4741 Stanford Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.438971,
+   "lng": -91.130581,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 236000,
+   "estimatedEquity": 126500,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1870,
+   "lotSize": 15167,
+   "yearBuilt": 2004,
+   "propertyType": "single_family",
+   "apn": "0612024",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-737066 Sec. 21",
+   "defaultDate": "2026-08-18T21:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T05:32:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-18T21:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0031",
+   "address": {
+    "street": "8036 Lee Dr",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.445041,
+   "lng": -91.115127,
+   "stage": "auction",
+   "estimatedValue": 154000,
+   "openingBid": 121400,
+   "estimatedEquity": 32600,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2410,
+   "lotSize": 15834,
+   "yearBuilt": 1966,
+   "propertyType": "single_family",
+   "apn": "0682504",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-733387 Sec. 27",
+   "defaultDate": "2026-06-20T12:00:00Z",
+   "auctionDate": "2026-12-16T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T21:48:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-20T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-02T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0032",
+   "address": {
+    "street": "288 Airline Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.399066,
+   "lng": -91.151712,
+   "stage": "bank_owned",
+   "estimatedValue": 291000,
+   "listPrice": 237000,
+   "estimatedEquity": 54000,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 2510,
+   "lotSize": 14441,
+   "yearBuilt": 1971,
+   "propertyType": "single_family",
+   "apn": "0883871",
+   "lender": "Crescent Capital Lending",
+   "caseNumber": "C-749913 Sec. 22",
+   "defaultDate": "2025-09-14T12:00:00Z",
+   "auctionDate": "2026-09-16T10:00:00Z",
+   "reoDate": "2026-09-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T00:30:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-14T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-17T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-09-21T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-10-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $237,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0033",
+   "address": {
+    "street": "4845 Range Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70806",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.453859,
+   "lng": -91.121523,
+   "stage": "auction",
+   "estimatedValue": 201000,
+   "openingBid": 149400,
+   "estimatedEquity": 51600,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1450,
+   "lotSize": 5872,
+   "yearBuilt": 1953,
+   "propertyType": "single_family",
+   "apn": "0893295",
+   "lender": "Keystone Loan Servicing, LLC",
+   "caseNumber": "C-746770 Sec. 25",
+   "defaultDate": "2026-08-01T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T23:37:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-22T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0034",
+   "address": {
+    "street": "367 Highland Rd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.400219,
+   "lng": -91.13395,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 224000,
+   "estimatedEquity": 35000,
+   "beds": 5,
+   "baths": 2.0,
+   "sqft": 3370,
+   "lotSize": 13129,
+   "yearBuilt": 2008,
+   "propertyType": "single_family",
+   "apn": "0577136",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-742595 Sec. 23",
+   "defaultDate": "2026-08-20T23:00:00Z",
+   "auctionDate": "2026-11-25T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T12:48:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-20T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-04T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0035",
+   "address": {
+    "street": "8967 Lee Dr Unit 335",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.353057,
+   "lng": -91.111364,
+   "stage": "auction",
+   "estimatedValue": 437000,
+   "openingBid": 248800,
+   "estimatedEquity": 188200,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 2100,
+   "yearBuilt": 2014,
+   "propertyType": "condo",
+   "apn": "0533325",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-741265 Sec. 27",
+   "defaultDate": "2026-07-23T12:00:00Z",
+   "auctionDate": "2026-12-16T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T22:36:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-23T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-24T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0036",
+   "address": {
+    "street": "9043 Bluebonnet Blvd Unit B206",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.65021,
+   "lng": -91.16512,
+   "stage": "auction",
+   "estimatedValue": 324000,
+   "openingBid": 235500,
+   "estimatedEquity": 88500,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1330,
+   "yearBuilt": 1953,
+   "propertyType": "condo",
+   "apn": "0673658",
+   "lender": "Keystone Loan Servicing, LLC",
+   "caseNumber": "C-748948 Sec. 26",
+   "defaultDate": "2026-02-09T12:00:00Z",
+   "auctionDate": "2026-10-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T10:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-09T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-03-13T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-04-13T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0037",
+   "address": {
+    "street": "1418 Plank Rd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.473946,
+   "lng": -91.141533,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 65000,
+   "estimatedEquity": 9500,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2120,
+   "lotSize": 10956,
+   "yearBuilt": 2007,
+   "propertyType": "single_family",
+   "apn": "0207378",
+   "lender": "Bluewater Home Finance",
+   "caseNumber": "C-746940 Sec. 21",
+   "defaultDate": "2026-09-18T18:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T17:40:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-18T18:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0038",
+   "address": {
+    "street": "5131 Bluebonnet Blvd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.33721,
+   "lng": -91.055885,
+   "stage": "bank_owned",
+   "estimatedValue": 383000,
+   "listPrice": 347000,
+   "estimatedEquity": 36000,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 2240,
+   "lotSize": 8743,
+   "yearBuilt": 2013,
+   "propertyType": "single_family",
+   "apn": "0349773",
+   "lender": "Riverbend Bank, N.A.",
+   "caseNumber": "C-730870 Sec. 24",
+   "defaultDate": "2025-10-17T12:00:00Z",
+   "auctionDate": "2026-08-26T10:00:00Z",
+   "reoDate": "2026-08-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T18:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-07-27T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-08-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-09T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $347,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0039",
+   "address": {
+    "street": "2851 Range Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.410721,
+   "lng": -91.102972,
+   "stage": "bank_owned",
+   "estimatedValue": 372000,
+   "listPrice": 284000,
+   "estimatedEquity": 88000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2520,
+   "lotSize": 13851,
+   "yearBuilt": 1955,
+   "propertyType": "multi_family",
+   "apn": "0427859",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-748900 Sec. 23",
+   "defaultDate": "2025-12-17T12:00:00Z",
+   "auctionDate": "2026-06-24T10:00:00Z",
+   "reoDate": "2026-06-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T15:05:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-23T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-06-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-07-25T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $284,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0040",
+   "address": {
+    "street": "1768 Plank Rd",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.646826,
+   "lng": -91.142975,
+   "stage": "bank_owned",
+   "estimatedValue": 264000,
+   "listPrice": 251000,
+   "estimatedEquity": 13000,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1810,
+   "lotSize": 1841,
+   "yearBuilt": 2014,
+   "propertyType": "townhouse",
+   "apn": "0920975",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-733736 Sec. 23",
+   "defaultDate": "2026-02-01T12:00:00Z",
+   "auctionDate": "2026-08-12T10:00:00Z",
+   "reoDate": "2026-08-19T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T08:58:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-30T10:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-08-19T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $251,000"
+    }
+   ]
+  },
+  {
+   "id": "la-0041",
+   "address": {
+    "street": "1309 Old Hammond Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.40375,
+   "lng": -91.142869,
+   "stage": "auction",
+   "estimatedValue": 351000,
+   "openingBid": 203600,
+   "estimatedEquity": 147400,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1890,
+   "lotSize": 7992,
+   "yearBuilt": 1995,
+   "propertyType": "single_family",
+   "apn": "0923309",
+   "lender": "Harbor Point Mortgage",
+   "caseNumber": "C-734473 Sec. 21",
+   "defaultDate": "2026-03-28T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T18:10:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-28T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-02T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0042",
+   "address": {
+    "street": "9431 Acadian Thruway",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.646851,
+   "lng": -91.165562,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 254000,
+   "estimatedEquity": 113000,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 2010,
+   "lotSize": 9842,
+   "yearBuilt": 1987,
+   "propertyType": "single_family",
+   "apn": "0346662",
+   "lender": "Pinecrest Home Loans, LLC",
+   "caseNumber": "C-746300 Sec. 25",
+   "defaultDate": "2026-08-18T12:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T10:31:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-18T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0043",
+   "address": {
+    "street": "6355 Lee Dr",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.3599,
+   "lng": -91.076795,
+   "stage": "auction",
+   "estimatedValue": 301000,
+   "openingBid": 226900,
+   "estimatedEquity": 74100,
+   "beds": 2,
+   "baths": 1.5,
+   "sqft": 1450,
+   "lotSize": 10432,
+   "yearBuilt": 1957,
+   "propertyType": "single_family",
+   "apn": "0298912",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-732179 Sec. 26",
+   "defaultDate": "2026-05-01T12:00:00Z",
+   "auctionDate": "2026-12-02T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T12:36:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-11T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0044",
+   "address": {
+    "street": "8932 Magnolia Wood Ave Unit A389",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.486281,
+   "lng": -91.131989,
+   "stage": "auction",
+   "estimatedValue": 144000,
+   "openingBid": 105400,
+   "estimatedEquity": 38600,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1350,
+   "yearBuilt": 2012,
+   "propertyType": "condo",
+   "apn": "0724083",
+   "lender": "Bluewater Home Finance",
+   "caseNumber": "C-745944 Sec. 25",
+   "defaultDate": "2026-05-22T12:00:00Z",
+   "auctionDate": "2026-11-11T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T10:45:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-22T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-06-22T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    },
+    {
+     "date": "2026-07-28T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "la-0045",
+   "address": {
+    "street": "5158 Stanford Ave",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.644328,
+   "lng": -91.135469,
+   "stage": "auction",
+   "estimatedValue": 277000,
+   "openingBid": 196300,
+   "estimatedEquity": 80700,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1950,
+   "lotSize": 14552,
+   "yearBuilt": 1984,
+   "propertyType": "single_family",
+   "apn": "0557136",
+   "lender": "Keystone Loan Servicing, LLC",
+   "caseNumber": "C-742330 Sec. 23",
+   "defaultDate": "2026-06-13T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T15:51:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-08-05T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0046",
+   "address": {
+    "street": "7136 Old Hammond Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.358717,
+   "lng": -91.089365,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 380000,
+   "estimatedEquity": 101500,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3350,
+   "lotSize": 8054,
+   "yearBuilt": 2002,
+   "propertyType": "multi_family",
+   "apn": "0468726",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-732007 Sec. 27",
+   "defaultDate": "2026-10-13T02:00:00Z",
+   "auctionDate": "2026-11-18T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T04:53:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-13T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-10-19T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0047",
+   "address": {
+    "street": "131 Bluebonnet Blvd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70805",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.494373,
+   "lng": -91.144277,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 122000,
+   "estimatedEquity": 63000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 2300,
+   "lotSize": 2319,
+   "yearBuilt": 1992,
+   "propertyType": "townhouse",
+   "apn": "0931884",
+   "lender": "Pinecrest Home Loans, LLC",
+   "caseNumber": "C-744263 Sec. 23",
+   "defaultDate": "2026-08-29T07:00:00Z",
+   "auctionDate": "2026-11-18T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T01:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-29T07:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-16T07:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0048",
+   "address": {
+    "street": "6243 Range Ave",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.653288,
+   "lng": -91.166622,
+   "stage": "auction",
+   "estimatedValue": 276000,
+   "openingBid": 209000,
+   "estimatedEquity": 67000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1640,
+   "lotSize": 5505,
+   "yearBuilt": 2015,
+   "propertyType": "single_family",
+   "apn": "0320085",
+   "lender": "Peachtree Mortgage Trust",
+   "caseNumber": "C-734453 Sec. 26",
+   "defaultDate": "2026-03-01T12:00:00Z",
+   "auctionDate": "2026-12-02T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T05:24:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-04-02T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0049",
+   "address": {
+    "street": "355 Old Hammond Hwy",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70808",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.412265,
+   "lng": -91.140284,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 278000,
+   "estimatedEquity": 20000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1760,
+   "lotSize": 5774,
+   "yearBuilt": 1971,
+   "propertyType": "single_family",
+   "apn": "0550625",
+   "lender": "Harbor Point Mortgage",
+   "caseNumber": "C-749356 Sec. 22",
+   "defaultDate": "2026-08-21T08:00:00Z",
+   "auctionDate": "2026-12-16T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T08:28:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-21T08:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-05T08:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0050",
+   "address": {
+    "street": "6390 Pecan Grove Dr",
+    "city": "Zachary",
+    "state": "LA",
+    "zip": "70791",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.654067,
+   "lng": -91.180882,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 305000,
+   "estimatedEquity": 118500,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 2240,
+   "lotSize": 7174,
+   "yearBuilt": 1976,
+   "propertyType": "single_family",
+   "apn": "0853202",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-747560 Sec. 22",
+   "defaultDate": "2026-09-07T01:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T00:12:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-07T01:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-20T01:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0051",
+   "address": {
+    "street": "2511 Lee Dr",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70816",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.439525,
+   "lng": -91.027296,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 189000,
+   "estimatedEquity": 63500,
+   "beds": 2,
+   "baths": 1.5,
+   "sqft": 1490,
+   "lotSize": 1574,
+   "yearBuilt": 1972,
+   "propertyType": "townhouse",
+   "apn": "0549417",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "caseNumber": "C-733846 Sec. 27",
+   "defaultDate": "2026-09-22T21:00:00Z",
+   "auctionDate": "2026-10-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T19:40:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-22T21:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-10-10T21:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0052",
+   "address": {
+    "street": "3078 Airline Hwy",
+    "city": "Prairieville",
+    "state": "LA",
+    "zip": "70769",
+    "county": "Ascension Parish"
+   },
+   "lat": 30.297541,
+   "lng": -90.979624,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 125000,
+   "estimatedEquity": 27000,
+   "beds": 0,
+   "baths": 0,
+   "lotSize": 36239,
+   "propertyType": "land",
+   "apn": "0995073",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-738731 Sec. 27",
+   "defaultDate": "2026-09-01T03:00:00Z",
+   "auctionDate": "2026-11-11T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T20:14:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-01T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-08T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "la-0053",
+   "address": {
+    "street": "5178 Magnolia Wood Ave",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70802",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.444855,
+   "lng": -91.173091,
+   "stage": "auction",
+   "estimatedValue": 143000,
+   "openingBid": 66700,
+   "estimatedEquity": 76300,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 2160,
+   "lotSize": 9479,
+   "yearBuilt": 1979,
+   "propertyType": "single_family",
+   "apn": "0424571",
+   "lender": "Summit National Bank",
+   "caseNumber": "C-741681 Sec. 26",
+   "defaultDate": "2026-08-02T12:00:00Z",
+   "auctionDate": "2026-12-23T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T03:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-09-07T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "la-0054",
+   "address": {
+    "street": "2135 Range Ave",
+    "city": "Denham Springs",
+    "state": "LA",
+    "zip": "70726",
+    "county": "Livingston Parish"
+   },
+   "lat": 30.461833,
+   "lng": -90.943727,
+   "stage": "sold_removed",
+   "estimatedValue": 226000,
+   "openingBid": 145500,
+   "estimatedEquity": 80500,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 2300,
+   "lotSize": 13362,
+   "yearBuilt": 1965,
+   "propertyType": "single_family",
+   "apn": "0931212",
+   "lender": "Harbor Point Mortgage",
+   "caseNumber": "C-732019 Sec. 21",
+   "defaultDate": "2025-10-23T12:00:00Z",
+   "auctionDate": "2026-05-20T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T17:40:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-23T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-20T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Foreclosure cancelled \u2014 loan reinstated"
+    }
+   ]
+  },
+  {
+   "id": "la-0055",
+   "address": {
+    "street": "4191 Park Blvd",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "zip": "70810",
+    "county": "East Baton Rouge Parish"
+   },
+   "lat": 30.367881,
+   "lng": -91.090076,
+   "stage": "auction",
+   "estimatedValue": 380000,
+   "openingBid": 317400,
+   "estimatedEquity": 62600,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 2350,
+   "lotSize": 10771,
+   "yearBuilt": 2018,
+   "propertyType": "single_family",
+   "apn": "0590726",
+   "lender": "Pinecrest Home Loans, LLC",
+   "caseNumber": "C-749399 Sec. 26",
+   "defaultDate": "2026-03-26T12:00:00Z",
+   "auctionDate": "2026-10-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T13:04:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-26T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Petition for executory process filed"
+    },
+    {
+     "date": "2026-05-16T12:00:00Z",
+     "stage": "auction",
+     "title": "Sheriff's sale scheduled"
+    }
+   ]
+  },
+  {
+   "id": "tx-0056",
+   "address": {
+    "street": "7392 Wilcrest Dr",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.711673,
+   "lng": -95.208287,
+   "stage": "sold_removed",
+   "estimatedValue": 162000,
+   "openingBid": 107300,
+   "estimatedEquity": 54700,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1270,
+   "lotSize": 2600,
+   "yearBuilt": 1948,
+   "propertyType": "townhouse",
+   "apn": "6424250338757",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 25-41753-TX",
+   "defaultDate": "2025-11-11T12:00:00Z",
+   "auctionDate": "2026-08-25T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T08:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-11T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-25T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0057",
+   "address": {
+    "street": "8092 Bissonnet St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77083",
+    "county": "Harris County"
+   },
+   "lat": 29.689149,
+   "lng": -95.61837,
+   "stage": "bank_owned",
+   "estimatedValue": 163000,
+   "listPrice": 127000,
+   "estimatedEquity": 36000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1850,
+   "lotSize": 6034,
+   "yearBuilt": 2012,
+   "propertyType": "single_family",
+   "apn": "5514297212338",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 25-53232-TX",
+   "defaultDate": "2025-12-01T12:00:00Z",
+   "auctionDate": "2026-08-11T10:00:00Z",
+   "reoDate": "2026-08-20T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T06:15:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-26T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-20T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-14T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $127,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0058",
+   "address": {
+    "street": "9785 Studewood St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.724377,
+   "lng": -95.363656,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 343000,
+   "estimatedEquity": 58000,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1100,
+   "lotSize": 12654,
+   "yearBuilt": 1977,
+   "propertyType": "single_family",
+   "apn": "5566402579000",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-43500-TX",
+   "defaultDate": "2026-07-19T22:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T11:55:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-19T22:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-28T22:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0059",
+   "address": {
+    "street": "688 Magnolia St Unit A221",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77016",
+    "county": "Harris County"
+   },
+   "lat": 29.869496,
+   "lng": -95.313493,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 166000,
+   "estimatedEquity": 72000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1440,
+   "yearBuilt": 1987,
+   "propertyType": "condo",
+   "apn": "5816056040879",
+   "lender": "Keystone Loan Servicing, LLC",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-73147-TX",
+   "defaultDate": "2026-08-24T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T06:34:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-24T10:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0060",
+   "address": {
+    "street": "8702 Cypresswood Dr",
+    "city": "Sugar Land",
+    "state": "TX",
+    "zip": "77478",
+    "county": "Fort Bend County"
+   },
+   "lat": 29.627769,
+   "lng": -95.601938,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 325000,
+   "estimatedEquity": 63000,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3850,
+   "lotSize": 7121,
+   "yearBuilt": 1948,
+   "propertyType": "multi_family",
+   "apn": "1147178395428",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-71809-TX",
+   "defaultDate": "2026-10-06T03:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T02:45:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-06T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0061",
+   "address": {
+    "street": "3237 Almeda Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77092",
+    "county": "Harris County"
+   },
+   "lat": 29.841565,
+   "lng": -95.473581,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 316000,
+   "estimatedEquity": 44000,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 2470,
+   "lotSize": 10015,
+   "yearBuilt": 1969,
+   "propertyType": "single_family",
+   "apn": "4050931983242",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-48343-TX",
+   "defaultDate": "2026-07-14T23:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T07:58:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-14T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0062",
+   "address": {
+    "street": "803 Fry Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77008",
+    "county": "Harris County"
+   },
+   "lat": 29.805418,
+   "lng": -95.399252,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 587000,
+   "estimatedEquity": 108000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1530,
+   "lotSize": 2929,
+   "yearBuilt": 1970,
+   "propertyType": "townhouse",
+   "apn": "6620042447960",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-43488-TX",
+   "defaultDate": "2026-07-18T19:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T13:39:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-18T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-08T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0063",
+   "address": {
+    "street": "4998 Antoine Dr",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.05484,
+   "lng": -95.386972,
+   "stage": "auction",
+   "estimatedValue": 214000,
+   "openingBid": 161000,
+   "estimatedEquity": 53000,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 1720,
+   "lotSize": 6428,
+   "yearBuilt": 1976,
+   "propertyType": "single_family",
+   "apn": "3830125017759",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-96113-TX",
+   "defaultDate": "2026-05-24T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T06:37:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-24T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-07T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-13T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0064",
+   "address": {
+    "street": "3091 Tidwell Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77092",
+    "county": "Harris County"
+   },
+   "lat": 29.838878,
+   "lng": -95.456511,
+   "stage": "auction",
+   "estimatedValue": 341000,
+   "openingBid": 155000,
+   "estimatedEquity": 186000,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3360,
+   "lotSize": 7318,
+   "yearBuilt": 1951,
+   "propertyType": "multi_family",
+   "apn": "9589645900294",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-82355-TX",
+   "defaultDate": "2026-05-02T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T19:37:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-17T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-18T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0065",
+   "address": {
+    "street": "6251 Yale St",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.058458,
+   "lng": -95.39211,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 237000,
+   "estimatedEquity": 110500,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3740,
+   "lotSize": 12027,
+   "yearBuilt": 1994,
+   "propertyType": "multi_family",
+   "apn": "4229724454558",
+   "lender": "Keystone Loan Servicing, LLC",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-58374-TX",
+   "defaultDate": "2026-07-16T21:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T08:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-16T21:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-10T21:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0066",
+   "address": {
+    "street": "9683 Yale St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77083",
+    "county": "Harris County"
+   },
+   "lat": 29.704468,
+   "lng": -95.635905,
+   "stage": "auction",
+   "estimatedValue": 63000,
+   "openingBid": 38300,
+   "estimatedEquity": 24700,
+   "beds": 0,
+   "baths": 0,
+   "lotSize": 48190,
+   "propertyType": "land",
+   "apn": "6012356708504",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-51905-TX",
+   "defaultDate": "2026-03-06T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T04:03:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-06T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-04T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-06-19T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0067",
+   "address": {
+    "street": "3899 Bellfort Ave",
+    "city": "Katy",
+    "state": "TX",
+    "zip": "77449",
+    "county": "Harris County"
+   },
+   "lat": 29.832567,
+   "lng": -95.721464,
+   "stage": "bank_owned",
+   "estimatedValue": 348000,
+   "listPrice": 269000,
+   "estimatedEquity": 79000,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 2310,
+   "lotSize": 15080,
+   "yearBuilt": 1962,
+   "propertyType": "single_family",
+   "apn": "4106143597875",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 25-49309-TX",
+   "defaultDate": "2025-11-28T12:00:00Z",
+   "auctionDate": "2026-07-28T10:00:00Z",
+   "reoDate": "2026-07-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T21:09:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-28T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-13T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $269,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0068",
+   "address": {
+    "street": "6414 Red Bluff Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77026",
+    "county": "Harris County"
+   },
+   "lat": 29.800387,
+   "lng": -95.335146,
+   "stage": "auction",
+   "estimatedValue": 108000,
+   "openingBid": 67900,
+   "estimatedEquity": 40100,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1360,
+   "lotSize": 2217,
+   "yearBuilt": 1987,
+   "propertyType": "townhouse",
+   "apn": "6870448240290",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-99341-TX",
+   "defaultDate": "2026-07-13T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T19:16:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-05T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0069",
+   "address": {
+    "street": "3347 Oak Forest Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77092",
+    "county": "Harris County"
+   },
+   "lat": 29.836929,
+   "lng": -95.459008,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 340000,
+   "estimatedEquity": 39500,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3510,
+   "lotSize": 8411,
+   "yearBuilt": 1969,
+   "propertyType": "multi_family",
+   "apn": "2062512061733",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-31410-TX",
+   "defaultDate": "2026-08-26T02:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T02:23:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-26T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0070",
+   "address": {
+    "street": "162 Studewood St",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.045554,
+   "lng": -95.409687,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 237000,
+   "estimatedEquity": 36500,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1830,
+   "lotSize": 10269,
+   "yearBuilt": 1959,
+   "propertyType": "single_family",
+   "apn": "5978941166887",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-10272-TX",
+   "defaultDate": "2026-08-29T09:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T12:04:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-29T09:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0071",
+   "address": {
+    "street": "361 Scott St",
+    "city": "Katy",
+    "state": "TX",
+    "zip": "77449",
+    "county": "Harris County"
+   },
+   "lat": 29.837545,
+   "lng": -95.73877,
+   "stage": "auction",
+   "estimatedValue": 284000,
+   "openingBid": 127100,
+   "estimatedEquity": 156900,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 2080,
+   "lotSize": 11040,
+   "yearBuilt": 1971,
+   "propertyType": "single_family",
+   "apn": "3777050444176",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-65204-TX",
+   "defaultDate": "2026-04-24T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T04:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-04-24T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-17T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-19T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0072",
+   "address": {
+    "street": "7022 Red Bluff Rd",
+    "city": "Katy",
+    "state": "TX",
+    "zip": "77449",
+    "county": "Harris County"
+   },
+   "lat": 29.834674,
+   "lng": -95.704631,
+   "stage": "bank_owned",
+   "estimatedValue": 280000,
+   "listPrice": 217000,
+   "estimatedEquity": 63000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2690,
+   "lotSize": 11760,
+   "yearBuilt": 1996,
+   "propertyType": "multi_family",
+   "apn": "2548010406700",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 25-60657-TX",
+   "defaultDate": "2025-10-13T12:00:00Z",
+   "auctionDate": "2026-08-04T10:00:00Z",
+   "reoDate": "2026-08-15T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T10:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-05T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-05T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $233,000"
+    },
+    {
+     "date": "2026-10-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $217,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0073",
+   "address": {
+    "street": "3314 Hickory Hollow Ln",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.057827,
+   "lng": -95.392217,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 256000,
+   "estimatedEquity": 106500,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1460,
+   "lotSize": 8637,
+   "yearBuilt": 2003,
+   "propertyType": "single_family",
+   "apn": "3565178330784",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-48176-TX",
+   "defaultDate": "2026-08-28T18:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T01:26:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-28T18:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0074",
+   "address": {
+    "street": "7914 Wilcrest Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77008",
+    "county": "Harris County"
+   },
+   "lat": 29.79241,
+   "lng": -95.398841,
+   "stage": "bank_owned",
+   "estimatedValue": 508000,
+   "listPrice": 428000,
+   "estimatedEquity": 80000,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3300,
+   "lotSize": 6964,
+   "yearBuilt": 1984,
+   "propertyType": "multi_family",
+   "apn": "1914922039196",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 25-70439-TX",
+   "defaultDate": "2025-09-14T12:00:00Z",
+   "auctionDate": "2026-08-25T10:00:00Z",
+   "reoDate": "2026-08-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-14T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-16T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-14T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $452,000"
+    },
+    {
+     "date": "2026-10-18T12:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $428,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0075",
+   "address": {
+    "street": "3523 Oak Forest Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77026",
+    "county": "Harris County"
+   },
+   "lat": 29.808407,
+   "lng": -95.343659,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 154000,
+   "estimatedEquity": 28500,
+   "beds": 5,
+   "baths": 1.5,
+   "sqft": 3210,
+   "lotSize": 8348,
+   "yearBuilt": 2014,
+   "propertyType": "single_family",
+   "apn": "4422642633722",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-75739-TX",
+   "defaultDate": "2026-07-18T19:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T07:58:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-18T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0076",
+   "address": {
+    "street": "4751 Hickory Hollow Ln",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77092",
+    "county": "Harris County"
+   },
+   "lat": 29.815075,
+   "lng": -95.454009,
+   "stage": "auction",
+   "estimatedValue": 363000,
+   "openingBid": 169300,
+   "estimatedEquity": 193700,
+   "beds": 8,
+   "baths": 4.0,
+   "sqft": 4240,
+   "lotSize": 9058,
+   "yearBuilt": 1982,
+   "propertyType": "multi_family",
+   "apn": "1375978478835",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-48382-TX",
+   "defaultDate": "2026-03-11T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T22:07:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-11T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-05-30T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0077",
+   "address": {
+    "street": "8782 Live Oak St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.744919,
+   "lng": -95.356877,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 111000,
+   "estimatedEquity": 30000,
+   "beds": 0,
+   "baths": 0,
+   "lotSize": 12114,
+   "propertyType": "land",
+   "apn": "7595960987982",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-33938-TX",
+   "defaultDate": "2026-08-17T11:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T05:31:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-17T11:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0078",
+   "address": {
+    "street": "7910 Lockwood Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77083",
+    "county": "Harris County"
+   },
+   "lat": 29.700598,
+   "lng": -95.649928,
+   "stage": "bank_owned",
+   "estimatedValue": 240000,
+   "listPrice": 218000,
+   "estimatedEquity": 22000,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1880,
+   "lotSize": 8593,
+   "yearBuilt": 1975,
+   "propertyType": "single_family",
+   "apn": "6944903769283",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 25-28024-TX",
+   "defaultDate": "2025-11-01T12:00:00Z",
+   "auctionDate": "2026-08-11T10:00:00Z",
+   "reoDate": "2026-08-19T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T22:57:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-11T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-19T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-30T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $230,000"
+    },
+    {
+     "date": "2026-09-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $218,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0079",
+   "address": {
+    "street": "6284 Tidwell Rd",
+    "city": "Katy",
+    "state": "TX",
+    "zip": "77449",
+    "county": "Harris County"
+   },
+   "lat": 29.834751,
+   "lng": -95.712924,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 252000,
+   "estimatedEquity": 104000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2400,
+   "lotSize": 13179,
+   "yearBuilt": 1970,
+   "propertyType": "multi_family",
+   "apn": "9295909340253",
+   "lender": "Keystone Loan Servicing, LLC",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-75377-TX",
+   "defaultDate": "2026-08-09T04:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T21:07:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-09T04:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-23T04:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0080",
+   "address": {
+    "street": "256 Spencer Hwy",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77016",
+    "county": "Harris County"
+   },
+   "lat": 29.863055,
+   "lng": -95.300046,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 111000,
+   "estimatedEquity": 12000,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2820,
+   "lotSize": 1665,
+   "yearBuilt": 2010,
+   "propertyType": "townhouse",
+   "apn": "7277382204899",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-33835-TX",
+   "defaultDate": "2026-09-21T12:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T18:03:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-21T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0081",
+   "address": {
+    "street": "3679 Tidwell Rd",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.060836,
+   "lng": -95.384952,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 298000,
+   "estimatedEquity": 113500,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2710,
+   "lotSize": 8184,
+   "yearBuilt": 1977,
+   "propertyType": "multi_family",
+   "apn": "8904145146224",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-19161-TX",
+   "defaultDate": "2026-08-14T23:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T06:24:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-14T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-08T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0082",
+   "address": {
+    "street": "643 Kirkwood Rd",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.70545,
+   "lng": -95.170221,
+   "stage": "bank_owned",
+   "estimatedValue": 196000,
+   "listPrice": 144000,
+   "estimatedEquity": 52000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 2060,
+   "lotSize": 2096,
+   "yearBuilt": 1956,
+   "propertyType": "townhouse",
+   "apn": "3403522892498",
+   "lender": "Keystone Loan Servicing, LLC",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 25-65195-TX",
+   "defaultDate": "2025-12-30T12:00:00Z",
+   "auctionDate": "2026-07-21T10:00:00Z",
+   "reoDate": "2026-07-23T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T16:20:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-30T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-21T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-23T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-19T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $156,000"
+    },
+    {
+     "date": "2026-09-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $144,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0083",
+   "address": {
+    "street": "8421 Yale St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.70626,
+   "lng": -95.382642,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 411000,
+   "estimatedEquity": 105000,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 2110,
+   "lotSize": 8513,
+   "yearBuilt": 1958,
+   "propertyType": "single_family",
+   "apn": "2405045352475",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-14006-TX",
+   "defaultDate": "2026-07-08T18:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T02:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-08T18:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0084",
+   "address": {
+    "street": "8459 Dairy Ashford Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77083",
+    "county": "Harris County"
+   },
+   "lat": 29.691784,
+   "lng": -95.660079,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 262000,
+   "estimatedEquity": 116500,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 2900,
+   "lotSize": 9263,
+   "yearBuilt": 1949,
+   "propertyType": "single_family",
+   "apn": "6764754108942",
+   "lender": "Summit National Bank",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-78568-TX",
+   "defaultDate": "2026-08-11T16:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T10:45:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-11T16:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-17T16:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0085",
+   "address": {
+    "street": "5329 Almeda Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.727946,
+   "lng": -95.361566,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 420000,
+   "estimatedEquity": 214500,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 1910,
+   "lotSize": 13138,
+   "yearBuilt": 1988,
+   "propertyType": "single_family",
+   "apn": "7428507978504",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-53399-TX",
+   "defaultDate": "2026-07-15T03:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T04:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-15T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-26T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0086",
+   "address": {
+    "street": "5034 Pecan Ln",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77008",
+    "county": "Harris County"
+   },
+   "lat": 29.799435,
+   "lng": -95.402544,
+   "stage": "bank_owned",
+   "estimatedValue": 509000,
+   "listPrice": 395000,
+   "estimatedEquity": 114000,
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 2120,
+   "lotSize": 5989,
+   "yearBuilt": 1965,
+   "propertyType": "single_family",
+   "apn": "7569794713538",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 25-55905-TX",
+   "defaultDate": "2025-12-07T12:00:00Z",
+   "auctionDate": "2026-05-12T10:00:00Z",
+   "reoDate": "2026-05-17T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T06:19:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-07T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-03-29T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-05-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $419,000"
+    },
+    {
+     "date": "2026-07-09T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $395,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0087",
+   "address": {
+    "street": "1658 Live Oak St",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.697743,
+   "lng": -95.201879,
+   "stage": "bank_owned",
+   "estimatedValue": 147000,
+   "listPrice": 118000,
+   "estimatedEquity": 29000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2490,
+   "lotSize": 7194,
+   "yearBuilt": 2018,
+   "propertyType": "multi_family",
+   "apn": "3328966761635",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 25-55284-TX",
+   "defaultDate": "2025-10-16T12:00:00Z",
+   "auctionDate": "2026-08-25T10:00:00Z",
+   "reoDate": "2026-08-30T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T10:25:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-16T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-24T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-30T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-10T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $118,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0088",
+   "address": {
+    "street": "2204 Bissonnet St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.721341,
+   "lng": -95.361981,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 390000,
+   "estimatedEquity": 60500,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1790,
+   "lotSize": 15655,
+   "yearBuilt": 1976,
+   "propertyType": "single_family",
+   "apn": "7761565039285",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-27274-TX",
+   "defaultDate": "2026-06-24T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T13:34:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-24T10:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0089",
+   "address": {
+    "street": "6103 Yale St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77083",
+    "county": "Harris County"
+   },
+   "lat": 29.698197,
+   "lng": -95.648025,
+   "stage": "bank_owned",
+   "estimatedValue": 197000,
+   "listPrice": 144000,
+   "estimatedEquity": 53000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1670,
+   "lotSize": 4990,
+   "yearBuilt": 2007,
+   "propertyType": "single_family",
+   "apn": "7073041793765",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 25-53388-TX",
+   "defaultDate": "2025-09-05T12:00:00Z",
+   "auctionDate": "2026-05-12T10:00:00Z",
+   "reoDate": "2026-05-24T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T14:42:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-05T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-04-06T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-05-24T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $152,000"
+    },
+    {
+     "date": "2026-07-05T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $144,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0090",
+   "address": {
+    "street": "1694 Cypresswood Dr",
+    "city": "Sugar Land",
+    "state": "TX",
+    "zip": "77478",
+    "county": "Fort Bend County"
+   },
+   "lat": 29.626852,
+   "lng": -95.600769,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 366000,
+   "estimatedEquity": 108000,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1730,
+   "lotSize": 5552,
+   "yearBuilt": 1959,
+   "propertyType": "single_family",
+   "apn": "3313300899871",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-57892-TX",
+   "defaultDate": "2026-07-11T11:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-20T11:02:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-11T11:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-17T11:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0091",
+   "address": {
+    "street": "2524 Live Oak St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.731188,
+   "lng": -95.355055,
+   "stage": "auction",
+   "estimatedValue": 362000,
+   "openingBid": 233600,
+   "estimatedEquity": 128400,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 2240,
+   "lotSize": 2444,
+   "yearBuilt": 1975,
+   "propertyType": "townhouse",
+   "apn": "2141667588054",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-69179-TX",
+   "defaultDate": "2026-02-17T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T00:38:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-04-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-05-01T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0092",
+   "address": {
+    "street": "8356 Studewood St",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.071952,
+   "lng": -95.389889,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 294000,
+   "estimatedEquity": 117000,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2320,
+   "lotSize": 6254,
+   "yearBuilt": 1963,
+   "propertyType": "single_family",
+   "apn": "5680942938315",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-52765-TX",
+   "defaultDate": "2026-07-29T20:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T22:56:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-29T20:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0093",
+   "address": {
+    "street": "231 Wilcrest Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77026",
+    "county": "Harris County"
+   },
+   "lat": 29.79021,
+   "lng": -95.302969,
+   "stage": "bank_owned",
+   "estimatedValue": 162000,
+   "listPrice": 149000,
+   "estimatedEquity": 13000,
+   "beds": 4,
+   "baths": 1.0,
+   "sqft": 1870,
+   "lotSize": 4942,
+   "yearBuilt": 1991,
+   "propertyType": "single_family",
+   "apn": "9062226994623",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 25-20998-TX",
+   "defaultDate": "2025-12-10T12:00:00Z",
+   "auctionDate": "2026-09-08T10:00:00Z",
+   "reoDate": "2026-09-17T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-10T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-24T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-10-11T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $154,000"
+    },
+    {
+     "date": "2026-10-19T12:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $149,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0094",
+   "address": {
+    "street": "9483 Dairy Ashford Rd",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.057762,
+   "lng": -95.391683,
+   "stage": "sold_removed",
+   "estimatedValue": 193000,
+   "openingBid": 107200,
+   "estimatedEquity": 85800,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2210,
+   "lotSize": 12629,
+   "yearBuilt": 1951,
+   "propertyType": "single_family",
+   "apn": "9281167410018",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-90739-TX",
+   "defaultDate": "2026-02-05T12:00:00Z",
+   "auctionDate": "2026-07-21T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T05:59:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-05T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-21T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0095",
+   "address": {
+    "street": "3819 Mason Rd Unit 350",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.684483,
+   "lng": -95.194655,
+   "stage": "sold_removed",
+   "estimatedValue": 145000,
+   "openingBid": 102800,
+   "estimatedEquity": 42200,
+   "beds": 1,
+   "baths": 1.0,
+   "sqft": 1020,
+   "yearBuilt": 1953,
+   "propertyType": "condo",
+   "apn": "4913077118275",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 25-95660-TX",
+   "defaultDate": "2025-10-05T12:00:00Z",
+   "auctionDate": "2026-08-11T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T12:10:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-05T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-11T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Foreclosure cancelled \u2014 loan reinstated"
+    }
+   ]
+  },
+  {
+   "id": "tx-0096",
+   "address": {
+    "street": "6812 Studewood St Unit A411",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.70054,
+   "lng": -95.209387,
+   "stage": "auction",
+   "estimatedValue": 168000,
+   "openingBid": 77800,
+   "estimatedEquity": 90200,
+   "beds": 1,
+   "baths": 1.0,
+   "sqft": 710,
+   "yearBuilt": 1974,
+   "propertyType": "condo",
+   "apn": "3359206764151",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-12850-TX",
+   "defaultDate": "2026-04-12T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T23:10:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-04-12T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-07T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-16T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0097",
+   "address": {
+    "street": "6503 Pinemont Dr",
+    "city": "Sugar Land",
+    "state": "TX",
+    "zip": "77478",
+    "county": "Fort Bend County"
+   },
+   "lat": 29.621078,
+   "lng": -95.601955,
+   "stage": "auction",
+   "estimatedValue": 484000,
+   "openingBid": 423200,
+   "estimatedEquity": 60800,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 1650,
+   "lotSize": 14346,
+   "yearBuilt": 2008,
+   "propertyType": "single_family",
+   "apn": "3503430838117",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-78279-TX",
+   "defaultDate": "2026-03-21T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T22:14:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-21T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-17T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0098",
+   "address": {
+    "street": "4445 Magnolia St",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.057902,
+   "lng": -95.375639,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 182000,
+   "estimatedEquity": 26000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1790,
+   "lotSize": 8846,
+   "yearBuilt": 1976,
+   "propertyType": "single_family",
+   "apn": "2084235583044",
+   "lender": "Cardinal Mortgage Company",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-66728-TX",
+   "defaultDate": "2026-07-26T02:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T23:31:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-26T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-03T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "tx-0099",
+   "address": {
+    "street": "317 Dairy Ashford Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.71719,
+   "lng": -95.35394,
+   "stage": "bank_owned",
+   "estimatedValue": 237000,
+   "listPrice": 220000,
+   "estimatedEquity": 17000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2720,
+   "lotSize": 10597,
+   "yearBuilt": 1963,
+   "propertyType": "multi_family",
+   "apn": "4338387292733",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 25-15302-TX",
+   "defaultDate": "2025-11-29T12:00:00Z",
+   "auctionDate": "2026-06-09T10:00:00Z",
+   "reoDate": "2026-06-15T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T07:50:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-09T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-06-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-06-26T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $220,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0100",
+   "address": {
+    "street": "8229 Antoine Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.724557,
+   "lng": -95.360003,
+   "stage": "sold_removed",
+   "estimatedValue": 282000,
+   "openingBid": 197300,
+   "estimatedEquity": 84700,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 1940,
+   "lotSize": 13244,
+   "yearBuilt": 1975,
+   "propertyType": "single_family",
+   "apn": "4076569166327",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-56993-TX",
+   "defaultDate": "2026-03-29T12:00:00Z",
+   "auctionDate": "2026-08-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T22:50:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-04T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0101",
+   "address": {
+    "street": "898 Oak Forest Dr",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.032603,
+   "lng": -95.362408,
+   "stage": "auction",
+   "estimatedValue": 279000,
+   "openingBid": 180000,
+   "estimatedEquity": 99000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2180,
+   "lotSize": 12523,
+   "yearBuilt": 2013,
+   "propertyType": "single_family",
+   "apn": "3104490707305",
+   "lender": "Keystone Loan Servicing, LLC",
+   "trustee": "Barrett & Cole, PLLC",
+   "caseNumber": "TS No. 26-72476-TX",
+   "defaultDate": "2026-04-03T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T21:33:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-04-03T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-07T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0102",
+   "address": {
+    "street": "362 Bellfort Ave",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77026",
+    "county": "Harris County"
+   },
+   "lat": 29.809832,
+   "lng": -95.305182,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 153000,
+   "estimatedEquity": 22000,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2540,
+   "lotSize": 6703,
+   "yearBuilt": 1992,
+   "propertyType": "single_family",
+   "apn": "4738538791115",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS No. 26-95163-TX",
+   "defaultDate": "2026-09-13T01:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T22:54:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-13T01:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "tx-0103",
+   "address": {
+    "street": "2237 Aldine Westfield Rd",
+    "city": "Pasadena",
+    "state": "TX",
+    "zip": "77506",
+    "county": "Harris County"
+   },
+   "lat": 29.706165,
+   "lng": -95.223566,
+   "stage": "bank_owned",
+   "estimatedValue": 210000,
+   "listPrice": 160000,
+   "estimatedEquity": 50000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2540,
+   "lotSize": 6569,
+   "yearBuilt": 2011,
+   "propertyType": "single_family",
+   "apn": "5366153071882",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-36478-TX",
+   "defaultDate": "2026-02-05T12:00:00Z",
+   "auctionDate": "2026-08-25T10:00:00Z",
+   "reoDate": "2026-09-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T14:18:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-05T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-08T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-01T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-28T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $160,000"
+    }
+   ]
+  },
+  {
+   "id": "tx-0104",
+   "address": {
+    "street": "7410 Oak Forest Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77004",
+    "county": "Harris County"
+   },
+   "lat": 29.722075,
+   "lng": -95.348105,
+   "stage": "auction",
+   "estimatedValue": 419000,
+   "openingBid": 235800,
+   "estimatedEquity": 183200,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2380,
+   "lotSize": 4806,
+   "yearBuilt": 2011,
+   "propertyType": "single_family",
+   "apn": "8994276713539",
+   "lender": "Cardinal Mortgage Company",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS No. 26-73199-TX",
+   "defaultDate": "2026-08-11T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T12:23:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-11T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "tx-0105",
+   "address": {
+    "street": "3189 Bellfort Ave",
+    "city": "Spring",
+    "state": "TX",
+    "zip": "77373",
+    "county": "Harris County"
+   },
+   "lat": 30.070443,
+   "lng": -95.37802,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 217000,
+   "estimatedEquity": 10000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2590,
+   "lotSize": 7298,
+   "yearBuilt": 2004,
+   "propertyType": "single_family",
+   "apn": "5823192272351",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Mason Reid Law Group",
+   "caseNumber": "TS No. 26-14786-TX",
+   "defaultDate": "2026-09-22T16:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T08:56:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-22T16:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0106",
+   "address": {
+    "street": "1606 Ashby St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.735185,
+   "lng": -84.4154,
+   "stage": "bank_owned",
+   "estimatedValue": 242000,
+   "listPrice": 230000,
+   "estimatedEquity": 12000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2150,
+   "lotSize": 13958,
+   "yearBuilt": 1957,
+   "propertyType": "multi_family",
+   "apn": "10 147399 2516",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-203615",
+   "defaultDate": "2025-09-20T12:00:00Z",
+   "auctionDate": "2026-07-14T10:00:00Z",
+   "reoDate": "2026-07-23T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T19:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-20T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-31T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-23T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-02T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $230,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0107",
+   "address": {
+    "street": "5646 Ashby St",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.744394,
+   "lng": -84.272209,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 224000,
+   "estimatedEquity": 43000,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2260,
+   "lotSize": 15048,
+   "yearBuilt": 1985,
+   "propertyType": "single_family",
+   "apn": "17 263863 8948",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-569418",
+   "defaultDate": "2026-09-19T07:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T21:01:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-19T07:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0108",
+   "address": {
+    "street": "8795 Powder Springs St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30331",
+    "county": "Fulton County"
+   },
+   "lat": 33.717782,
+   "lng": -84.531954,
+   "stage": "sold_removed",
+   "estimatedValue": 220000,
+   "openingBid": 163600,
+   "estimatedEquity": 56400,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2360,
+   "lotSize": 8788,
+   "yearBuilt": 1952,
+   "propertyType": "single_family",
+   "apn": "14 135388 2770",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-650802",
+   "defaultDate": "2026-04-02T12:00:00Z",
+   "auctionDate": "2026-05-12T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T08:31:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-04-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-12T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0109",
+   "address": {
+    "street": "9188 Peachtree Ave",
+    "city": "Stone Mountain",
+    "state": "GA",
+    "zip": "30083",
+    "county": "DeKalb County"
+   },
+   "lat": 33.788301,
+   "lng": -84.197775,
+   "stage": "bank_owned",
+   "estimatedValue": 73000,
+   "listPrice": 68000,
+   "estimatedEquity": 5000,
+   "beds": 0,
+   "baths": 0,
+   "lotSize": 42604,
+   "propertyType": "land",
+   "apn": "13 231557 3530",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-771088",
+   "defaultDate": "2025-12-26T12:00:00Z",
+   "auctionDate": "2026-09-01T10:00:00Z",
+   "reoDate": "2026-09-09T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T10:01:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-26T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-28T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-09T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-23T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $68,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0110",
+   "address": {
+    "street": "4990 Dogwood Dr",
+    "city": "Lithonia",
+    "state": "GA",
+    "zip": "30058",
+    "county": "DeKalb County"
+   },
+   "lat": 33.729726,
+   "lng": -84.108633,
+   "stage": "auction",
+   "estimatedValue": 230000,
+   "openingBid": 122200,
+   "estimatedEquity": 107800,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2510,
+   "lotSize": 14848,
+   "yearBuilt": 1950,
+   "propertyType": "single_family",
+   "apn": "10 207282 7278",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-255632",
+   "defaultDate": "2026-07-09T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T22:05:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-09T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-12T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0111",
+   "address": {
+    "street": "109 Lucile Ave",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.756102,
+   "lng": -84.252684,
+   "stage": "bank_owned",
+   "estimatedValue": 218000,
+   "listPrice": 206000,
+   "estimatedEquity": 12000,
+   "beds": 5,
+   "baths": 1.0,
+   "sqft": 2680,
+   "lotSize": 5610,
+   "yearBuilt": 1982,
+   "propertyType": "single_family",
+   "apn": "14 186843 5740",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-25-528807",
+   "defaultDate": "2025-10-18T12:00:00Z",
+   "auctionDate": "2026-07-21T10:00:00Z",
+   "reoDate": "2026-07-30T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T17:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-18T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-03T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-30T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-11T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $206,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0112",
+   "address": {
+    "street": "2697 Lee St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.735497,
+   "lng": -84.434206,
+   "stage": "bank_owned",
+   "estimatedValue": 205000,
+   "listPrice": 182000,
+   "estimatedEquity": 23000,
+   "beds": 2,
+   "baths": 1.5,
+   "sqft": 1280,
+   "lotSize": 14386,
+   "yearBuilt": 1961,
+   "propertyType": "single_family",
+   "apn": "11 170246 4093",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-402392",
+   "defaultDate": "2025-10-31T12:00:00Z",
+   "auctionDate": "2026-08-25T10:00:00Z",
+   "reoDate": "2026-08-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T05:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-31T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-21T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-24T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $182,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0113",
+   "address": {
+    "street": "8991 Lee St",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.603151,
+   "lng": -84.46248,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 195000,
+   "estimatedEquity": 18000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1040,
+   "lotSize": 5360,
+   "yearBuilt": 1989,
+   "propertyType": "single_family",
+   "apn": "12 203319 9048",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-316019",
+   "defaultDate": "2026-10-08T00:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T00:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-08T00:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-10-15T00:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0114",
+   "address": {
+    "street": "1288 Cascade Rd",
+    "city": "Lithonia",
+    "state": "GA",
+    "zip": "30058",
+    "county": "DeKalb County"
+   },
+   "lat": 33.723578,
+   "lng": -84.11154,
+   "stage": "bank_owned",
+   "estimatedValue": 204000,
+   "listPrice": 157000,
+   "estimatedEquity": 47000,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1620,
+   "lotSize": 8457,
+   "yearBuilt": 2016,
+   "propertyType": "single_family",
+   "apn": "15 208712 2991",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-25-250190",
+   "defaultDate": "2025-11-22T12:00:00Z",
+   "auctionDate": "2026-06-23T10:00:00Z",
+   "reoDate": "2026-07-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T03:33:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-22T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-11T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-04T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-07-25T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $157,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0115",
+   "address": {
+    "street": "4780 Redan Rd",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.743534,
+   "lng": -84.249077,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 218000,
+   "estimatedEquity": 30000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 2120,
+   "lotSize": 11188,
+   "yearBuilt": 1988,
+   "propertyType": "single_family",
+   "apn": "17 286698 3660",
+   "lender": "Summit National Bank",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-256993",
+   "defaultDate": "2026-08-07T18:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T03:22:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-07T18:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-01T18:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0116",
+   "address": {
+    "street": "7996 Ashby St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30315",
+    "county": "Fulton County"
+   },
+   "lat": 33.702805,
+   "lng": -84.380892,
+   "stage": "bank_owned",
+   "estimatedValue": 208000,
+   "listPrice": 161000,
+   "estimatedEquity": 47000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1900,
+   "lotSize": 15402,
+   "yearBuilt": 2009,
+   "propertyType": "single_family",
+   "apn": "17 154093 1811",
+   "lender": "Summit National Bank",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-716709",
+   "defaultDate": "2026-02-25T12:00:00Z",
+   "auctionDate": "2026-06-16T10:00:00Z",
+   "reoDate": "2026-06-20T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T02:04:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-25T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-12T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-06-20T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-07-06T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $161,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0117",
+   "address": {
+    "street": "1503 Hollywood Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.73259,
+   "lng": -84.402811,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 257000,
+   "estimatedEquity": 128000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2240,
+   "lotSize": 15558,
+   "yearBuilt": 1988,
+   "propertyType": "single_family",
+   "apn": "13 295398 8292",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-104119",
+   "defaultDate": "2026-08-18T23:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T02:37:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-18T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0118",
+   "address": {
+    "street": "9803 Peachtree Ave",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.783815,
+   "lng": -84.437278,
+   "stage": "auction",
+   "estimatedValue": 361000,
+   "openingBid": 171100,
+   "estimatedEquity": 189900,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2150,
+   "lotSize": 9441,
+   "yearBuilt": 2009,
+   "propertyType": "single_family",
+   "apn": "17 217571 8149",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-679719",
+   "defaultDate": "2026-03-08T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T04:33:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-03-08T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-04-14T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0119",
+   "address": {
+    "street": "9421 Hollywood Rd",
+    "city": "Stone Mountain",
+    "state": "GA",
+    "zip": "30083",
+    "county": "DeKalb County"
+   },
+   "lat": 33.780014,
+   "lng": -84.186128,
+   "stage": "bank_owned",
+   "estimatedValue": 231000,
+   "listPrice": 196000,
+   "estimatedEquity": 35000,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1660,
+   "lotSize": 11069,
+   "yearBuilt": 1949,
+   "propertyType": "single_family",
+   "apn": "16 134856 5151",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-562409",
+   "defaultDate": "2025-10-12T12:00:00Z",
+   "auctionDate": "2026-09-22T10:00:00Z",
+   "reoDate": "2026-09-29T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T03:06:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-12T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-16T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-29T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0120",
+   "address": {
+    "street": "9511 Washington Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.798357,
+   "lng": -84.43602,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 328000,
+   "estimatedEquity": 170500,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2410,
+   "lotSize": 13208,
+   "yearBuilt": 1949,
+   "propertyType": "multi_family",
+   "apn": "16 110877 3753",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-775726",
+   "defaultDate": "2026-08-02T23:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T17:43:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-02T23:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0121",
+   "address": {
+    "street": "2350 Peachtree Ave",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.611247,
+   "lng": -84.467976,
+   "stage": "bank_owned",
+   "estimatedValue": 220000,
+   "listPrice": 184000,
+   "estimatedEquity": 36000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1610,
+   "lotSize": 14172,
+   "yearBuilt": 1969,
+   "propertyType": "single_family",
+   "apn": "12 181724 3226",
+   "lender": "Summit National Bank",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-341449",
+   "defaultDate": "2025-09-10T12:00:00Z",
+   "auctionDate": "2026-07-28T10:00:00Z",
+   "reoDate": "2026-08-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-16T05:39:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-10T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-28T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-04T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-17T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $184,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0122",
+   "address": {
+    "street": "3755 Candler Rd Unit 304",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.798539,
+   "lng": -84.454742,
+   "stage": "auction",
+   "estimatedValue": 264000,
+   "openingBid": 200000,
+   "estimatedEquity": 64000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1350,
+   "yearBuilt": 1997,
+   "propertyType": "condo",
+   "apn": "14 270689 1772",
+   "lender": "Cardinal Mortgage Company",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-894260",
+   "defaultDate": "2026-05-12T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T22:32:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-12T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-11T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-06T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0123",
+   "address": {
+    "street": "4369 Washington Rd",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.607723,
+   "lng": -84.491441,
+   "stage": "bank_owned",
+   "estimatedValue": 162000,
+   "listPrice": 125000,
+   "estimatedEquity": 37000,
+   "beds": 5,
+   "baths": 2.0,
+   "sqft": 2620,
+   "lotSize": 6234,
+   "yearBuilt": 1965,
+   "propertyType": "single_family",
+   "apn": "14 240015 7377",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-812763",
+   "defaultDate": "2025-11-20T12:00:00Z",
+   "auctionDate": "2026-08-04T10:00:00Z",
+   "reoDate": "2026-08-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T16:39:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-11-20T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-03T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-05T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $125,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0124",
+   "address": {
+    "street": "6474 Oakview Rd",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.632703,
+   "lng": -84.47692,
+   "stage": "auction",
+   "estimatedValue": 242000,
+   "openingBid": 180000,
+   "estimatedEquity": 62000,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1320,
+   "lotSize": 8844,
+   "yearBuilt": 1949,
+   "propertyType": "single_family",
+   "apn": "16 229761 2187",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-880884",
+   "defaultDate": "2026-04-22T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T12:07:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-04-22T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-08T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-04T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0125",
+   "address": {
+    "street": "7813 Rockbridge Rd",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.739817,
+   "lng": -84.262892,
+   "stage": "auction",
+   "estimatedValue": 188000,
+   "openingBid": 132900,
+   "estimatedEquity": 55100,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1680,
+   "lotSize": 9093,
+   "yearBuilt": 1990,
+   "propertyType": "single_family",
+   "apn": "10 178737 3447",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-294127",
+   "defaultDate": "2026-02-17T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T15:23:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-04-09T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0126",
+   "address": {
+    "street": "9047 Campbellton Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30315",
+    "county": "Fulton County"
+   },
+   "lat": 33.727404,
+   "lng": -84.406328,
+   "stage": "bank_owned",
+   "estimatedValue": 198000,
+   "listPrice": 174000,
+   "estimatedEquity": 24000,
+   "beds": 5,
+   "baths": 2.0,
+   "sqft": 2900,
+   "lotSize": 11871,
+   "yearBuilt": 1961,
+   "propertyType": "single_family",
+   "apn": "10 248141 2751",
+   "lender": "Crescent Capital Lending",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-604790",
+   "defaultDate": "2026-02-14T12:00:00Z",
+   "auctionDate": "2026-07-07T10:00:00Z",
+   "reoDate": "2026-07-19T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T14:44:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-14T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-07T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-19T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-12T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $186,000"
+    },
+    {
+     "date": "2026-09-02T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $174,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0127",
+   "address": {
+    "street": "6803 Lucile Ave",
+    "city": "East Point",
+    "state": "GA",
+    "zip": "30344",
+    "county": "Fulton County"
+   },
+   "lat": 33.660789,
+   "lng": -84.440032,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 174000,
+   "estimatedEquity": 7000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 1850,
+   "lotSize": 10173,
+   "yearBuilt": 1974,
+   "propertyType": "single_family",
+   "apn": "16 169980 3830",
+   "lender": "Cardinal Mortgage Company",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-561602",
+   "defaultDate": "2026-09-25T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-25T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-10-17T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0128",
+   "address": {
+    "street": "8120 Jonesboro Rd Unit B125",
+    "city": "East Point",
+    "state": "GA",
+    "zip": "30344",
+    "county": "Fulton County"
+   },
+   "lat": 33.660261,
+   "lng": -84.432219,
+   "stage": "bank_owned",
+   "estimatedValue": 158000,
+   "listPrice": 150000,
+   "estimatedEquity": 8000,
+   "beds": 1,
+   "baths": 1.0,
+   "sqft": 920,
+   "yearBuilt": 1983,
+   "propertyType": "condo",
+   "apn": "10 142573 6498",
+   "lender": "Harbor Point Mortgage",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-376284",
+   "defaultDate": "2025-12-02T12:00:00Z",
+   "auctionDate": "2026-09-15T10:00:00Z",
+   "reoDate": "2026-09-23T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T06:12:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-05T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-23T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-10-07T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $150,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0129",
+   "address": {
+    "street": "6692 Lucile Ave",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.78483,
+   "lng": -84.435166,
+   "stage": "auction",
+   "estimatedValue": 413000,
+   "openingBid": 266100,
+   "estimatedEquity": 146900,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 2080,
+   "lotSize": 10850,
+   "yearBuilt": 1999,
+   "propertyType": "single_family",
+   "apn": "15 177367 5387",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-128775",
+   "defaultDate": "2026-06-29T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-14T20:30:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-08T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0130",
+   "address": {
+    "street": "5720 Metropolitan Pkwy",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.719267,
+   "lng": -84.433208,
+   "stage": "bank_owned",
+   "estimatedValue": 349000,
+   "listPrice": 289000,
+   "estimatedEquity": 60000,
+   "beds": 5,
+   "baths": 2.5,
+   "sqft": 2670,
+   "lotSize": 7741,
+   "yearBuilt": 1964,
+   "propertyType": "single_family",
+   "apn": "17 252399 6882",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-106081",
+   "defaultDate": "2025-09-12T12:00:00Z",
+   "auctionDate": "2026-07-07T10:00:00Z",
+   "reoDate": "2026-07-18T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T00:49:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-12T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-05-22T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-07-18T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $307,000"
+    },
+    {
+     "date": "2026-09-04T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $289,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0131",
+   "address": {
+    "street": "1047 Candler Rd Unit A377",
+    "city": "Stone Mountain",
+    "state": "GA",
+    "zip": "30083",
+    "county": "DeKalb County"
+   },
+   "lat": 33.774892,
+   "lng": -84.18812,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 219000,
+   "estimatedEquity": 85000,
+   "beds": 2,
+   "baths": 2.0,
+   "sqft": 1460,
+   "yearBuilt": 1980,
+   "propertyType": "condo",
+   "apn": "12 281126 8710",
+   "lender": "Bluewater Home Finance",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-806543",
+   "defaultDate": "2026-09-26T19:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T16:25:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-26T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-10-03T19:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0132",
+   "address": {
+    "street": "8344 Jonesboro Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.796505,
+   "lng": -84.423874,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 402000,
+   "estimatedEquity": 54000,
+   "beds": 5,
+   "baths": 3.0,
+   "sqft": 2910,
+   "lotSize": 13195,
+   "yearBuilt": 1960,
+   "propertyType": "single_family",
+   "apn": "17 182930 6948",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-965585",
+   "defaultDate": "2026-09-18T02:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T16:14:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-18T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0133",
+   "address": {
+    "street": "9544 Main St",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.621517,
+   "lng": -84.485926,
+   "stage": "bank_owned",
+   "estimatedValue": 152000,
+   "listPrice": 144000,
+   "estimatedEquity": 8000,
+   "beds": 5,
+   "baths": 2.0,
+   "sqft": 2630,
+   "lotSize": 12574,
+   "yearBuilt": 1963,
+   "propertyType": "single_family",
+   "apn": "14 136438 6348",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-489789",
+   "defaultDate": "2025-09-15T12:00:00Z",
+   "auctionDate": "2026-09-08T10:00:00Z",
+   "reoDate": "2026-09-13T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T10:55:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-15T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-24T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-25T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $144,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0134",
+   "address": {
+    "street": "8940 Oakview Rd",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.739494,
+   "lng": -84.264745,
+   "stage": "auction",
+   "estimatedValue": 319000,
+   "openingBid": 203100,
+   "estimatedEquity": 115900,
+   "beds": 6,
+   "baths": 3.0,
+   "sqft": 3980,
+   "lotSize": 10251,
+   "yearBuilt": 1979,
+   "propertyType": "multi_family",
+   "apn": "13 168335 6259",
+   "lender": "Summit National Bank",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-496847",
+   "defaultDate": "2026-05-24T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T19:55:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-05-24T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-23T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0135",
+   "address": {
+    "street": "1433 Pine Valley Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.790877,
+   "lng": -84.441698,
+   "stage": "auction",
+   "estimatedValue": 345000,
+   "openingBid": 245900,
+   "estimatedEquity": 99100,
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2920,
+   "lotSize": 14414,
+   "yearBuilt": 2004,
+   "propertyType": "single_family",
+   "apn": "11 297626 8240",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-196262",
+   "defaultDate": "2026-02-14T12:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T22:06:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-02-14T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-03-25T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0136",
+   "address": {
+    "street": "8939 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30318",
+    "county": "Fulton County"
+   },
+   "lat": 33.786065,
+   "lng": -84.44057,
+   "stage": "sold_removed",
+   "estimatedValue": 334000,
+   "openingBid": 260500,
+   "estimatedEquity": 73500,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1740,
+   "lotSize": 10178,
+   "yearBuilt": 1989,
+   "propertyType": "single_family",
+   "apn": "11 220789 5606",
+   "lender": "Summit National Bank",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-975621",
+   "defaultDate": "2026-01-29T12:00:00Z",
+   "auctionDate": "2026-08-04T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T18:24:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-01-29T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-04T10:00:00Z",
+     "stage": "sold_removed",
+     "title": "Sold to third party at auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0137",
+   "address": {
+    "street": "4400 Jonesboro Rd",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.713402,
+   "lng": -84.421982,
+   "stage": "auction",
+   "estimatedValue": 277000,
+   "openingBid": 239000,
+   "estimatedEquity": 38000,
+   "beds": 5,
+   "baths": 2.0,
+   "sqft": 3540,
+   "lotSize": 6112,
+   "yearBuilt": 1981,
+   "propertyType": "single_family",
+   "apn": "15 252099 9742",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-343010",
+   "defaultDate": "2026-08-02T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T12:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-02T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-10T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-10-12T12:00:00Z",
+     "stage": "auction",
+     "title": "Auction date postponed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0138",
+   "address": {
+    "street": "2145 Ashby St",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.73761,
+   "lng": -84.40297,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 266000,
+   "estimatedEquity": 132500,
+   "beds": 3,
+   "baths": 3.0,
+   "sqft": 1740,
+   "lotSize": 5420,
+   "yearBuilt": 1996,
+   "propertyType": "single_family",
+   "apn": "16 219059 6828",
+   "lender": "Riverbend Bank, N.A.",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-792139",
+   "defaultDate": "2026-09-21T00:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T09:02:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-21T00:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0139",
+   "address": {
+    "street": "5941 Jonesboro Rd",
+    "city": "Marietta",
+    "state": "GA",
+    "zip": "30060",
+    "county": "Cobb County"
+   },
+   "lat": 33.951988,
+   "lng": -84.559489,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 248000,
+   "estimatedEquity": 124000,
+   "beds": 5,
+   "baths": 1.5,
+   "sqft": 3090,
+   "lotSize": 13324,
+   "yearBuilt": 1954,
+   "propertyType": "single_family",
+   "apn": "11 170958 5020",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-752974",
+   "defaultDate": "2026-06-27T09:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T19:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-06-27T09:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0140",
+   "address": {
+    "street": "8147 Metropolitan Pkwy",
+    "city": "Lithonia",
+    "state": "GA",
+    "zip": "30058",
+    "county": "DeKalb County"
+   },
+   "lat": 33.707402,
+   "lng": -84.120793,
+   "stage": "auction",
+   "estimatedValue": 202000,
+   "openingBid": 176900,
+   "estimatedEquity": 25100,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 1670,
+   "lotSize": 15669,
+   "yearBuilt": 1949,
+   "propertyType": "single_family",
+   "apn": "16 257419 2619",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-875563",
+   "defaultDate": "2026-08-01T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-10T13:13:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-01T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-19T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0141",
+   "address": {
+    "street": "7853 Metropolitan Pkwy",
+    "city": "Stone Mountain",
+    "state": "GA",
+    "zip": "30083",
+    "county": "DeKalb County"
+   },
+   "lat": 33.803484,
+   "lng": -84.204301,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 264000,
+   "estimatedEquity": 134000,
+   "beds": 3,
+   "baths": 2.0,
+   "sqft": 2270,
+   "lotSize": 9367,
+   "yearBuilt": 1989,
+   "propertyType": "single_family",
+   "apn": "17 285755 9468",
+   "lender": "Gulf Coast Mortgage Servicing",
+   "trustee": "Delta Default Services",
+   "caseNumber": "TS# GA-26-469114",
+   "defaultDate": "2026-10-14T00:00:00Z",
+   "auctionDate": "2026-11-03T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T09:39:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-14T00:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0142",
+   "address": {
+    "street": "1983 Covington Hwy",
+    "city": "College Park",
+    "state": "GA",
+    "zip": "30349",
+    "county": "Fulton County"
+   },
+   "lat": 33.634002,
+   "lng": -84.471481,
+   "stage": "bank_owned",
+   "estimatedValue": 135000,
+   "listPrice": 105000,
+   "estimatedEquity": 30000,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1630,
+   "lotSize": 6485,
+   "yearBuilt": 2018,
+   "propertyType": "single_family",
+   "apn": "15 189420 6935",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-25-121538",
+   "defaultDate": "2025-12-12T12:00:00Z",
+   "auctionDate": "2026-07-21T10:00:00Z",
+   "reoDate": "2026-08-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-12T02:41:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-12-12T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-06-10T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-01T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-08-20T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $114,000"
+    },
+    {
+     "date": "2026-09-13T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $105,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0143",
+   "address": {
+    "street": "4970 Donald Lee Hollowell Pkwy",
+    "city": "Lithonia",
+    "state": "GA",
+    "zip": "30058",
+    "county": "DeKalb County"
+   },
+   "lat": 33.680705,
+   "lng": -84.104375,
+   "stage": "bank_owned",
+   "estimatedValue": 247000,
+   "listPrice": 209000,
+   "estimatedEquity": 38000,
+   "beds": 3,
+   "baths": 1.5,
+   "sqft": 1660,
+   "lotSize": 7937,
+   "yearBuilt": 2009,
+   "propertyType": "single_family",
+   "apn": "14 130256 9930",
+   "lender": "Peachtree Mortgage Trust",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-25-631208",
+   "defaultDate": "2025-09-13T12:00:00Z",
+   "auctionDate": "2026-06-02T10:00:00Z",
+   "reoDate": "2026-06-12T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-11T11:21:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-04-27T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-06-12T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-07-08T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $209,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0144",
+   "address": {
+    "street": "1169 Donald Lee Hollowell Pkwy",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.729146,
+   "lng": -84.430409,
+   "stage": "auction",
+   "estimatedValue": 263000,
+   "openingBid": 218400,
+   "estimatedEquity": 44600,
+   "beds": 2,
+   "baths": 1.0,
+   "sqft": 1310,
+   "lotSize": 12266,
+   "yearBuilt": 1968,
+   "propertyType": "single_family",
+   "apn": "11 207734 8410",
+   "lender": "Cardinal Mortgage Company",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-452452",
+   "defaultDate": "2026-07-10T12:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T20:26:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-10T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-23T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0145",
+   "address": {
+    "street": "8920 Donald Lee Hollowell Pkwy",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30310",
+    "county": "Fulton County"
+   },
+   "lat": 33.716816,
+   "lng": -84.420645,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 353000,
+   "estimatedEquity": 137500,
+   "beds": 4,
+   "baths": 1.5,
+   "sqft": 1990,
+   "lotSize": 9600,
+   "yearBuilt": 1983,
+   "propertyType": "single_family",
+   "apn": "11 157645 2054",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-527654",
+   "defaultDate": "2026-09-14T02:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-15T02:31:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-09-14T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0146",
+   "address": {
+    "street": "5482 Old National Hwy",
+    "city": "Marietta",
+    "state": "GA",
+    "zip": "30060",
+    "county": "Cobb County"
+   },
+   "lat": 33.950673,
+   "lng": -84.554333,
+   "stage": "bank_owned",
+   "estimatedValue": 257000,
+   "listPrice": 240000,
+   "estimatedEquity": 17000,
+   "beds": 3,
+   "baths": 1.0,
+   "sqft": 2100,
+   "lotSize": 13863,
+   "yearBuilt": 1985,
+   "propertyType": "single_family",
+   "apn": "16 197398 5627",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-121327",
+   "defaultDate": "2025-10-13T12:00:00Z",
+   "auctionDate": "2026-09-08T10:00:00Z",
+   "reoDate": "2026-09-12T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-18T11:04:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-10-13T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-08-06T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-09-12T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-10-11T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $240,000"
+    }
+   ]
+  },
+  {
+   "id": "ga-0147",
+   "address": {
+    "street": "8722 Jonesboro Rd",
+    "city": "Marietta",
+    "state": "GA",
+    "zip": "30060",
+    "county": "Cobb County"
+   },
+   "lat": 33.9354,
+   "lng": -84.541347,
+   "stage": "auction",
+   "estimatedValue": 216000,
+   "openingBid": 161200,
+   "estimatedEquity": 54800,
+   "beds": 2,
+   "baths": 2.5,
+   "sqft": 1420,
+   "lotSize": 10845,
+   "yearBuilt": 1975,
+   "propertyType": "single_family",
+   "apn": "13 199513 3915",
+   "lender": "Lone Star Lending Corp.",
+   "trustee": "Hollis & Grant, LLP",
+   "caseNumber": "TS# GA-26-599171",
+   "defaultDate": "2026-07-19T12:00:00Z",
+   "auctionDate": "2026-12-01T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-13T05:26:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-07-19T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-09-15T12:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    }
+   ]
+  },
+  {
+   "id": "ga-0148",
+   "address": {
+    "street": "7602 Jonesboro Rd",
+    "city": "Decatur",
+    "state": "GA",
+    "zip": "30032",
+    "county": "DeKalb County"
+   },
+   "lat": 33.746815,
+   "lng": -84.293032,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 274000,
+   "estimatedEquity": 128000,
+   "beds": 4,
+   "baths": 2.0,
+   "sqft": 2200,
+   "lotSize": 8112,
+   "yearBuilt": 1981,
+   "propertyType": "single_family",
+   "apn": "15 169736 5092",
+   "lender": "Magnolia Federal Savings",
+   "trustee": "Southern Trustee Corp.",
+   "caseNumber": "TS# GA-26-833522",
+   "defaultDate": "2026-10-09T02:00:00Z",
+   "auctionDate": "2027-01-05T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-19T02:00:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-10-09T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-10-19T02:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of sale filed"
+    }
+   ]
+  },
+  {
+   "id": "ga-0149",
+   "address": {
+    "street": "7254 Jonesboro Rd",
+    "city": "East Point",
+    "state": "GA",
+    "zip": "30344",
+    "county": "Fulton County"
+   },
+   "lat": 33.687423,
+   "lng": -84.459759,
+   "stage": "pre_foreclosure",
+   "estimatedValue": 192000,
+   "estimatedEquity": 25000,
+   "beds": 5,
+   "baths": 1.5,
+   "sqft": 3120,
+   "lotSize": 10194,
+   "yearBuilt": 1958,
+   "propertyType": "single_family",
+   "apn": "17 154189 5585",
+   "lender": "Pinecrest Home Loans, LLC",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-26-847120",
+   "defaultDate": "2026-08-13T03:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T17:41:00Z",
+   "statusHistory": [
+    {
+     "date": "2026-08-13T03:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    }
+   ]
+  },
+  {
+   "id": "ga-0150",
+   "address": {
+    "street": "3380 Peachtree Ave",
+    "city": "Stone Mountain",
+    "state": "GA",
+    "zip": "30083",
+    "county": "DeKalb County"
+   },
+   "lat": 33.806062,
+   "lng": -84.204888,
+   "stage": "bank_owned",
+   "estimatedValue": 192000,
+   "listPrice": 166000,
+   "estimatedEquity": 26000,
+   "beds": 4,
+   "baths": 3.0,
+   "sqft": 2030,
+   "lotSize": 10580,
+   "yearBuilt": 2001,
+   "propertyType": "single_family",
+   "apn": "14 112360 6753",
+   "lender": "Summit National Bank",
+   "trustee": "Whitfield Trustee Services",
+   "caseNumber": "TS# GA-25-138613",
+   "defaultDate": "2025-09-03T12:00:00Z",
+   "auctionDate": "2026-08-18T10:00:00Z",
+   "reoDate": "2026-08-28T10:00:00Z",
+   "imageUrls": [],
+   "lastUpdated": "2026-10-17T21:34:00Z",
+   "statusHistory": [
+    {
+     "date": "2025-09-03T12:00:00Z",
+     "stage": "pre_foreclosure",
+     "title": "Notice of default recorded"
+    },
+    {
+     "date": "2026-07-02T10:00:00Z",
+     "stage": "auction",
+     "title": "Scheduled for auction"
+    },
+    {
+     "date": "2026-08-28T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Reverted to lender at auction"
+    },
+    {
+     "date": "2026-09-18T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Listed for sale at $173,000"
+    },
+    {
+     "date": "2026-10-15T10:00:00Z",
+     "stage": "bank_owned",
+     "title": "Price reduced to $166,000"
+    }
+   ]
+  }
+ ]
+}
