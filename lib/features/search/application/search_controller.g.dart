@@ -8,11 +8,14 @@ part of 'search_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Search text is independent of the filters shared with Scan.
 
 @ProviderFor(SearchQuery)
 final searchQueryProvider = SearchQueryProvider._();
 
+/// Search text is independent of the filters shared with Scan.
 final class SearchQueryProvider extends $NotifierProvider<SearchQuery, String> {
+  /// Search text is independent of the filters shared with Scan.
   SearchQueryProvider._()
     : super(
         from: null,
@@ -31,28 +34,33 @@ final class SearchQueryProvider extends $NotifierProvider<SearchQuery, String> {
   @override
   SearchQuery create() => SearchQuery();
 
-  Override overrideWithValue(String value) => $ProviderOverride(
-    origin: this,
-    providerOverride: $SyncValueProvider<String>(value),
-  );
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
 }
 
-String _$searchQueryHash() => r'c8a90d93ef0ca8452630d7894553f819d431a18b';
+String _$searchQueryHash() => r'68c9f04059ac5dd606ce4d54eb6db42293c9986b';
+
+/// Search text is independent of the filters shared with Scan.
 
 abstract class _$SearchQuery extends $Notifier<String> {
   String build();
-
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
     final ref = this.ref as $Ref<String, String>;
-    final element = ref.element
-        as $ClassProviderElement<
-          AnyNotifier<String, String>,
-          String,
-          Object?,
-          Object?
-        >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String, String>,
+              String,
+              Object?,
+              Object?
+            >;
     return element.handleCreate(ref, build);
   }
 }
@@ -89,7 +97,9 @@ final class SearchResultsProvider
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<List<Property>> create(Ref ref) => searchResults(ref);
+  FutureOr<List<Property>> create(Ref ref) {
+    return searchResults(ref);
+  }
 }
 
-String _$searchResultsHash() => r'12d18c06bf39c6fa0319e5703d50f65b97c78033';
+String _$searchResultsHash() => r'10fcc1c88b0492d5779a5c63f047afc2e3dac4c3';
