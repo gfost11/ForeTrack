@@ -164,6 +164,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         child: const Padding(
                           padding: EdgeInsets.all(AppSpacing.sm),
                           child: Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(AppIcons.sort),
                               SizedBox(width: AppSpacing.sm),

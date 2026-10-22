@@ -40,9 +40,41 @@ device or emulator for final platform verification.
 ```bash
 flutter pub get
 flutter run                 # pick a device (see "Emulators" below)
-flutter test                # 60 tests
+flutter test                # 73 tests
 flutter analyze             # must stay clean
 ```
+
+### Thursday class demo (Android)
+
+On a machine with Flutter and the Android SDK installed, run from the repo root:
+
+```powershell
+flutter doctor
+flutter pub get
+flutter devices
+flutter run -d <android-device-id>
+```
+
+For an installable debug APK, run `flutter build apk --debug` and copy
+`build/app/outputs/flutter-apk/app-debug.apk` to an Android device. With a
+device connected by USB, `adb install -r build/app/outputs/flutter-apk/app-debug.apk`
+installs it. The APK is a debug build for class testing, not a Play Store
+release. Run `flutter build web` for a web build in `build/web` (web cannot
+exercise Android location, haptics, or notifications).
+
+Demo path: skip onboarding, open **Scan** for sample map properties, open
+**Search** and filter/sort a result, open its **Property Detail**, save it to
+**Watchlist**, save a Scan area as a search, and open **Drive Mode**. Grant
+location when Android asks; **Simulate a drive** works without a real trip.
+The properties are synthetic sample data. Alerts are checked while the app
+is open; they do not arrive while the app is closed.
+
+On Windows, if Flutter requests Developer Mode for desktop plugin symlinks
+while you only need Android, run `flutter config --no-enable-windows-desktop`
+and then rerun `flutter pub get`. Use a normal `flutter run` or
+`flutter build apk --debug` for the first Android build so Flutter generates
+the Android plugin registrant. Re-enable Windows builds later with
+`flutter config --enable-windows-desktop`.
 
 ### Code generation
 

@@ -6,7 +6,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/database/database_providers.dart';
-import '../../../core/routing/app_router.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
@@ -53,12 +52,7 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(saved ? 'Saved to Watchlist' : 'Removed from Watchlist'),
-        action: saved
-            ? SnackBarAction(
-                label: 'View',
-                onPressed: () => context.go(Routes.watchlist),
-              )
-            : null,
+        duration: const Duration(seconds: 3),
       ),
     );
   }
