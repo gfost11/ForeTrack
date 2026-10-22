@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../settings/application/settings_controller.dart';
 import '../domain/property.dart';
+import 'api_property_repository.dart';
 import 'mock_property_repository.dart';
 import 'property_repository.dart';
 
@@ -14,6 +15,10 @@ const mockDataAsset = 'assets/data/properties.json';
 /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
 @Riverpod(keepAlive: true)
 PropertyRepository propertyRepository(Ref ref) {
+  const apiUrl = String.fromEnvironment('FORETRACK_API_URL');
+  if (apiUrl.isNotEmpty) {
+    return ApiPropertyRepository.withBaseUrl(apiUrl);
+  }
   return MockPropertyRepository(
     loadJson: () => rootBundle.loadString(mockDataAsset),
     isOffline: () => ref.read(settingsProvider).simulateOffline,
