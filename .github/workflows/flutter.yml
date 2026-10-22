@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -34,8 +38,4 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ForeTrack-class-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 3
+      - run: test -s build/app/outputs/flutter-apk/app-release.apk
