@@ -19,15 +19,17 @@ a new one.**
 | Models, filter engine, repositories, mock data | ✅ Done | Foundation | below |
 | Local database (watchlist, notes, saved searches) | ✅ Done | Foundation | below |
 | Map Scanner (home) | ✅ Done | Foundation | — |
-| Property Detail + deal calculator | 🔲 To build | Workstream A | [01](docs/tasks/01-property-detail.md) |
-| Search & Filters screen | 🔲 To build | Workstream B | [02](docs/tasks/02-search.md) |
-| Watchlist | 🔲 To build | Workstream B | [03](docs/tasks/03-watchlist.md) |
-| Saved Searches & Alerts | 🔲 To build | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
-| Drive Mode | 🔲 To build | Workstream A | [05](docs/tasks/05-drive-mode.md) |
-| Onboarding & Settings | 🔲 To build | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
+| Property Detail + deal calculator | ✅ Implemented | Workstream A | [01](docs/tasks/01-property-detail.md) |
+| Search & Filters screen | ✅ Implemented | Workstream B | [02](docs/tasks/02-search.md) |
+| Watchlist | ✅ Implemented | Workstream B | [03](docs/tasks/03-watchlist.md) |
+| Saved Searches & Alerts | ✅ Foreground MVP | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
+| Drive Mode | ✅ Implemented | Workstream A | [05](docs/tasks/05-drive-mode.md) |
+| Onboarding & Settings | ✅ Implemented | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
 
-Unbuilt screens show a `FeaturePlaceholder` naming the workstream and task doc,
-so the app always runs end-to-end.
+Alerts are checked while the app is open (every two minutes and on resume).
+Background delivery while the app is closed requires a platform scheduler and
+a production data source. GPS, haptics, and notification presentation need a
+device or emulator for final platform verification.
 
 ---
 

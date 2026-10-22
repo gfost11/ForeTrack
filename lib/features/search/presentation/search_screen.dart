@@ -23,6 +23,7 @@ import '../application/active_filter.dart';
 import '../application/search_controller.dart';
 import '../domain/property_filter.dart';
 import 'filter_sheet.dart';
+import 'save_search_sheet.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key, this.focusOnOpen = false});
@@ -82,6 +83,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(searchQueryProvider, (_, next) {
+      if (next != _text.text.trim()) {
+        _text.value = TextEditingValue(
+          text: next,
+          selection: TextSelection.collapsed(offset: next.length),
+        );
+      }
+    });
     final palette = context.palette;
     final filter = ref.watch(activePropertyFilterProvider);
     final query = ref.watch(searchQueryProvider);
@@ -128,7 +137,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Row(
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       OutlinedButton.icon(
                         onPressed: _openFilters,
@@ -139,7 +151,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               : 'Filters (${filter.activeCount})',
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm),
                       PopupMenuButton<SortOption>(
                         tooltip: 'Sort results',
                         initialValue: filter.sort,
@@ -159,6 +170,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               Text('Sort'),
                             ],
                           ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Save search',
+                        icon: const Icon(AppIcons.saveSearch),
+                        onPressed: () => showSaveSearchSheet(
+                          context,
+                          filter: filter.copyWith(query: _text.text.trim()),
                         ),
                       ),
                     ],

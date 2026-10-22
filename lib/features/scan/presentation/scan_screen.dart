@@ -23,6 +23,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property.dart';
 import '../../search/application/active_filter.dart';
 import '../../search/presentation/filter_sheet.dart';
+import '../../search/presentation/save_search_sheet.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/scan_controller.dart';
 import 'widgets/map_pins.dart';
@@ -309,6 +310,21 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                     state: scan,
                     filter: filter,
                     unit: unit,
+                    trailing: scan.area is RadiusArea
+                        ? IconButton(
+                            tooltip: 'Save this area',
+                            icon: const Icon(AppIcons.saveSearch),
+                            onPressed: () {
+                              final area = scan.area! as RadiusArea;
+                              showSaveSearchSheet(
+                                context,
+                                filter: filter,
+                                center: area.center,
+                                radiusMiles: area.radiusMiles,
+                              );
+                            },
+                          )
+                        : null,
                     onRadiusChanged: _applyRadius,
                     onToggleStage: (stage) {
                       final stages = {...filter.stages};

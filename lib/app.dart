@@ -5,6 +5,7 @@ import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/tokens.dart';
 import 'features/settings/application/settings_controller.dart';
+import 'features/search/application/background_refresh.dart';
 
 class ForeTrackApp extends ConsumerWidget {
   const ForeTrackApp({super.key});
@@ -14,19 +15,21 @@ class ForeTrackApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
     final mode = ref.watch(settingsProvider.select((s) => s.themeMode));
 
-    return MaterialApp.router(
-      title: 'ForeTrack',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: switch (mode) {
-        AppThemeMode.system => ThemeMode.system,
-        AppThemeMode.light => ThemeMode.light,
-        AppThemeMode.dark => ThemeMode.dark,
-      },
-      themeAnimationDuration: AppMotion.slow,
-      themeAnimationCurve: AppMotion.curve,
-      routerConfig: router,
+    return BackgroundRefresh(
+      child: MaterialApp.router(
+        title: 'ForeTrack',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: switch (mode) {
+          AppThemeMode.system => ThemeMode.system,
+          AppThemeMode.light => ThemeMode.light,
+          AppThemeMode.dark => ThemeMode.dark,
+        },
+        themeAnimationDuration: AppMotion.slow,
+        themeAnimationCurve: AppMotion.curve,
+        routerConfig: router,
+      ),
     );
   }
 }

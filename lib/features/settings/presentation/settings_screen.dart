@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/services/location_service.dart';
+import '../../../core/services/notification_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_icons.dart';
 import '../../../core/widgets/segmented_control.dart';
+import '../../search/application/alert_checker.dart';
 import '../application/settings_controller.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -19,11 +21,24 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   LocationAccess? _locationAccess;
+  bool? _notificationsEnabled;
 
   @override
   void initState() {
     super.initState();
     _refreshLocation();
+    _refreshNotifications();
+  }
+
+  Future<void> _refreshNotifications() async {
+    try {
+      final enabled = await ref
+          .read(notificationServiceProvider)
+          .permissionEnabled();
+      if (mounted) setState(() => _notificationsEnabled = enabled);
+    } catch (_) {
+      // The platform may not expose notification permission status.
+    }
   }
 
   Future<void> _refreshLocation() async {
@@ -67,6 +82,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onChanged: controller.setDistanceUnit,
           ),
           const _SectionTitle('Notifications'),
+          if (_notificationsEnabled == false)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(AppIcons.error),
+              title: const Text('Notifications are off for this app'),
+              subtitle: const Text(
+                'Enable them to receive saved-search alerts.',
+              ),
+              trailing: TextButton(
+                onPressed: () async {
+                  await ref
+                      .read(notificationServiceProvider)
+                      .requestPermission();
+                  if (mounted) await _refreshNotifications();
+                },
+                child: const Text('Enable'),
+              ),
+            ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('New matches for saved searches'),
@@ -146,13 +179,32 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               value: settings.simulateOffline,
               onChanged: controller.setSimulateOffline,
             ),
-            const ListTile(
+            ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text('Run alert check now'),
-              subtitle: Text(
-                'Available when saved-search alerts are implemented',
-              ),
-              enabled: false,
+              title: const Text('Run alert check now'),
+              onTap: () async {
+                try {
+                  final result = await ref
+                      .read(alertCheckerProvider)
+                      .run(simulate: true);
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          '${result.newMatches} new matches, '
+                          '${result.watchlistChanges} watchlist changes',
+                        ),
+                      ),
+                    );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Alert check failed: $e')),
+                    );
+                  }
+                }
+              },
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,

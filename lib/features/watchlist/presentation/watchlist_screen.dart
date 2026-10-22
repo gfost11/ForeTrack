@@ -14,19 +14,28 @@ import '../../../core/widgets/segmented_control.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property_stage.dart';
+import '../../search/presentation/saved_searches_list.dart';
 import '../application/watchlist_controller.dart';
 import 'widgets/tag_editor_sheet.dart';
 
 class WatchlistScreen extends ConsumerStatefulWidget {
-  const WatchlistScreen({super.key});
+  const WatchlistScreen({super.key, this.showSearches = false});
+
+  final bool showSearches;
 
   @override
   ConsumerState<WatchlistScreen> createState() => _WatchlistScreenState();
 }
 
 class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
-  var _segment = 0;
+  late var _segment = widget.showSearches ? 1 : 0;
   String? _tag;
+
+  @override
+  void didUpdateWidget(covariant WatchlistScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.showSearches && !oldWidget.showSearches) _segment = 1;
+  }
 
   Future<void> _editTags(TrackedProperty item) async {
     final tags = await showModalBottomSheet<List<String>>(
@@ -139,11 +148,7 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
             ),
             Expanded(
               child: _segment == 1
-                  // Workstream C will replace this with SavedSearchesList.
-                  ? const EmptyState(
-                      title: 'No saved searches yet',
-                      message: 'Save a search to track new matches and alerts.',
-                    )
+                  ? const SavedSearchesList()
                   : items.when(
                       loading: () => const SkeletonList(),
                       error: (error, _) => ErrorState(
