@@ -156,4 +156,3 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) {
         ),
   );
 }
-

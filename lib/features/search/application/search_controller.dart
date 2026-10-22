@@ -21,9 +21,9 @@ Future<List<Property>> searchResults(Ref ref) {
   final query = ref.watch(searchQueryProvider);
   final filter = ref.watch(activePropertyFilterProvider);
   ref.watch(dataRevisionProvider);
-  ref.watch(settingsProvider.select((settings) => settings.simulateOffline));
+  // The mock repository reads this setting when queried.
+  ref.watch(settingsProvider);
   return ref
       .watch(propertyRepositoryProvider)
       .searchByQuery(query, filter: filter);
 }
-

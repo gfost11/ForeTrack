@@ -93,4 +93,3 @@ final class SearchResultsProvider
 }
 
 String _$searchResultsHash() => r'12d18c06bf39c6fa0319e5703d50f65b97c78033';
-
