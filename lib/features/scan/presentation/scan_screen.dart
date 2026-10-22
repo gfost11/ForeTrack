@@ -271,7 +271,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 ),
                 _TopBar(
                   filterCount: filter.activeCount,
-                  onSearch: () => context.go('/search'),
+                  onSearch: () => context.go('/search?focus=1'),
                   onFilters: _openFilters,
                 ),
                 _ScanThisAreaPill(
