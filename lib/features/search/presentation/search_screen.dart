@@ -302,12 +302,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
-              // TODO(workstream-c): open the save-search sheet once it lands.
-              const IconButton(
-                tooltip: 'Save this search',
-                icon: Icon(AppIcons.saveSearch),
-                onPressed: null,
-              ),
             ],
           );
         }

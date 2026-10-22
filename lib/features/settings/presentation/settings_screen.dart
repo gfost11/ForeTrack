@@ -9,6 +9,8 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_icons.dart';
 import '../../../core/widgets/segmented_control.dart';
+import '../../property/data/property_providers.dart';
+import '../../property/data/property_repository.dart';
 import '../../search/application/alert_checker.dart';
 import '../application/settings_controller.dart';
 
@@ -171,14 +173,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             title: Text('App version'),
             trailing: Text('1.0.0'),
           ),
-          if (kDebugMode) ...[
-            const _SectionTitle('Developer'),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Simulate offline'),
-              value: settings.simulateOffline,
-              onChanged: controller.setSimulateOffline,
-            ),
+          if (ref.watch(propertyRepositoryProvider)
+              is SimulatesMarketActivity) ...[
+            const _SectionTitle('Sample data demo'),
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Run alert check now'),
@@ -205,6 +202,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   }
                 }
               },
+            ),
+          ],
+          if (kDebugMode) ...[
+            const _SectionTitle('Developer'),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Simulate offline'),
+              value: settings.simulateOffline,
+              onChanged: controller.setSimulateOffline,
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,

@@ -30,6 +30,9 @@ Alerts are checked while the app is open (every two minutes and on resume).
 Background delivery while the app is closed requires a platform scheduler and
 a production data source. GPS, haptics, and notification presentation need a
 device or emulator for final platform verification.
+With the sample data source, Settings → **Run alert check now** injects a
+synthetic change for a repeatable notification demo; timed checks only read
+the current data.
 
 ---
 
@@ -71,12 +74,14 @@ The artifact is retained for three days.
 
 Demo path: skip onboarding, open **Scan** for sample map properties (if your
 current location has no sample results, expand the sheet and tap **Explore
-sample area in Baton Rouge**), open
-**Search** and filter/sort a result, open its **Property Detail**, save it to
-**Watchlist**, save a Scan area as a search, and open **Drive Mode**. Grant
-location when Android asks; **Simulate a drive** works without a real trip.
-The properties are synthetic sample data. Alerts are checked while the app
-is open; they do not arrive while the app is closed.
+sample area in Baton Rouge**). Open **Search** and filter/sort a result, open
+its **Property Detail**, save it to **Watchlist**, save a Scan area as a
+search, and open **Drive Mode**. Grant location when Android asks;
+**Simulate a drive** works without a real trip. To demonstrate a guaranteed
+new-match notification, save an unfiltered Search with alerts on, allow
+notifications, then tap **Settings → Run alert check now**. The properties
+are synthetic sample data. Alerts are checked while the app is open; they do
+not arrive while the app is closed.
 
 On Windows, if Flutter requests Developer Mode for desktop plugin symlinks
 while you only need Android, run `flutter config --no-enable-windows-desktop`

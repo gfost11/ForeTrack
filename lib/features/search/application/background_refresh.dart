@@ -49,12 +49,14 @@ class _BackgroundRefreshState extends ConsumerState<BackgroundRefresh> {
   }
 
   Future<void> _check() async {
-    if (!mounted || _checking || !ref.read(settingsProvider).onboardingComplete) {
+    if (!mounted ||
+        _checking ||
+        !ref.read(settingsProvider).onboardingComplete) {
       return;
     }
     _checking = true;
     try {
-      await ref.read(alertCheckerProvider).run(simulate: true);
+      await ref.read(alertCheckerProvider).run();
     } catch (_) {
       // Foreground refresh is opportunistic; the next resume/timer retries.
     } finally {
