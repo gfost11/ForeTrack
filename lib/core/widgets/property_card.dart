@@ -279,11 +279,15 @@ class _PriceRow extends StatelessWidget {
         ),
         if (equity != null) ...[
           const SizedBox(width: AppSpacing.sm),
-          Text(
-            '${equity.round()}% eq.',
-            style: t.labelMedium!.copyWith(
-              color: equity >= 20 ? p.accent : p.textSecondary,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              '${equity.round()}% eq.',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: t.labelMedium!.copyWith(
+                color: equity >= 20 ? p.accent : p.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
