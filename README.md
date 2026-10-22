@@ -118,14 +118,14 @@ side, rerun `build_runner`, and commit the result.
    a system image with **Google APIs** (needed for location) → Finish.
 4. Point Flutter at the SDK (only if `flutter doctor` can't find it) and accept
    licenses:
-   ```bash
-   flutter config --android-sdk "%LOCALAPPDATA%\Android\Sdk"   # Windows
+   ```powershell
+   flutter config --android-sdk "$env:LOCALAPPDATA\Android\Sdk"   # Windows PowerShell
    flutter doctor --android-licenses
    ```
 5. Run it:
-   ```bash
+   ```powershell
    flutter emulators                    # list
-   flutter emulators --launch <id>      # start
+   flutter emulators --launch YOUR_DEVICE_ID
    flutter run
    ```
 6. **Fake a location** for the map and Drive Mode: emulator `⋯` (Extended
