@@ -1,20 +1,313 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/database/database_providers.dart';
+import '../../../core/routing/app_router.dart';
+import '../../../core/services/location_service.dart';
+import '../../../core/theme/app_palette.dart';
+import '../../../core/theme/tokens.dart';
+import '../../../core/utils/formatters.dart';
+import '../../../core/utils/geo.dart';
+import '../../../core/utils/haptics.dart';
+import '../../../core/widgets/app_chips.dart';
 import '../../../core/widgets/app_icons.dart';
-import '../../../core/widgets/feature_placeholder.dart';
+import '../../../core/widgets/property_card.dart';
+import '../../../core/widgets/skeleton.dart';
+import '../../../core/widgets/state_views.dart';
+import '../../property/domain/property.dart';
+import '../../settings/application/settings_controller.dart';
+import '../application/active_filter.dart';
+import '../application/search_controller.dart';
+import '../domain/property_filter.dart';
+import 'filter_sheet.dart';
 
-/// TODO(workstream-b): Search & Filters. See docs/tasks/02-search.md.
-class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key});
+class SearchScreen extends ConsumerStatefulWidget {
+  const SearchScreen({super.key, this.focusOnOpen = false});
+
+  /// The Scan search pill requests focus; tapping the tab does not.
+  final bool focusOnOpen;
 
   @override
-  Widget build(BuildContext context) => const FeaturePlaceholder(
-    title: 'Search',
-    icon: AppIcons.search,
-    summary:
-        'Search by address, city, ZIP or county with filters, sorting and '
-        'removable filter chips.',
-    taskDoc: 'docs/tasks/02-search.md',
-    workstream: 'Workstream B',
-  );
+  ConsumerState<SearchScreen> createState() => _SearchScreenState();
 }
+
+class _SearchScreenState extends ConsumerState<SearchScreen> {
+  late final TextEditingController _text = TextEditingController(
+    text: ref.read(searchQueryProvider),
+  );
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _onQueryChanged(String value) {
+    setState(() {});
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) ref.read(searchQueryProvider.notifier).set(value);
+    });
+  }
+
+  void _setQuery(String value) {
+    _debounce?.cancel();
+    _text.value = TextEditingValue(
+      text: value,
+      selection: TextSelection.collapsed(offset: value.length),
+    );
+    ref.read(searchQueryProvider.notifier).set(value);
+    setState(() {});
+  }
+
+  Future<void> _openFilters() async {
+    final updated = await showFilterSheet(
+      context,
+      ref.read(activePropertyFilterProvider),
+    );
+    if (updated != null) {
+      ref.read(activePropertyFilterProvider.notifier).set(updated);
+    }
+  }
+
+  Future<void> _toggleSave(Property property) async {
+    final saved = await ref.read(watchlistRepositoryProvider).toggle(property);
+    if (saved) Haptics.success();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final filter = ref.watch(activePropertyFilterProvider);
+    final query = ref.watch(searchQueryProvider);
+    final results = ref.watch(searchResultsProvider);
+    final location = ref.watch(lastKnownLocationProvider);
+    final unit = ref.watch(settingsProvider).distanceUnit;
+    final chips = filter.describe();
+
+    return Scaffold(
+      backgroundColor: palette.background,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                AppSpacing.lg,
+                AppSpacing.gutter,
+                AppSpacing.sm,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Search',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  TextField(
+                    controller: _text,
+                    autofocus: widget.focusOnOpen,
+                    textInputAction: TextInputAction.search,
+                    onChanged: _onQueryChanged,
+                    decoration: InputDecoration(
+                      hintText: 'Address, city, ZIP, county',
+                      prefixIcon: const Icon(AppIcons.search),
+                      suffixIcon: _text.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: 'Clear search',
+                              icon: const Icon(AppIcons.close),
+                              onPressed: () => _setQuery(''),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: _openFilters,
+                        icon: const Icon(AppIcons.filters),
+                        label: Text(
+                          filter.activeCount == 0
+                              ? 'Filters'
+                              : 'Filters (${filter.activeCount})',
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      PopupMenuButton<SortOption>(
+                        tooltip: 'Sort results',
+                        initialValue: filter.sort,
+                        onSelected: (sort) => ref
+                            .read(activePropertyFilterProvider.notifier)
+                            .set(filter.copyWith(sort: sort)),
+                        itemBuilder: (_) => [
+                          for (final sort in SortOption.values)
+                            PopupMenuItem(value: sort, child: Text(sort.label)),
+                        ],
+                        child: const Padding(
+                          padding: EdgeInsets.all(AppSpacing.sm),
+                          child: Row(
+                            children: [
+                              Icon(AppIcons.sort),
+                              SizedBox(width: AppSpacing.sm),
+                              Text('Sort'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (chips.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    SizedBox(
+                      height: 52,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: chips.length + 1,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(width: AppSpacing.sm),
+                        itemBuilder: (context, index) {
+                          if (index == chips.length) {
+                            return TextButton(
+                              onPressed: () => ref
+                                  .read(activePropertyFilterProvider.notifier)
+                                  .reset(),
+                              child: const Text('Clear all'),
+                            );
+                          }
+                          final chip = chips[index];
+                          return RemovableChip(
+                            label: chip.label,
+                            color: chip.stage == null
+                                ? null
+                                : palette.stageForeground(chip.stage!),
+                            onRemove: () => ref
+                                .read(activePropertyFilterProvider.notifier)
+                                .set(chip.remove()),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                  if (query.isEmpty) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    SizedBox(
+                      height: 42,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          for (final pick in const [
+                            'Baton Rouge',
+                            'Houston',
+                            'Atlanta',
+                            '70808',
+                            '77002',
+                            '30303',
+                          ])
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                right: AppSpacing.sm,
+                              ),
+                              child: ActionChip(
+                                label: Text(pick),
+                                onPressed: () => _setQuery(pick),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Expanded(
+              child: results.when(
+                loading: () => const SkeletonList(compact: false),
+                error: (error, _) => ErrorState(
+                  error: error,
+                  onRetry: () => ref.invalidate(searchResultsProvider),
+                ),
+                data: (properties) =>
+                    _results(properties, filter, location, unit),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _results(
+    List<Property> properties,
+    PropertyFilter filter,
+    GeoPoint? location,
+    DistanceUnit unit,
+  ) {
+    if (properties.isEmpty) {
+      return EmptyState(
+        title: 'No matches',
+        message: filter.hasCriteria
+            ? 'Try removing a filter or searching another area.'
+            : 'Try a city, ZIP, county, or street address.',
+        actionLabel: filter.hasCriteria ? 'Clear filters' : null,
+        onAction: filter.hasCriteria
+            ? () => ref.read(activePropertyFilterProvider.notifier).reset()
+            : null,
+      );
+    }
+
+    return ListView.separated(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.gutter,
+        AppSpacing.sm,
+        AppSpacing.gutter,
+        AppSpacing.xxl,
+      ),
+      itemCount: properties.length + 1,
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${properties.length} results · ${filter.sort.label}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              // TODO(workstream-c): open the save-search sheet once it lands.
+              const IconButton(
+                tooltip: 'Save this search',
+                icon: Icon(AppIcons.saveSearch),
+                onPressed: null,
+              ),
+            ],
+          );
+        }
+        final property = properties[index - 1];
+        final saved = ref.watch(isSavedProvider(property.id)).value ?? false;
+        final heroTag = propertyHeroTag('search', property.id);
+        return PropertyCard(
+          property: property,
+          heroTag: heroTag,
+          distanceMiles: location == null
+              ? null
+              : Geo.distanceMiles(location, property.location),
+          unit: unit,
+          isSaved: saved,
+          onToggleSave: () => _toggleSave(property),
+          onTap: () =>
+              context.push(Routes.property(property.id), extra: heroTag),
+        );
+      },
+    );
+  }
+}
+

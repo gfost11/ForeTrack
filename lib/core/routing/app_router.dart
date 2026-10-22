@@ -73,7 +73,9 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.search,
-                builder: (context, state) => const SearchScreen(),
+                builder: (context, state) => SearchScreen(
+                  focusOnOpen: state.uri.queryParameters['focus'] == '1',
+                ),
               ),
             ],
           ),
@@ -154,3 +156,4 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) {
         ),
   );
 }
+
