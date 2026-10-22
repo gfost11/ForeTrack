@@ -73,7 +73,9 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.search,
-                builder: (context, state) => const SearchScreen(),
+                builder: (context, state) => SearchScreen(
+                  focusOnOpen: state.uri.queryParameters['focus'] == '1',
+                ),
               ),
             ],
           ),
@@ -81,7 +83,9 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.watchlist,
-                builder: (context, state) => const WatchlistScreen(),
+                builder: (context, state) => WatchlistScreen(
+                  showSearches: state.uri.queryParameters.containsKey('search'),
+                ),
               ),
             ],
           ),

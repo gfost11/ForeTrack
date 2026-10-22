@@ -23,6 +23,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property.dart';
 import '../../search/application/active_filter.dart';
 import '../../search/presentation/filter_sheet.dart';
+import '../../search/presentation/save_search_sheet.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/scan_controller.dart';
 import 'widgets/map_pins.dart';
@@ -202,6 +203,16 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
         .scanRadius(center, radiusMiles: miles);
   }
 
+  Future<void> _exploreSampleArea() async {
+    ref.read(activePropertyFilterProvider.notifier).reset();
+    const area = ScanArea.radius(center: kDefaultCenter, radiusMiles: 5);
+    _fitArea(area);
+    setState(() => _moved = false);
+    await ref
+        .read(scanControllerProvider.notifier)
+        .scanRadius(kDefaultCenter, radiusMiles: 5);
+  }
+
   Future<void> _openFilters() async {
     final current = ref.read(activePropertyFilterProvider);
     final result = await showFilterSheet(context, current);
@@ -271,7 +282,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 ),
                 _TopBar(
                   filterCount: filter.activeCount,
-                  onSearch: () => context.go('/search'),
+                  onSearch: () => context.go('/search?focus=1'),
                   onFilters: _openFilters,
                 ),
                 _ScanThisAreaPill(
@@ -309,6 +320,21 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                     state: scan,
                     filter: filter,
                     unit: unit,
+                    trailing: scan.area is RadiusArea
+                        ? IconButton(
+                            tooltip: 'Save this area',
+                            icon: const Icon(AppIcons.saveSearch),
+                            onPressed: () {
+                              final area = scan.area! as RadiusArea;
+                              showSaveSearchSheet(
+                                context,
+                                filter: filter,
+                                center: area.center,
+                                radiusMiles: area.radiusMiles,
+                              );
+                            },
+                          )
+                        : null,
                     onRadiusChanged: _applyRadius,
                     onToggleStage: (stage) {
                       final stages = {...filter.stages};
@@ -469,18 +495,28 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           final canWiden = scan.radiusMiles < kRadiusStops.last;
           return [
             SliverToBoxAdapter(
-              child: EmptyState(
-                compact: true,
-                title: 'No foreclosures here yet',
-                message: ref.read(activePropertyFilterProvider).hasCriteria
-                    ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
-                    : 'Try widening the radius or scanning a different area.',
-                actionLabel: canWiden ? 'Widen radius' : null,
-                onAction: canWiden
-                    ? () => _applyRadius(
-                        kRadiusStops.firstWhere((r) => r > scan.radiusMiles),
-                      )
-                    : null,
+              child: Column(
+                children: [
+                  EmptyState(
+                    compact: true,
+                    title: 'No foreclosures here yet',
+                    message: ref.read(activePropertyFilterProvider).hasCriteria
+                        ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
+                        : 'Try widening the radius or scanning a different area.',
+                    actionLabel: canWiden ? 'Widen radius' : null,
+                    onAction: canWiden
+                        ? () => _applyRadius(
+                            kRadiusStops.firstWhere(
+                              (r) => r > scan.radiusMiles,
+                            ),
+                          )
+                        : null,
+                  ),
+                  TextButton(
+                    onPressed: _exploreSampleArea,
+                    child: const Text('Explore sample area in Baton Rouge'),
+                  ),
+                ],
               ),
             ),
           ];

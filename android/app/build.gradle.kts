@@ -36,6 +36,11 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // JNI-backed plugins look up generated Java methods at runtime.
+            // Keep them intact for the class APK; revisit shrinking with
+            // plugin-specific keep rules before a store release.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

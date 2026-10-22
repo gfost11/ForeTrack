@@ -19,15 +19,20 @@ a new one.**
 | Models, filter engine, repositories, mock data | ✅ Done | Foundation | below |
 | Local database (watchlist, notes, saved searches) | ✅ Done | Foundation | below |
 | Map Scanner (home) | ✅ Done | Foundation | — |
-| Property Detail + deal calculator | 🔲 To build | Workstream A | [01](docs/tasks/01-property-detail.md) |
-| Search & Filters screen | 🔲 To build | Workstream B | [02](docs/tasks/02-search.md) |
-| Watchlist | 🔲 To build | Workstream B | [03](docs/tasks/03-watchlist.md) |
-| Saved Searches & Alerts | 🔲 To build | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
-| Drive Mode | 🔲 To build | Workstream A | [05](docs/tasks/05-drive-mode.md) |
-| Onboarding & Settings | 🔲 To build | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
+| Property Detail + deal calculator | ✅ Implemented | Workstream A | [01](docs/tasks/01-property-detail.md) |
+| Search & Filters screen | ✅ Implemented | Workstream B | [02](docs/tasks/02-search.md) |
+| Watchlist | ✅ Implemented | Workstream B | [03](docs/tasks/03-watchlist.md) |
+| Saved Searches & Alerts | ✅ Foreground MVP | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
+| Drive Mode | ✅ Implemented | Workstream A | [05](docs/tasks/05-drive-mode.md) |
+| Onboarding & Settings | ✅ Implemented | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
 
-Unbuilt screens show a `FeaturePlaceholder` naming the workstream and task doc,
-so the app always runs end-to-end.
+Alerts are checked while the app is open (every two minutes and on resume).
+Background delivery while the app is closed requires a platform scheduler and
+a production data source. GPS, haptics, and notification presentation need a
+device or emulator for final platform verification.
+With the sample data source, Settings → **Run alert check now** injects a
+synthetic change for a repeatable notification demo; timed checks only read
+the current data.
 
 ---
 
@@ -38,9 +43,52 @@ so the app always runs end-to-end.
 ```bash
 flutter pub get
 flutter run                 # pick a device (see "Emulators" below)
-flutter test                # 60 tests
+flutter test                # 73 tests
 flutter analyze             # must stay clean
 ```
+
+### Thursday class demo (Android)
+
+On a machine with Flutter and the Android SDK installed, run from the repo root:
+
+```powershell
+flutter doctor
+flutter pub get
+flutter devices
+flutter run -d <android-device-id>
+```
+
+For an installable debug APK, run `flutter build apk --debug` and copy
+`build/app/outputs/flutter-apk/app-debug.apk` to an Android device. With a
+device connected by USB, `adb install -r build/app/outputs/flutter-apk/app-debug.apk`
+installs it. The APK is a debug build for class testing, not a Play Store
+release. For a smaller class APK, run `flutter build apk --release` and install
+`build/app/outputs/flutter-apk/app-release.apk`; it is currently signed with
+the debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
+exercise Android location, haptics, or notifications).
+
+The PR's **Flutter checks** workflow also builds the Android APK, so teammates
+can verify the build on GitHub Actions. Actions artifact storage is currently
+full, so the APK is not attached to the run; build from the PR branch with the
+command above to get an installable copy.
+
+Demo path: skip onboarding, open **Scan** for sample map properties (if your
+current location has no sample results, expand the sheet and tap **Explore
+sample area in Baton Rouge**). Open **Search** and filter/sort a result, open
+its **Property Detail**, save it to **Watchlist**, save a Scan area as a
+search, and open **Drive Mode**. Grant location when Android asks;
+**Simulate a drive** works without a real trip. To demonstrate a guaranteed
+new-match notification, save an unfiltered Search with alerts on, allow
+notifications, then tap **Settings → Run alert check now**. The properties
+are synthetic sample data. Alerts are checked while the app is open; they do
+not arrive while the app is closed.
+
+On Windows, if Flutter requests Developer Mode for desktop plugin symlinks
+while you only need Android, run `flutter config --no-enable-windows-desktop`
+and then rerun `flutter pub get`. Use a normal `flutter run` or
+`flutter build apk --debug` for the first Android build so Flutter generates
+the Android plugin registrant. Re-enable Windows builds later with
+`flutter config --enable-windows-desktop`.
 
 ### Code generation
 
@@ -70,14 +118,14 @@ side, rerun `build_runner`, and commit the result.
    a system image with **Google APIs** (needed for location) → Finish.
 4. Point Flutter at the SDK (only if `flutter doctor` can't find it) and accept
    licenses:
-   ```bash
-   flutter config --android-sdk "%LOCALAPPDATA%\Android\Sdk"   # Windows
+   ```powershell
+   flutter config --android-sdk "$env:LOCALAPPDATA\Android\Sdk"   # Windows PowerShell
    flutter doctor --android-licenses
    ```
 5. Run it:
-   ```bash
+   ```powershell
    flutter emulators                    # list
-   flutter emulators --launch <id>      # start
+   flutter emulators --launch YOUR_DEVICE_ID
    flutter run
    ```
 6. **Fake a location** for the map and Drive Mode: emulator `⋯` (Extended
