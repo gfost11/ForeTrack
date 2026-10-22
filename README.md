@@ -64,6 +64,11 @@ release. For a smaller class APK, run `flutter build apk --release` and install
 the debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
 exercise Android location, haptics, or notifications).
 
+Teammates can download the same class APK from a successful PR's **Flutter
+checks** run: open the run in GitHub Actions, then download the
+**ForeTrack-class-android-apk** artifact. Unzip it to get `app-release.apk`.
+The artifact is retained for three days.
+
 Demo path: skip onboarding, open **Scan** for sample map properties (if your
 current location has no sample results, expand the sheet and tap **Explore
 sample area in Baton Rouge**), open
