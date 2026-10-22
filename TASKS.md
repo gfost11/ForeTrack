@@ -13,8 +13,8 @@ implementation status is in the [README](README.md).
   build, and server smoke test.
 - [x] Server component: local HTTP API over synthetic property data
   (`dart run tool/serve.dart`).
-- [ ] Merge the integrated app and server from PR #7 into `main` after team
-  review.
+- [x] Merge the integrated app from PR #7 into `main`.
+- [ ] Review and merge the server and task-list PR into `main`.
 - [ ] Record and submit the demo video (student owner).
 - [ ] Confirm the team roster satisfies the four-student requirement.
 
