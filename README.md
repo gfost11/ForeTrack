@@ -59,10 +59,14 @@ For an installable debug APK, run `flutter build apk --debug` and copy
 `build/app/outputs/flutter-apk/app-debug.apk` to an Android device. With a
 device connected by USB, `adb install -r build/app/outputs/flutter-apk/app-debug.apk`
 installs it. The APK is a debug build for class testing, not a Play Store
-release. Run `flutter build web` for a web build in `build/web` (web cannot
+release. For a smaller class APK, run `flutter build apk --release` and install
+`build/app/outputs/flutter-apk/app-release.apk`; it is currently signed with
+the debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
 exercise Android location, haptics, or notifications).
 
-Demo path: skip onboarding, open **Scan** for sample map properties, open
+Demo path: skip onboarding, open **Scan** for sample map properties (if your
+current location has no sample results, expand the sheet and tap **Explore
+sample area in Baton Rouge**), open
 **Search** and filter/sort a result, open its **Property Detail**, save it to
 **Watchlist**, save a Scan area as a search, and open **Drive Mode**. Grant
 location when Android asks; **Simulate a drive** works without a real trip.

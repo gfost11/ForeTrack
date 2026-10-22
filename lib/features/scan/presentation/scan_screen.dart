@@ -203,6 +203,16 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
         .scanRadius(center, radiusMiles: miles);
   }
 
+  Future<void> _exploreSampleArea() async {
+    ref.read(activePropertyFilterProvider.notifier).reset();
+    const area = ScanArea.radius(center: kDefaultCenter, radiusMiles: 5);
+    _fitArea(area);
+    setState(() => _moved = false);
+    await ref
+        .read(scanControllerProvider.notifier)
+        .scanRadius(kDefaultCenter, radiusMiles: 5);
+  }
+
   Future<void> _openFilters() async {
     final current = ref.read(activePropertyFilterProvider);
     final result = await showFilterSheet(context, current);
@@ -485,18 +495,28 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           final canWiden = scan.radiusMiles < kRadiusStops.last;
           return [
             SliverToBoxAdapter(
-              child: EmptyState(
-                compact: true,
-                title: 'No foreclosures here yet',
-                message: ref.read(activePropertyFilterProvider).hasCriteria
-                    ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
-                    : 'Try widening the radius or scanning a different area.',
-                actionLabel: canWiden ? 'Widen radius' : null,
-                onAction: canWiden
-                    ? () => _applyRadius(
-                        kRadiusStops.firstWhere((r) => r > scan.radiusMiles),
-                      )
-                    : null,
+              child: Column(
+                children: [
+                  EmptyState(
+                    compact: true,
+                    title: 'No foreclosures here yet',
+                    message: ref.read(activePropertyFilterProvider).hasCriteria
+                        ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
+                        : 'Try widening the radius or scanning a different area.',
+                    actionLabel: canWiden ? 'Widen radius' : null,
+                    onAction: canWiden
+                        ? () => _applyRadius(
+                            kRadiusStops.firstWhere(
+                              (r) => r > scan.radiusMiles,
+                            ),
+                          )
+                        : null,
+                  ),
+                  TextButton(
+                    onPressed: _exploreSampleArea,
+                    child: const Text('Explore sample area in Baton Rouge'),
+                  ),
+                ],
               ),
             ),
           ];
