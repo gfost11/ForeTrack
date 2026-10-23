@@ -1,7 +1,7 @@
 # Contributing to ForeTrack
 
-Three developers, three workstreams. This guide keeps us out of each other's
-way.
+Three feature workstreams. Developers can share a workstream; confirm the
+four-student team roster for the class. This guide keeps changes coordinated.
 
 ## Workstreams
 

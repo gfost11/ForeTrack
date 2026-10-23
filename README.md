@@ -13,6 +13,10 @@ a new one.**
 
 ## Project status
 
+The [class deliverables and task checklist](TASKS.md) tracks the remaining
+submission work in the repo. [GitHub Issue #8](https://github.com/gfost11/ForeTrack/issues/8)
+is the team's live checklist.
+
 | Area | Status | Owner | Spec |
 |---|---|---|---|
 | Design system + core widgets | ✅ Done | Foundation | [docs/COMPONENTS.md](docs/COMPONENTS.md) |
@@ -46,6 +50,32 @@ flutter run                 # pick a device (see "Emulators" below)
 flutter test                # 73 tests
 flutter analyze             # must stay clean
 ```
+
+### Local server component
+
+The app includes a small HTTP API serving the same **synthetic** listings.
+From the repo root, start it with:
+
+```powershell
+dart run tool/serve.dart
+```
+
+Check `http://127.0.0.1:8080/health` or
+`http://127.0.0.1:8080/properties/search?q=Atlanta`. The server also
+supports property detail, bounding-box and radius searches, saved-property
+lookup, and updates since a timestamp. Run its end-to-end smoke test with
+`dart run tool/smoke_server.dart`; GitHub Actions runs this on each PR.
+
+The normal app build keeps its bundled sample data, so the class demo works
+without a server. To run an Android **debug** app against the local server on
+the prepared emulator, keep the server running in one terminal and use:
+
+```powershell
+flutter run -d emulator-5554 --dart-define=FORETRACK_API_URL=http://10.0.2.2:8080
+```
+
+Android's debug manifest allows local cleartext HTTP for this demo. A
+production deployment should use HTTPS and a hosted data service.
 
 ### Thursday class demo (Android)
 
