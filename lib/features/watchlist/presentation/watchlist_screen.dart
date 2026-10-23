@@ -87,9 +87,10 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final items = ref.watch(watchlistItemsProvider);
+    final snapshot = ref.watch(watchlistSnapshotProvider);
+    final items = snapshot.whenData((s) => s.items);
     final searches = ref.watch(savedSearchesProvider).value ?? const [];
-    final count = items.value?.length ?? 0;
+    final count = ref.watch(watchlistEntriesProvider).value?.length ?? 0;
     return Scaffold(
       backgroundColor: palette.background,
       body: SafeArea(
@@ -149,11 +150,12 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
             Expanded(
               child: _segment == 1
                   ? const SavedSearchesList()
-                  : items.when(
+                  : snapshot.when(
                       loading: () => const SkeletonList(),
                       error: (error, _) => ErrorState(
                         error: error,
-                        onRetry: () => ref.invalidate(watchlistItemsProvider),
+                        onRetry: () =>
+                            ref.invalidate(watchlistSnapshotProvider),
                       ),
                       data: _savedList,
                     ),
@@ -164,13 +166,11 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
     );
   }
 
-  Widget _savedList(List<TrackedProperty> items) {
-    final entries = ref.watch(watchlistEntriesProvider).value ?? const [];
-    final availableIds = {for (final item in items) item.property.id};
-    final unavailableIds = [
-      for (final entry in entries)
-        if (!availableIds.contains(entry.propertyId)) entry.propertyId,
-    ];
+  Widget _savedList(WatchlistSnapshot snapshot) {
+    // Both lists come from one fetch, so a just-saved property can't be
+    // reported as unavailable while its details are still loading.
+    final items = snapshot.items;
+    final unavailableIds = snapshot.unavailableIds;
     if (items.isEmpty) {
       return Column(
         children: [

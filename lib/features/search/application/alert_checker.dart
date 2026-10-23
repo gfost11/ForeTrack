@@ -58,11 +58,13 @@ class AlertChecker {
                 search.filter.query,
                 filter: search.filter,
               );
-        final sourceChanged =
-            search.knownIds.any(
-              (id) => id.startsWith('hud-reo-') != hudDataMode,
-            ) ||
-            search.unseenCount > search.knownIds.length;
+        // Ids carry their source, so a sample/HUD switch is visible here.
+        // Don't infer it from unseenCount: that accumulates across checks
+        // while knownIds only holds current matches, so normal turnover
+        // would look like a switch and drop notifications.
+        final sourceChanged = search.knownIds.any(
+          (id) => id.startsWith('hud-reo-') != hudDataMode,
+        );
         if (sourceChanged) {
           await searches.resetBaseline(
             search.id,

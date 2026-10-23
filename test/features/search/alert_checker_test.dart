@@ -94,4 +94,49 @@ void main() {
     expect(second.newMatches, 0);
     expect(notifier.messages.length, 1);
   });
+
+  test('listing turnover keeps unseen count and still notifies', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final searches = SavedSearchRepository(db);
+    final properties = _TurnoverRepository();
+    final notifier = _Notifier();
+    await searches.create(
+      name: 'Baton Rouge',
+      filter: const PropertyFilter(query: 'Baton Rouge'),
+      knownIds: ['a'],
+    );
+    final checker = AlertChecker(
+      searches: searches,
+      watchlist: WatchlistRepository(db),
+      properties: properties,
+      notifications: notifier,
+      searchAlertsEnabled: () => true,
+      watchlistAlertsEnabled: () => false,
+      onDataChanged: () {},
+    );
+
+    properties.current = [buildProperty(id: 'a'), buildProperty(id: 'b')];
+    await checker.run();
+    // 'b' is unseen, then drops out, leaving unseenCount (1) above the
+    // number of current matches (0).
+    properties.current = [];
+    await checker.run();
+    properties.current = [buildProperty(id: 'c')];
+    final third = await checker.run();
+
+    expect(third.newMatches, 1);
+    expect(notifier.messages.length, 2);
+    expect((await searches.watchAll().first).single.unseenCount, 2);
+  });
+}
+
+class _TurnoverRepository extends _Repository {
+  List<Property> current = [];
+
+  @override
+  Future<List<Property>> searchByQuery(
+    String query, {
+    PropertyFilter filter = const PropertyFilter(),
+  }) async => current;
 }

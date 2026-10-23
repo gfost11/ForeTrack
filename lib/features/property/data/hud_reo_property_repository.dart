@@ -42,8 +42,10 @@ class HudReoPropertyRepository implements PropertyRepository {
             queryParameters: {'f': 'json'},
           )).data ??
           const <String, dynamic>{};
-      final editInfo = metadata['editingInfo'] as Map<String, dynamic>?;
-      final milliseconds = editInfo?['dataLastEditDate'] as int?;
+      final editInfo = metadata['editingInfo'];
+      final milliseconds = editInfo is Map
+          ? _num(editInfo['dataLastEditDate'])?.toInt()
+          : null;
       final sourceAsOf = milliseconds == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(milliseconds, isUtc: true);
@@ -66,14 +68,14 @@ class HudReoPropertyRepository implements PropertyRepository {
         if (data['error'] != null) {
           throw const FormatException('HUD service returned an error');
         }
-        final features = data['features'] as List<dynamic>?;
-        if (features == null) {
+        final features = data['features'];
+        if (features is! List) {
           throw const FormatException('HUD response has no features');
         }
         for (final raw in features) {
-          final feature = raw as Map<String, dynamic>;
-          final attributes = feature['attributes'] as Map<String, dynamic>?;
-          if (attributes == null) continue;
+          // Skip malformed records rather than failing the whole dataset.
+          final attributes = raw is Map ? raw['attributes'] : null;
+          if (attributes is! Map) continue;
           final property = _map(attributes, sourceAsOf);
           if (property != null) result.add(property);
         }
@@ -96,16 +98,25 @@ class HudReoPropertyRepository implements PropertyRepository {
     }
   }
 
-  Property? _map(Map<String, dynamic> data, DateTime? asOf) {
-    final id = data['OBJECTID'];
-    final lat = (data['MAP_LATITUDE'] as num?)?.toDouble();
-    final lng = (data['MAP_LONGITUDE'] as num?)?.toDouble();
-    final street = (data['ADDRESS'] as String?)?.trim() ?? '';
-    final city = (data['CITY'] as String?)?.trim() ?? '';
-    final state = (data['STATE_CODE'] as String?)?.trim() ?? '';
-    if (id == null ||
+  /// Lenient readers: ArcGIS fields are untyped JSON, so a number may arrive
+  /// as a string (or vice versa). Anything unusable reads as null or empty.
+  static num? _num(Object? value) =>
+      value is num ? value : (value is String ? num.tryParse(value) : null);
+
+  static String _text(Object? value) => value?.toString().trim() ?? '';
+
+  Property? _map(Map<dynamic, dynamic> data, DateTime? asOf) {
+    final id = _text(data['OBJECTID']);
+    final lat = _num(data['MAP_LATITUDE'])?.toDouble();
+    final lng = _num(data['MAP_LONGITUDE'])?.toDouble();
+    final street = _text(data['ADDRESS']);
+    final city = _text(data['CITY']);
+    final state = _text(data['STATE_CODE']);
+    if (id.isEmpty ||
         lat == null ||
         lng == null ||
+        !lat.isFinite ||
+        !lng.isFinite ||
         lat < -90 ||
         lat > 90 ||
         lng < -180 ||
@@ -115,7 +126,7 @@ class HudReoPropertyRepository implements PropertyRepository {
         state.isEmpty) {
       return null;
     }
-    final acquiredMs = data['DATE_ACQUIRED'] as int?;
+    final acquiredMs = _num(data['DATE_ACQUIRED'])?.toInt();
     final acquired = acquiredMs == null
         ? null
         : DateTime.fromMillisecondsSinceEpoch(acquiredMs, isUtc: true);
@@ -136,7 +147,7 @@ class HudReoPropertyRepository implements PropertyRepository {
       sourceName: 'HUD FHA REO',
       sourceUrl: sourceUrl,
       sourceAsOf: asOf,
-      caseNumber: (data['CASE_NUM'] as String?)?.trim(),
+      caseNumber: data['CASE_NUM'] == null ? null : _text(data['CASE_NUM']),
       reoDate: acquired,
       lastUpdated: asOf ?? DateTime.now().toUtc(),
     );
