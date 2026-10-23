@@ -76,7 +76,8 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
     ShareParams(
       text:
           '${property.address.oneLine}\n${property.stage.label} · '
-          '${Formatters.moneyFull(property.headlinePrice)}\n'
+          '${property.priceAvailable ? Formatters.moneyFull(property.headlinePrice) : 'Price unavailable'}\n'
+          '${property.sourceUrl == null ? '' : '${property.sourceUrl}\n'}'
           'Informational only; verify with county records.',
     ),
   );
@@ -217,11 +218,15 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
-                  property.headlinePriceLabel,
+                  property.priceAvailable
+                      ? property.headlinePriceLabel
+                      : 'Price',
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 Text(
-                  Formatters.moneyFull(property.headlinePrice),
+                  property.priceAvailable
+                      ? Formatters.moneyFull(property.headlinePrice)
+                      : 'Unavailable',
                   style: Theme.of(context).textTheme.priceHero,
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -229,10 +234,11 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
                   children: [
-                    StatTile(
-                      label: 'Est. value',
-                      value: Formatters.moneyFull(property.estimatedValue),
-                    ),
+                    if (property.priceAvailable)
+                      StatTile(
+                        label: 'Est. value',
+                        value: Formatters.moneyFull(property.estimatedValue),
+                      ),
                     if (property.openingBid != null ||
                         property.listPrice != null)
                       StatTile(
@@ -243,21 +249,47 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                           property.listPrice ?? property.openingBid,
                         ),
                       ),
-                    StatTile(
-                      label: 'Est. equity',
-                      value: Formatters.moneyFull(property.estimatedEquity),
-                      caption: Formatters.percent(property.equityPercent),
-                      emphasized: true,
-                    ),
+                    if (property.estimatedEquity != null)
+                      StatTile(
+                        label: 'Est. equity',
+                        value: Formatters.moneyFull(property.estimatedEquity),
+                        caption: Formatters.percent(property.equityPercent),
+                        emphasized: true,
+                      ),
                   ],
                 ),
+                if (property.sourceName != null) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  Text('Source: ${property.sourceName}'),
+                  if (property.sourceAsOf != null)
+                    Text(
+                      'Source updated ${Formatters.date(property.sourceAsOf!)}',
+                    ),
+                  if (property.sourceUrl != null)
+                    TextButton(
+                      onPressed: () => launchUrl(
+                        Uri.parse(property.sourceUrl!),
+                        mode: LaunchMode.externalApplication,
+                      ),
+                      child: const Text('View original source'),
+                    ),
+                  Text(
+                    'HUD REO inventory is a periodic snapshot. Check the source for current availability.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
                 if (property.upcomingAuction() case final date?) ...[
                   const SizedBox(height: AppSpacing.lg),
                   AuctionUrgency(date: date),
                 ],
                 const SizedBox(height: AppSpacing.xl),
-                _sectionTitle('Key dates'),
-                AppTimeline(entries: _timeline(property)),
+                if (property.sourceName == null) ...[
+                  _sectionTitle('Key dates'),
+                  AppTimeline(entries: _timeline(property)),
+                ] else if (property.reoDate != null) ...[
+                  _sectionTitle('HUD record'),
+                  Text('Date acquired: ${Formatters.date(property.reoDate!)}'),
+                ],
                 if (property.statusHistory.isNotEmpty) ...[
                   TextButton(
                     onPressed: () =>
@@ -284,8 +316,10 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
                   children: [
-                    _fact(AppIcons.bed, 'Beds', '${property.beds}'),
-                    _fact(AppIcons.bath, 'Baths', '${property.baths}'),
+                    if (property.sourceName == null || property.beds > 0)
+                      _fact(AppIcons.bed, 'Beds', '${property.beds}'),
+                    if (property.sourceName == null || property.baths > 0)
+                      _fact(AppIcons.bath, 'Baths', '${property.baths}'),
                     _fact(
                       AppIcons.sqft,
                       'Sq ft',
@@ -340,7 +374,8 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                 _sectionTitle('Notes'),
                 _notes(),
                 const SizedBox(height: AppSpacing.xl),
-                DealCalculatorCard(property: property),
+                if (property.priceAvailable)
+                  DealCalculatorCard(property: property),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
                   'Informational only; may be incomplete or delayed. Verify with county records.',

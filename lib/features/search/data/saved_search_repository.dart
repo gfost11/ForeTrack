@@ -91,6 +91,17 @@ class SavedSearchRepository {
   Future<void> markSeen(int id) =>
       _write(id, const SavedSearchesCompanion(unseenCount: Value(0)));
 
+  /// Rebase a search when the app switches between sample and HUD datasets.
+  Future<void> resetBaseline(int id, List<String> knownIds, {DateTime? now}) =>
+      _write(
+        id,
+        SavedSearchesCompanion(
+          knownIds: Value(knownIds),
+          unseenCount: const Value(0),
+          lastCheckedAt: Value(now ?? DateTime.now()),
+        ),
+      );
+
   Future<void> _write(int id, SavedSearchesCompanion c) =>
       (_db.update(_db.savedSearches)..where((t) => t.id.equals(id))).write(c);
 

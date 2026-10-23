@@ -30,6 +30,7 @@ class _Repository implements PropertyRepository {
   _Repository(this.properties);
   final List<Property> properties;
   int queries = 0;
+  PropertyFilter? lastFilter;
   @override
   Future<List<Property>> searchByRadius(
     GeoPoint center,
@@ -37,6 +38,7 @@ class _Repository implements PropertyRepository {
     PropertyFilter filter = const PropertyFilter(),
   }) async {
     queries++;
+    lastFilter = filter;
     return properties;
   }
 
@@ -92,6 +94,13 @@ void main() {
         const GeoPoint(lat: 30.414, lng: -91.14),
       );
       expect(repository.queries, 1);
+      await controller.processPosition(
+        const GeoPoint(lat: 30.414, lng: -91.14),
+        force: true,
+        filterOverride: const PropertyFilter(),
+      );
+      expect(repository.queries, 2);
+      expect(repository.lastFilter, const PropertyFilter());
       now = now.add(const Duration(seconds: 6));
       await controller.processPosition(
         const GeoPoint(lat: 30.414, lng: -91.14),

@@ -9,6 +9,31 @@ a new one.**
 > in the app is for informational purposes only, may be incomplete or delayed,
 > and should be verified with county records.
 
+### Real HUD data mode (limited coverage)
+
+For an Android build that loads **real** FHA bank-owned homes from HUD's public
+[REO feature layer](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/SF_REO/FeatureServer/0), run:
+
+```powershell
+flutter run -d emulator-5554 --dart-define=FORETRACK_DATA_SOURCE=hud
+```
+
+Or build an APK with `flutter build apk --release
+--dart-define=FORETRACK_DATA_SOURCE=hud`. Search works nationwide; try Chicago,
+Atlanta, or Houston. Scan uses the map's current location, so a zero count
+means there are no **HUD REO records in that radius**, not that there are no
+foreclosures. The HUD mode never mixes sample and real records. Property
+details link to the [original dataset](https://hudgis-hud.opendata.arcgis.com/datasets/HUD::fha-single-family-reo-properties-for-sale)
+and show the source update date.
+
+This is a periodically updated HUD snapshot, not real-time listings or all
+foreclosures. It covers only geocoded FHA REO homes; pre-foreclosures, local
+sheriff auctions, and non-FHA bank-owned homes are outside its scope. HUD does
+not provide asking prices, valuations, beds, or baths in this layer, so the app
+marks the price unavailable and hides the deal calculator for these records.
+Availability and location accuracy must be checked at the source. Run
+`dart run tool/smoke_hud.dart` to check the public feed when connected.
+
 ---
 
 ## Project status

@@ -574,7 +574,8 @@ as String,
 /// @nodoc
 mixin _$Property {
 
- String get id; Address get address; double get lat; double get lng; PropertyStage get stage; int get estimatedValue; int? get openingBid; int? get listPrice;/// Estimated equity in dollars (value minus debt / bid / ask).
+ String get id; Address get address; double get lat; double get lng; PropertyStage get stage; int get estimatedValue;/// False when the source does not publish a price or valuation.
+ bool get priceAvailable; String? get sourceName; String? get sourceUrl; DateTime? get sourceAsOf; int? get openingBid; int? get listPrice;/// Estimated equity in dollars (value minus debt / bid / ask).
  int? get estimatedEquity; int get beds; double get baths; int? get sqft;/// Lot size in square feet.
  int? get lotSize; int? get yearBuilt; PropertyType get propertyType; String? get apn; String? get lender; String? get trustee; String? get caseNumber; DateTime? get defaultDate; DateTime? get auctionDate; DateTime? get reoDate; List<String> get imageUrls; DateTime get lastUpdated; List<StatusEvent> get statusHistory;
 /// Create a copy of Property
@@ -590,20 +591,20 @@ $PropertyCopyWith<Property> get copyWith => _$PropertyCopyWithImpl<Property>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Property;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Property&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.stage, _this.stage) || other.stage == _this.stage)&&(identical(other.estimatedValue, _this.estimatedValue) || other.estimatedValue == _this.estimatedValue)&&(identical(other.openingBid, _this.openingBid) || other.openingBid == _this.openingBid)&&(identical(other.listPrice, _this.listPrice) || other.listPrice == _this.listPrice)&&(identical(other.estimatedEquity, _this.estimatedEquity) || other.estimatedEquity == _this.estimatedEquity)&&(identical(other.beds, _this.beds) || other.beds == _this.beds)&&(identical(other.baths, _this.baths) || other.baths == _this.baths)&&(identical(other.sqft, _this.sqft) || other.sqft == _this.sqft)&&(identical(other.lotSize, _this.lotSize) || other.lotSize == _this.lotSize)&&(identical(other.yearBuilt, _this.yearBuilt) || other.yearBuilt == _this.yearBuilt)&&(identical(other.propertyType, _this.propertyType) || other.propertyType == _this.propertyType)&&(identical(other.apn, _this.apn) || other.apn == _this.apn)&&(identical(other.lender, _this.lender) || other.lender == _this.lender)&&(identical(other.trustee, _this.trustee) || other.trustee == _this.trustee)&&(identical(other.caseNumber, _this.caseNumber) || other.caseNumber == _this.caseNumber)&&(identical(other.defaultDate, _this.defaultDate) || other.defaultDate == _this.defaultDate)&&(identical(other.auctionDate, _this.auctionDate) || other.auctionDate == _this.auctionDate)&&(identical(other.reoDate, _this.reoDate) || other.reoDate == _this.reoDate)&&const DeepCollectionEquality().equals(other.imageUrls, _this.imageUrls)&&(identical(other.lastUpdated, _this.lastUpdated) || other.lastUpdated == _this.lastUpdated)&&const DeepCollectionEquality().equals(other.statusHistory, _this.statusHistory));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Property&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.stage, _this.stage) || other.stage == _this.stage)&&(identical(other.estimatedValue, _this.estimatedValue) || other.estimatedValue == _this.estimatedValue)&&(identical(other.priceAvailable, _this.priceAvailable) || other.priceAvailable == _this.priceAvailable)&&(identical(other.sourceName, _this.sourceName) || other.sourceName == _this.sourceName)&&(identical(other.sourceUrl, _this.sourceUrl) || other.sourceUrl == _this.sourceUrl)&&(identical(other.sourceAsOf, _this.sourceAsOf) || other.sourceAsOf == _this.sourceAsOf)&&(identical(other.openingBid, _this.openingBid) || other.openingBid == _this.openingBid)&&(identical(other.listPrice, _this.listPrice) || other.listPrice == _this.listPrice)&&(identical(other.estimatedEquity, _this.estimatedEquity) || other.estimatedEquity == _this.estimatedEquity)&&(identical(other.beds, _this.beds) || other.beds == _this.beds)&&(identical(other.baths, _this.baths) || other.baths == _this.baths)&&(identical(other.sqft, _this.sqft) || other.sqft == _this.sqft)&&(identical(other.lotSize, _this.lotSize) || other.lotSize == _this.lotSize)&&(identical(other.yearBuilt, _this.yearBuilt) || other.yearBuilt == _this.yearBuilt)&&(identical(other.propertyType, _this.propertyType) || other.propertyType == _this.propertyType)&&(identical(other.apn, _this.apn) || other.apn == _this.apn)&&(identical(other.lender, _this.lender) || other.lender == _this.lender)&&(identical(other.trustee, _this.trustee) || other.trustee == _this.trustee)&&(identical(other.caseNumber, _this.caseNumber) || other.caseNumber == _this.caseNumber)&&(identical(other.defaultDate, _this.defaultDate) || other.defaultDate == _this.defaultDate)&&(identical(other.auctionDate, _this.auctionDate) || other.auctionDate == _this.auctionDate)&&(identical(other.reoDate, _this.reoDate) || other.reoDate == _this.reoDate)&&const DeepCollectionEquality().equals(other.imageUrls, _this.imageUrls)&&(identical(other.lastUpdated, _this.lastUpdated) || other.lastUpdated == _this.lastUpdated)&&const DeepCollectionEquality().equals(other.statusHistory, _this.statusHistory));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Property;
-  return Object.hashAll([runtimeType,_this.id,_this.address,_this.lat,_this.lng,_this.stage,_this.estimatedValue,_this.openingBid,_this.listPrice,_this.estimatedEquity,_this.beds,_this.baths,_this.sqft,_this.lotSize,_this.yearBuilt,_this.propertyType,_this.apn,_this.lender,_this.trustee,_this.caseNumber,_this.defaultDate,_this.auctionDate,_this.reoDate,const DeepCollectionEquality().hash(_this.imageUrls),_this.lastUpdated,const DeepCollectionEquality().hash(_this.statusHistory)]);
+  return Object.hashAll([runtimeType,_this.id,_this.address,_this.lat,_this.lng,_this.stage,_this.estimatedValue,_this.priceAvailable,_this.sourceName,_this.sourceUrl,_this.sourceAsOf,_this.openingBid,_this.listPrice,_this.estimatedEquity,_this.beds,_this.baths,_this.sqft,_this.lotSize,_this.yearBuilt,_this.propertyType,_this.apn,_this.lender,_this.trustee,_this.caseNumber,_this.defaultDate,_this.auctionDate,_this.reoDate,const DeepCollectionEquality().hash(_this.imageUrls),_this.lastUpdated,const DeepCollectionEquality().hash(_this.statusHistory)]);
 }
 
 @override
 String toString() {
   final _this = this as Property;
-  return 'Property(id: ${_this.id}, address: ${_this.address}, lat: ${_this.lat}, lng: ${_this.lng}, stage: ${_this.stage}, estimatedValue: ${_this.estimatedValue}, openingBid: ${_this.openingBid}, listPrice: ${_this.listPrice}, estimatedEquity: ${_this.estimatedEquity}, beds: ${_this.beds}, baths: ${_this.baths}, sqft: ${_this.sqft}, lotSize: ${_this.lotSize}, yearBuilt: ${_this.yearBuilt}, propertyType: ${_this.propertyType}, apn: ${_this.apn}, lender: ${_this.lender}, trustee: ${_this.trustee}, caseNumber: ${_this.caseNumber}, defaultDate: ${_this.defaultDate}, auctionDate: ${_this.auctionDate}, reoDate: ${_this.reoDate}, imageUrls: ${_this.imageUrls}, lastUpdated: ${_this.lastUpdated}, statusHistory: ${_this.statusHistory})';
+  return 'Property(id: ${_this.id}, address: ${_this.address}, lat: ${_this.lat}, lng: ${_this.lng}, stage: ${_this.stage}, estimatedValue: ${_this.estimatedValue}, priceAvailable: ${_this.priceAvailable}, sourceName: ${_this.sourceName}, sourceUrl: ${_this.sourceUrl}, sourceAsOf: ${_this.sourceAsOf}, openingBid: ${_this.openingBid}, listPrice: ${_this.listPrice}, estimatedEquity: ${_this.estimatedEquity}, beds: ${_this.beds}, baths: ${_this.baths}, sqft: ${_this.sqft}, lotSize: ${_this.lotSize}, yearBuilt: ${_this.yearBuilt}, propertyType: ${_this.propertyType}, apn: ${_this.apn}, lender: ${_this.lender}, trustee: ${_this.trustee}, caseNumber: ${_this.caseNumber}, defaultDate: ${_this.defaultDate}, auctionDate: ${_this.auctionDate}, reoDate: ${_this.reoDate}, imageUrls: ${_this.imageUrls}, lastUpdated: ${_this.lastUpdated}, statusHistory: ${_this.statusHistory})';
 }
 
 
@@ -614,7 +615,7 @@ abstract mixin class $PropertyCopyWith<$Res>  {
   factory $PropertyCopyWith(Property value, $Res Function(Property) _then) = _$PropertyCopyWithImpl;
 @useResult
 $Res call({
- String id, Address address, double lat, double lng, PropertyStage stage, int estimatedValue, int? openingBid, int? listPrice, int? estimatedEquity, int beds, double baths, int? sqft, int? lotSize, int? yearBuilt, PropertyType propertyType, String? apn, String? lender, String? trustee, String? caseNumber, DateTime? defaultDate, DateTime? auctionDate, DateTime? reoDate, List<String> imageUrls, DateTime lastUpdated, List<StatusEvent> statusHistory
+ String id, Address address, double lat, double lng, PropertyStage stage, int estimatedValue, bool priceAvailable, String? sourceName, String? sourceUrl, DateTime? sourceAsOf, int? openingBid, int? listPrice, int? estimatedEquity, int beds, double baths, int? sqft, int? lotSize, int? yearBuilt, PropertyType propertyType, String? apn, String? lender, String? trustee, String? caseNumber, DateTime? defaultDate, DateTime? auctionDate, DateTime? reoDate, List<String> imageUrls, DateTime lastUpdated, List<StatusEvent> statusHistory
 });
 
 
@@ -631,7 +632,7 @@ class _$PropertyCopyWithImpl<$Res>
 
 /// Create a copy of Property
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? address = null,Object? lat = null,Object? lng = null,Object? stage = null,Object? estimatedValue = null,Object? openingBid = freezed,Object? listPrice = freezed,Object? estimatedEquity = freezed,Object? beds = null,Object? baths = null,Object? sqft = freezed,Object? lotSize = freezed,Object? yearBuilt = freezed,Object? propertyType = null,Object? apn = freezed,Object? lender = freezed,Object? trustee = freezed,Object? caseNumber = freezed,Object? defaultDate = freezed,Object? auctionDate = freezed,Object? reoDate = freezed,Object? imageUrls = null,Object? lastUpdated = null,Object? statusHistory = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? address = null,Object? lat = null,Object? lng = null,Object? stage = null,Object? estimatedValue = null,Object? priceAvailable = null,Object? sourceName = freezed,Object? sourceUrl = freezed,Object? sourceAsOf = freezed,Object? openingBid = freezed,Object? listPrice = freezed,Object? estimatedEquity = freezed,Object? beds = null,Object? baths = null,Object? sqft = freezed,Object? lotSize = freezed,Object? yearBuilt = freezed,Object? propertyType = null,Object? apn = freezed,Object? lender = freezed,Object? trustee = freezed,Object? caseNumber = freezed,Object? defaultDate = freezed,Object? auctionDate = freezed,Object? reoDate = freezed,Object? imageUrls = null,Object? lastUpdated = null,Object? statusHistory = null,}) {
   return _then(Property(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
@@ -639,7 +640,11 @@ as Address,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nu
 as double,lng: null == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
 as double,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
 as PropertyStage,estimatedValue: null == estimatedValue ? _self.estimatedValue : estimatedValue // ignore: cast_nullable_to_non_nullable
-as int,openingBid: freezed == openingBid ? _self.openingBid : openingBid // ignore: cast_nullable_to_non_nullable
+as int,priceAvailable: null == priceAvailable ? _self.priceAvailable : priceAvailable // ignore: cast_nullable_to_non_nullable
+as bool,sourceName: freezed == sourceName ? _self.sourceName : sourceName // ignore: cast_nullable_to_non_nullable
+as String?,sourceUrl: freezed == sourceUrl ? _self.sourceUrl : sourceUrl // ignore: cast_nullable_to_non_nullable
+as String?,sourceAsOf: freezed == sourceAsOf ? _self.sourceAsOf : sourceAsOf // ignore: cast_nullable_to_non_nullable
+as DateTime?,openingBid: freezed == openingBid ? _self.openingBid : openingBid // ignore: cast_nullable_to_non_nullable
 as int?,listPrice: freezed == listPrice ? _self.listPrice : listPrice // ignore: cast_nullable_to_non_nullable
 as int?,estimatedEquity: freezed == estimatedEquity ? _self.estimatedEquity : estimatedEquity // ignore: cast_nullable_to_non_nullable
 as int?,beds: null == beds ? _self.beds : beds // ignore: cast_nullable_to_non_nullable
@@ -752,10 +757,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  bool priceAvailable,  String? sourceName,  String? sourceUrl,  DateTime? sourceAsOf,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Property() when $default != null:
-return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
+return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.priceAvailable,_that.sourceName,_that.sourceUrl,_that.sourceAsOf,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
   return orElse();
 
 }
@@ -773,10 +778,10 @@ return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.est
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  bool priceAvailable,  String? sourceName,  String? sourceUrl,  DateTime? sourceAsOf,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)  $default,) {final _that = this;
 switch (_that) {
 case _Property():
-return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
+return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.priceAvailable,_that.sourceName,_that.sourceUrl,_that.sourceAsOf,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -793,10 +798,10 @@ return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.est
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Address address,  double lat,  double lng,  PropertyStage stage,  int estimatedValue,  bool priceAvailable,  String? sourceName,  String? sourceUrl,  DateTime? sourceAsOf,  int? openingBid,  int? listPrice,  int? estimatedEquity,  int beds,  double baths,  int? sqft,  int? lotSize,  int? yearBuilt,  PropertyType propertyType,  String? apn,  String? lender,  String? trustee,  String? caseNumber,  DateTime? defaultDate,  DateTime? auctionDate,  DateTime? reoDate,  List<String> imageUrls,  DateTime lastUpdated,  List<StatusEvent> statusHistory)?  $default,) {final _that = this;
 switch (_that) {
 case _Property() when $default != null:
-return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
+return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.estimatedValue,_that.priceAvailable,_that.sourceName,_that.sourceUrl,_that.sourceAsOf,_that.openingBid,_that.listPrice,_that.estimatedEquity,_that.beds,_that.baths,_that.sqft,_that.lotSize,_that.yearBuilt,_that.propertyType,_that.apn,_that.lender,_that.trustee,_that.caseNumber,_that.defaultDate,_that.auctionDate,_that.reoDate,_that.imageUrls,_that.lastUpdated,_that.statusHistory);case _:
   return null;
 
 }
@@ -808,7 +813,7 @@ return $default(_that.id,_that.address,_that.lat,_that.lng,_that.stage,_that.est
 @JsonSerializable()
 
 class _Property extends Property {
-  const _Property({required this.id, required this.address, required this.lat, required this.lng, required this.stage, required this.estimatedValue, this.openingBid, this.listPrice, this.estimatedEquity, this.beds = 0, this.baths = 0, this.sqft, this.lotSize, this.yearBuilt, this.propertyType = PropertyType.singleFamily, this.apn, this.lender, this.trustee, this.caseNumber, this.defaultDate, this.auctionDate, this.reoDate,  List<String> imageUrls = const <String>[], required this.lastUpdated,  List<StatusEvent> statusHistory = const <StatusEvent>[]}): _imageUrls = imageUrls,_statusHistory = statusHistory,super._();
+  const _Property({required this.id, required this.address, required this.lat, required this.lng, required this.stage, required this.estimatedValue, this.priceAvailable = true, this.sourceName, this.sourceUrl, this.sourceAsOf, this.openingBid, this.listPrice, this.estimatedEquity, this.beds = 0, this.baths = 0, this.sqft, this.lotSize, this.yearBuilt, this.propertyType = PropertyType.singleFamily, this.apn, this.lender, this.trustee, this.caseNumber, this.defaultDate, this.auctionDate, this.reoDate,  List<String> imageUrls = const <String>[], required this.lastUpdated,  List<StatusEvent> statusHistory = const <StatusEvent>[]}): _imageUrls = imageUrls,_statusHistory = statusHistory,super._();
   factory _Property.fromJson(Map<String, dynamic> json) => _$PropertyFromJson(json);
 
 @override final  String id;
@@ -817,6 +822,11 @@ class _Property extends Property {
 @override final  double lng;
 @override final  PropertyStage stage;
 @override final  int estimatedValue;
+/// False when the source does not publish a price or valuation.
+@override@JsonKey() final  bool priceAvailable;
+@override final  String? sourceName;
+@override final  String? sourceUrl;
+@override final  DateTime? sourceAsOf;
 @override final  int? openingBid;
 @override final  int? listPrice;
 /// Estimated equity in dollars (value minus debt / bid / ask).
@@ -864,18 +874,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Property&&(identical(other.id, id) || other.id == id)&&(identical(other.address, address) || other.address == address)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.estimatedValue, estimatedValue) || other.estimatedValue == estimatedValue)&&(identical(other.openingBid, openingBid) || other.openingBid == openingBid)&&(identical(other.listPrice, listPrice) || other.listPrice == listPrice)&&(identical(other.estimatedEquity, estimatedEquity) || other.estimatedEquity == estimatedEquity)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.sqft, sqft) || other.sqft == sqft)&&(identical(other.lotSize, lotSize) || other.lotSize == lotSize)&&(identical(other.yearBuilt, yearBuilt) || other.yearBuilt == yearBuilt)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.apn, apn) || other.apn == apn)&&(identical(other.lender, lender) || other.lender == lender)&&(identical(other.trustee, trustee) || other.trustee == trustee)&&(identical(other.caseNumber, caseNumber) || other.caseNumber == caseNumber)&&(identical(other.defaultDate, defaultDate) || other.defaultDate == defaultDate)&&(identical(other.auctionDate, auctionDate) || other.auctionDate == auctionDate)&&(identical(other.reoDate, reoDate) || other.reoDate == reoDate)&&const DeepCollectionEquality().equals(other.imageUrls, _imageUrls)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&const DeepCollectionEquality().equals(other.statusHistory, _statusHistory));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Property&&(identical(other.id, id) || other.id == id)&&(identical(other.address, address) || other.address == address)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.estimatedValue, estimatedValue) || other.estimatedValue == estimatedValue)&&(identical(other.priceAvailable, priceAvailable) || other.priceAvailable == priceAvailable)&&(identical(other.sourceName, sourceName) || other.sourceName == sourceName)&&(identical(other.sourceUrl, sourceUrl) || other.sourceUrl == sourceUrl)&&(identical(other.sourceAsOf, sourceAsOf) || other.sourceAsOf == sourceAsOf)&&(identical(other.openingBid, openingBid) || other.openingBid == openingBid)&&(identical(other.listPrice, listPrice) || other.listPrice == listPrice)&&(identical(other.estimatedEquity, estimatedEquity) || other.estimatedEquity == estimatedEquity)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.sqft, sqft) || other.sqft == sqft)&&(identical(other.lotSize, lotSize) || other.lotSize == lotSize)&&(identical(other.yearBuilt, yearBuilt) || other.yearBuilt == yearBuilt)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.apn, apn) || other.apn == apn)&&(identical(other.lender, lender) || other.lender == lender)&&(identical(other.trustee, trustee) || other.trustee == trustee)&&(identical(other.caseNumber, caseNumber) || other.caseNumber == caseNumber)&&(identical(other.defaultDate, defaultDate) || other.defaultDate == defaultDate)&&(identical(other.auctionDate, auctionDate) || other.auctionDate == auctionDate)&&(identical(other.reoDate, reoDate) || other.reoDate == reoDate)&&const DeepCollectionEquality().equals(other.imageUrls, _imageUrls)&&(identical(other.lastUpdated, lastUpdated) || other.lastUpdated == lastUpdated)&&const DeepCollectionEquality().equals(other.statusHistory, _statusHistory));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,address,lat,lng,stage,estimatedValue,openingBid,listPrice,estimatedEquity,beds,baths,sqft,lotSize,yearBuilt,propertyType,apn,lender,trustee,caseNumber,defaultDate,auctionDate,reoDate,const DeepCollectionEquality().hash(_imageUrls),lastUpdated,const DeepCollectionEquality().hash(_statusHistory)]);
+    return Object.hashAll([runtimeType,id,address,lat,lng,stage,estimatedValue,priceAvailable,sourceName,sourceUrl,sourceAsOf,openingBid,listPrice,estimatedEquity,beds,baths,sqft,lotSize,yearBuilt,propertyType,apn,lender,trustee,caseNumber,defaultDate,auctionDate,reoDate,const DeepCollectionEquality().hash(_imageUrls),lastUpdated,const DeepCollectionEquality().hash(_statusHistory)]);
 }
 
 @override
 String toString() {
-    return 'Property(id: $id, address: $address, lat: $lat, lng: $lng, stage: $stage, estimatedValue: $estimatedValue, openingBid: $openingBid, listPrice: $listPrice, estimatedEquity: $estimatedEquity, beds: $beds, baths: $baths, sqft: $sqft, lotSize: $lotSize, yearBuilt: $yearBuilt, propertyType: $propertyType, apn: $apn, lender: $lender, trustee: $trustee, caseNumber: $caseNumber, defaultDate: $defaultDate, auctionDate: $auctionDate, reoDate: $reoDate, imageUrls: $imageUrls, lastUpdated: $lastUpdated, statusHistory: $statusHistory)';
+    return 'Property(id: $id, address: $address, lat: $lat, lng: $lng, stage: $stage, estimatedValue: $estimatedValue, priceAvailable: $priceAvailable, sourceName: $sourceName, sourceUrl: $sourceUrl, sourceAsOf: $sourceAsOf, openingBid: $openingBid, listPrice: $listPrice, estimatedEquity: $estimatedEquity, beds: $beds, baths: $baths, sqft: $sqft, lotSize: $lotSize, yearBuilt: $yearBuilt, propertyType: $propertyType, apn: $apn, lender: $lender, trustee: $trustee, caseNumber: $caseNumber, defaultDate: $defaultDate, auctionDate: $auctionDate, reoDate: $reoDate, imageUrls: $imageUrls, lastUpdated: $lastUpdated, statusHistory: $statusHistory)';
 }
 
 
@@ -886,7 +896,7 @@ abstract mixin class _$PropertyCopyWith<$Res> implements $PropertyCopyWith<$Res>
   factory _$PropertyCopyWith(_Property value, $Res Function(_Property) _then) = __$PropertyCopyWithImpl;
 @override @useResult
 $Res call({
- String id, Address address, double lat, double lng, PropertyStage stage, int estimatedValue, int? openingBid, int? listPrice, int? estimatedEquity, int beds, double baths, int? sqft, int? lotSize, int? yearBuilt, PropertyType propertyType, String? apn, String? lender, String? trustee, String? caseNumber, DateTime? defaultDate, DateTime? auctionDate, DateTime? reoDate, List<String> imageUrls, DateTime lastUpdated, List<StatusEvent> statusHistory
+ String id, Address address, double lat, double lng, PropertyStage stage, int estimatedValue, bool priceAvailable, String? sourceName, String? sourceUrl, DateTime? sourceAsOf, int? openingBid, int? listPrice, int? estimatedEquity, int beds, double baths, int? sqft, int? lotSize, int? yearBuilt, PropertyType propertyType, String? apn, String? lender, String? trustee, String? caseNumber, DateTime? defaultDate, DateTime? auctionDate, DateTime? reoDate, List<String> imageUrls, DateTime lastUpdated, List<StatusEvent> statusHistory
 });
 
 
@@ -903,7 +913,7 @@ class __$PropertyCopyWithImpl<$Res>
 
 /// Create a copy of Property
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? address = null,Object? lat = null,Object? lng = null,Object? stage = null,Object? estimatedValue = null,Object? openingBid = freezed,Object? listPrice = freezed,Object? estimatedEquity = freezed,Object? beds = null,Object? baths = null,Object? sqft = freezed,Object? lotSize = freezed,Object? yearBuilt = freezed,Object? propertyType = null,Object? apn = freezed,Object? lender = freezed,Object? trustee = freezed,Object? caseNumber = freezed,Object? defaultDate = freezed,Object? auctionDate = freezed,Object? reoDate = freezed,Object? imageUrls = null,Object? lastUpdated = null,Object? statusHistory = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? address = null,Object? lat = null,Object? lng = null,Object? stage = null,Object? estimatedValue = null,Object? priceAvailable = null,Object? sourceName = freezed,Object? sourceUrl = freezed,Object? sourceAsOf = freezed,Object? openingBid = freezed,Object? listPrice = freezed,Object? estimatedEquity = freezed,Object? beds = null,Object? baths = null,Object? sqft = freezed,Object? lotSize = freezed,Object? yearBuilt = freezed,Object? propertyType = null,Object? apn = freezed,Object? lender = freezed,Object? trustee = freezed,Object? caseNumber = freezed,Object? defaultDate = freezed,Object? auctionDate = freezed,Object? reoDate = freezed,Object? imageUrls = null,Object? lastUpdated = null,Object? statusHistory = null,}) {
   return _then(_Property(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
@@ -911,7 +921,11 @@ as Address,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nu
 as double,lng: null == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
 as double,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
 as PropertyStage,estimatedValue: null == estimatedValue ? _self.estimatedValue : estimatedValue // ignore: cast_nullable_to_non_nullable
-as int,openingBid: freezed == openingBid ? _self.openingBid : openingBid // ignore: cast_nullable_to_non_nullable
+as int,priceAvailable: null == priceAvailable ? _self.priceAvailable : priceAvailable // ignore: cast_nullable_to_non_nullable
+as bool,sourceName: freezed == sourceName ? _self.sourceName : sourceName // ignore: cast_nullable_to_non_nullable
+as String?,sourceUrl: freezed == sourceUrl ? _self.sourceUrl : sourceUrl // ignore: cast_nullable_to_non_nullable
+as String?,sourceAsOf: freezed == sourceAsOf ? _self.sourceAsOf : sourceAsOf // ignore: cast_nullable_to_non_nullable
+as DateTime?,openingBid: freezed == openingBid ? _self.openingBid : openingBid // ignore: cast_nullable_to_non_nullable
 as int?,listPrice: freezed == listPrice ? _self.listPrice : listPrice // ignore: cast_nullable_to_non_nullable
 as int?,estimatedEquity: freezed == estimatedEquity ? _self.estimatedEquity : estimatedEquity // ignore: cast_nullable_to_non_nullable
 as int?,beds: null == beds ? _self.beds : beds // ignore: cast_nullable_to_non_nullable

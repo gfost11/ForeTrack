@@ -62,7 +62,7 @@ final class PropertyRepositoryProvider
 }
 
 String _$propertyRepositoryHash() =>
-    r'e99da154ede14541eec39bf9ffc4fae120a03660';
+    r'58e474141e8cf40630872f2fd24694b44508be02';
 
 /// Bumped whenever underlying data changes (background refresh), so detail
 /// and watchlist views refetch.

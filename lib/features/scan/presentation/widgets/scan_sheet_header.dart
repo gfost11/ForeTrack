@@ -6,6 +6,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/haptics.dart';
 import '../../../../core/widgets/app_icons.dart';
 import '../../../property/domain/property_stage.dart';
+import '../../../property/data/property_providers.dart';
 import '../../../search/domain/property_filter.dart';
 import '../../application/scan_controller.dart';
 
@@ -95,6 +96,8 @@ class _ScanSheetHeaderState extends State<ScanSheetHeader> {
                               ? 'Scanning…'
                               : s.status == ScanStatus.failure
                               ? 'Scan failed'
+                              : hudDataMode
+                              ? '$count HUD REO ${count == 1 ? 'home' : 'homes'}'
                               : '$count ${count == 1 ? 'foreclosure' : 'foreclosures'}',
                           key: ValueKey('${s.status}-$count'),
                           style: t.titleLarge!.copyWith(
@@ -150,7 +153,10 @@ class _ScanSheetHeaderState extends State<ScanSheetHeader> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                for (final st in PropertyStage.active) ...[
+                for (final st
+                    in (hudDataMode
+                        ? const [PropertyStage.bankOwned]
+                        : PropertyStage.active)) ...[
                   _LegendChip(
                     stage: st,
                     count: loading ? null : stageCounts[st] ?? 0,

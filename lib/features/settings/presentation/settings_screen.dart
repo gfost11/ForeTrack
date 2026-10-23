@@ -10,6 +10,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_icons.dart';
 import '../../../core/widgets/segmented_control.dart';
 import '../../property/data/property_providers.dart';
+import '../../property/data/hud_reo_property_repository.dart';
 import '../../property/data/property_repository.dart';
 import '../../search/application/alert_checker.dart';
 import '../application/settings_controller.dart';
@@ -149,14 +150,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ?.copyWith(color: p.textSecondary),
             ),
           ),
-          const ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(AppIcons.info),
-            title: Text('Sample data'),
-            subtitle: Text(
-              'Synthetic properties in Baton Rouge, Houston, and Atlanta',
+          if (hudDataMode)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(AppIcons.info),
+              title: const Text('HUD FHA REO data'),
+              subtitle: const Text(
+                'Real bank-owned homes. Quarterly snapshot; limited coverage and no prices.',
+              ),
+              trailing: const Icon(AppIcons.forward),
+              onTap: () => launchUrl(
+                Uri.parse(HudReoPropertyRepository.sourceUrl),
+                mode: LaunchMode.externalApplication,
+              ),
+            )
+          else
+            const ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(AppIcons.info),
+              title: Text('Sample data'),
+              subtitle: Text(
+                'Synthetic properties in Baton Rouge, Houston, and Atlanta',
+              ),
             ),
-          ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(AppIcons.scan),
