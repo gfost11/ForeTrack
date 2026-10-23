@@ -78,6 +78,19 @@ void main() {
     ]);
   });
 
+  test('a missing source price is not treated as a zero-dollar listing', () {
+    final unknown = reo.copyWith(
+      id: 'hud',
+      estimatedValue: 0,
+      listPrice: null,
+      priceAvailable: false,
+    );
+    final matches = PropertyFilterEngine.apply([
+      unknown,
+    ], const PropertyFilter(maxPrice: 100000));
+    expect(matches, isEmpty);
+  });
+
   test('beds and baths are minimums', () {
     expect(ids(const PropertyFilter(minBeds: 4)), ['c']);
     expect(

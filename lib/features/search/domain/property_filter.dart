@@ -168,6 +168,9 @@ abstract final class PropertyFilterEngine {
     if (!stages.contains(p.stage)) return false;
 
     final price = p.headlinePrice;
+    if ((f.minPrice != null || f.maxPrice != null) && !p.priceAvailable) {
+      return false;
+    }
     if (f.minPrice != null && price < f.minPrice!) return false;
     if (f.maxPrice != null && price > f.maxPrice!) return false;
 

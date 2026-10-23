@@ -18,6 +18,7 @@ import '../../../core/widgets/property_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property.dart';
+import '../../property/data/property_providers.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/active_filter.dart';
 import '../application/search_controller.dart';
@@ -138,6 +139,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     'Search',
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
+                  if (hudDataMode) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Real HUD FHA bank-owned listings. Nationwide coverage is limited and refreshed periodically; prices are not supplied.',
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: palette.textSecondary),
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.lg),
                   TextField(
                     controller: _text,
@@ -242,14 +251,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       child: ListView(
                         scrollDirection: Axis.horizontal,
                         children: [
-                          for (final pick in const [
-                            'Baton Rouge',
-                            'Houston',
-                            'Atlanta',
-                            '70808',
-                            '77002',
-                            '30303',
-                          ])
+                          for (final pick
+                              in (hudDataMode
+                                  ? const [
+                                      'Chicago',
+                                      'Atlanta',
+                                      'Houston',
+                                      'Birmingham',
+                                    ]
+                                  : const [
+                                      'Baton Rouge',
+                                      'Houston',
+                                      'Atlanta',
+                                      '70808',
+                                      '77002',
+                                      '30303',
+                                    ]))
                             Padding(
                               padding: const EdgeInsets.only(
                                 right: AppSpacing.sm,
