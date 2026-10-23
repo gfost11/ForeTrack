@@ -265,6 +265,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final userLoc = ref.watch(lastKnownLocationProvider);
     final selected = scan.selected;
     final origin = userLoc ?? scan.area?.center;
+    final showSampleAction =
+        scan.status == ScanStatus.ready && scan.results.isEmpty && !_moved;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
@@ -286,8 +288,15 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                   onFilters: _openFilters,
                 ),
                 _ScanThisAreaPill(
-                  visible: _moved && scan.status != ScanStatus.loading,
-                  onTap: _scanVisibleArea,
+                  visible:
+                      showSampleAction ||
+                      (_moved && scan.status != ScanStatus.loading),
+                  label: showSampleAction
+                      ? 'Explore sample properties'
+                      : 'Scan this area',
+                  onTap: showSampleAction
+                      ? _exploreSampleArea
+                      : _scanVisibleArea,
                 ),
                 _FloatingControls(
                   sheet: _sheet,
@@ -674,9 +683,14 @@ class _TopBar extends StatelessWidget {
 }
 
 class _ScanThisAreaPill extends StatelessWidget {
-  const _ScanThisAreaPill({required this.visible, required this.onTap});
+  const _ScanThisAreaPill({
+    required this.visible,
+    required this.label,
+    required this.onTap,
+  });
 
   final bool visible;
+  final String label;
   final VoidCallback onTap;
 
   @override
@@ -706,7 +720,7 @@ class _ScanThisAreaPill extends StatelessWidget {
                   shadowColor: Colors.black,
                 ),
                 icon: const Icon(AppIcons.scanArea, size: 18),
-                label: const Text('Scan this area'),
+                label: Text(label),
               ),
             ),
           ),

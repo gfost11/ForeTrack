@@ -39,12 +39,32 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   late final TextEditingController _text = TextEditingController(
     text: ref.read(searchQueryProvider),
   );
+  final FocusNode _searchFocus = FocusNode();
   Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.focusOnOpen) _focusSearch();
+  }
+
+  @override
+  void didUpdateWidget(covariant SearchScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focusOnOpen && !oldWidget.focusOnOpen) _focusSearch();
+  }
+
+  void _focusSearch() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _searchFocus.requestFocus();
+    });
+  }
 
   @override
   void dispose() {
     _debounce?.cancel();
     _text.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -121,7 +141,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   const SizedBox(height: AppSpacing.lg),
                   TextField(
                     controller: _text,
-                    autofocus: widget.focusOnOpen,
+                    focusNode: _searchFocus,
                     textInputAction: TextInputAction.search,
                     onChanged: _onQueryChanged,
                     decoration: InputDecoration(
