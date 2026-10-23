@@ -8,16 +8,18 @@ part of 'property_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root for the data layer, first match wins: the HTTP API
-/// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
-/// CSV, or the bundled synthetic sample data. The UI is unaffected.
+/// Composition root for the data layer, first match wins: the HUD REO feed
+/// (`FORETRACK_DATA_SOURCE=hud`), the HTTP API (`FORETRACK_API_URL`, e.g. the
+/// local `tool/serve.dart` server), a county CSV, or the bundled synthetic
+/// sample data. The UI is unaffected.
 
 @ProviderFor(propertyRepository)
 final propertyRepositoryProvider = PropertyRepositoryProvider._();
 
-/// Composition root for the data layer, first match wins: the HTTP API
-/// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
-/// CSV, or the bundled synthetic sample data. The UI is unaffected.
+/// Composition root for the data layer, first match wins: the HUD REO feed
+/// (`FORETRACK_DATA_SOURCE=hud`), the HTTP API (`FORETRACK_API_URL`, e.g. the
+/// local `tool/serve.dart` server), a county CSV, or the bundled synthetic
+/// sample data. The UI is unaffected.
 
 final class PropertyRepositoryProvider
     extends
@@ -27,9 +29,10 @@ final class PropertyRepositoryProvider
           PropertyRepository
         >
     with $Provider<PropertyRepository> {
-  /// Composition root for the data layer, first match wins: the HTTP API
-  /// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
-  /// CSV, or the bundled synthetic sample data. The UI is unaffected.
+  /// Composition root for the data layer, first match wins: the HUD REO feed
+  /// (`FORETRACK_DATA_SOURCE=hud`), the HTTP API (`FORETRACK_API_URL`, e.g. the
+  /// local `tool/serve.dart` server), a county CSV, or the bundled synthetic
+  /// sample data. The UI is unaffected.
   PropertyRepositoryProvider._()
     : super(
         from: null,
@@ -65,7 +68,7 @@ final class PropertyRepositoryProvider
 }
 
 String _$propertyRepositoryHash() =>
-    r'18ef32b7e20464de9b6e6f21c9b9977b04ab38ad';
+    r'29f70bb3597e9e8cdb106687949272b6916b7e4b';
 
 /// Bumped whenever underlying data changes (background refresh), so detail
 /// and watchlist views refetch.

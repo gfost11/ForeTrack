@@ -22,6 +22,7 @@ import '../../../core/widgets/results_sheet.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property.dart';
+import '../../property/data/property_providers.dart';
 import '../../search/application/active_filter.dart';
 import '../../search/presentation/filter_sheet.dart';
 import '../../search/presentation/save_search_sheet.dart';
@@ -266,6 +267,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final userLoc = ref.watch(lastKnownLocationProvider);
     final selected = scan.selected;
     final origin = userLoc ?? scan.area?.center;
+    final showEmptyAction =
+        scan.status == ScanStatus.ready && scan.results.isEmpty && !_moved;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
@@ -287,8 +290,19 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                   onFilters: _openFilters,
                 ),
                 _ScanThisAreaPill(
-                  visible: _moved && scan.status != ScanStatus.loading,
-                  onTap: _scanVisibleArea,
+                  visible:
+                      showEmptyAction ||
+                      (_moved && scan.status != ScanStatus.loading),
+                  label: showEmptyAction
+                      ? (hudDataMode
+                            ? 'Search HUD properties'
+                            : 'Explore sample properties')
+                      : 'Scan this area',
+                  onTap: showEmptyAction
+                      ? (hudDataMode
+                            ? () => context.go('/search?focus=1')
+                            : _exploreSampleArea)
+                      : _scanVisibleArea,
                 ),
                 _FloatingControls(
                   sheet: _sheet,
@@ -504,7 +518,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 children: [
                   EmptyState(
                     compact: true,
-                    title: 'No foreclosures here yet',
+                    title: hudDataMode
+                        ? 'No HUD REO listings here'
+                        : 'No foreclosures here yet',
                     message: ref.read(activePropertyFilterProvider).hasCriteria
                         ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
                         : 'Try widening the radius or scanning a different area.',
@@ -518,8 +534,14 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                         : null,
                   ),
                   TextButton(
-                    onPressed: _exploreSampleArea,
-                    child: const Text('Explore sample area in Baton Rouge'),
+                    onPressed: hudDataMode
+                        ? () => context.go('/search?focus=1')
+                        : _exploreSampleArea,
+                    child: const Text(
+                      hudDataMode
+                          ? 'Search nationwide HUD listings'
+                          : 'Explore sample area in Baton Rouge',
+                    ),
                   ),
                 ],
               ),
@@ -679,9 +701,14 @@ class _TopBar extends StatelessWidget {
 }
 
 class _ScanThisAreaPill extends StatelessWidget {
-  const _ScanThisAreaPill({required this.visible, required this.onTap});
+  const _ScanThisAreaPill({
+    required this.visible,
+    required this.label,
+    required this.onTap,
+  });
 
   final bool visible;
+  final String label;
   final VoidCallback onTap;
 
   @override
@@ -711,7 +738,7 @@ class _ScanThisAreaPill extends StatelessWidget {
                   shadowColor: Colors.black,
                 ),
                 icon: const Icon(AppIcons.scanArea, size: 18),
-                label: const Text('Scan this area'),
+                label: Text(label),
               ),
             ),
           ),

@@ -43,6 +43,7 @@ class _BackgroundRefreshState extends ConsumerState<BackgroundRefresh> {
               }
             },
           );
+      unawaited(_check());
     });
     _timer = Timer.periodic(const Duration(minutes: 2), (_) => _check());
     _lifecycle = AppLifecycleListener(onResume: _check);

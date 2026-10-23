@@ -82,6 +82,21 @@ class AlertChecker {
                 search.filter.query,
                 filter: search.filter,
               );
+        // Ids carry their source, so a sample/HUD switch is visible here.
+        // Don't infer it from unseenCount: that accumulates across checks
+        // while knownIds only holds current matches, so normal turnover
+        // would look like a switch and drop notifications.
+        final sourceChanged = search.knownIds.any(
+          (id) => id.startsWith('hud-reo-') != hudDataMode,
+        );
+        if (sourceChanged) {
+          await searches.resetBaseline(
+            search.id,
+            matches.map((p) => p.id).toList(),
+            now: now,
+          );
+          continue;
+        }
         final previous = search.knownIds.toSet();
         final fresh = matches.where((p) => !previous.contains(p.id)).toList();
         await searches.recordCheck(
@@ -94,9 +109,12 @@ class AlertChecker {
         if (fresh.isNotEmpty) {
           await notifications.show(
             id: search.id,
-            title: '${fresh.length} new foreclosures · ${search.name}',
-            body:
-                '${fresh.first.address.street} · ${Formatters.moneyCompact(fresh.first.headlinePrice)}',
+            title: hudDataMode
+                ? '${fresh.length} new HUD REO homes · ${search.name}'
+                : '${fresh.length} new foreclosures · ${search.name}',
+            body: fresh.first.priceAvailable
+                ? '${fresh.first.address.street} · ${Formatters.moneyCompact(fresh.first.headlinePrice)}'
+                : fresh.first.address.street,
             payload: 'search:${search.id}',
           );
         }

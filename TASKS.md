@@ -14,7 +14,7 @@ implementation status is in the [README](README.md).
 - [x] Server component: local HTTP API over synthetic property data
   (`dart run tool/serve.dart`).
 - [x] Merge the integrated app from PR #7 into `main`.
-- [ ] Review and merge the server and task-list PR into `main`.
+- [ ] Obtain another workstream's approval and merge the integrated submission PR into `main`.
 - [ ] Record and submit the demo video (student owner).
 - [ ] Confirm the team roster satisfies the four-student requirement.
 
@@ -29,6 +29,6 @@ implementation status is in the [README](README.md).
 
 ## Future production work
 
-- [ ] Replace synthetic listings with a licensed or county data feed.
+- [ ] Expand beyond the limited HUD REO feed with a licensed or county data source.
 - [ ] Add a platform background scheduler for alerts while the app is closed.
 - [ ] Configure production signing and deployment.
