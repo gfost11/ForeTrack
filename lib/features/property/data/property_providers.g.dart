@@ -8,13 +8,15 @@ part of 'property_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root for the data layer. To use a real provider, return e.g.
+/// Composition root for the data layer: a county CSV when one is configured,
+/// otherwise the bundled synthetic sample data. A paid API would return e.g.
 /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
 
 @ProviderFor(propertyRepository)
 final propertyRepositoryProvider = PropertyRepositoryProvider._();
 
-/// Composition root for the data layer. To use a real provider, return e.g.
+/// Composition root for the data layer: a county CSV when one is configured,
+/// otherwise the bundled synthetic sample data. A paid API would return e.g.
 /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
 
 final class PropertyRepositoryProvider
@@ -25,7 +27,8 @@ final class PropertyRepositoryProvider
           PropertyRepository
         >
     with $Provider<PropertyRepository> {
-  /// Composition root for the data layer. To use a real provider, return e.g.
+  /// Composition root for the data layer: a county CSV when one is configured,
+  /// otherwise the bundled synthetic sample data. A paid API would return e.g.
   /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
   PropertyRepositoryProvider._()
     : super(
@@ -62,7 +65,7 @@ final class PropertyRepositoryProvider
 }
 
 String _$propertyRepositoryHash() =>
-    r'e99da154ede14541eec39bf9ffc4fae120a03660';
+    r'659476792f7fe477559dd82eb62d02758ac1ecce';
 
 /// Bumped whenever underlying data changes (background refresh), so detail
 /// and watchlist views refetch.

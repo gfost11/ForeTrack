@@ -258,18 +258,42 @@ shifted forward in whole weeks at load, so auctions stay upcoming. The repo can
 also simulate offline mode and "market activity" (new filings, postponed
 auctions, REO conversions) for testing alerts.
 
-### Plugging in a real data provider
+### Using county CSV data
+
+`CsvPropertyRepository` loads a county foreclosure export instead of the
+sample data. Point it at a hosted file (fetched again every 15 minutes, so new
+filings trigger alerts) or a CSV bundled under `assets/data/`:
+
+```bash
+flutter run --dart-define=FORETRACK_CSV_URL=https://example.com/foreclosures.csv
+flutter run --dart-define=FORETRACK_CSV_ASSET=assets/data/sample_county.csv
+```
+
+`assets/data/sample_county.csv` is a fictional template showing the format.
+Headers are matched loosely, so most county exports work as-is or with a
+renamed column or two:
+
+| Field | Accepted headers (any case/spacing) |
+|---|---|
+| Required | `address`/`street`, `city`, `state`, `zip`, `latitude`, `longitude` |
+| A price (one required) | `market value`/`estimated value`, `list price`, `minimum bid`/`opening bid` |
+| Stage | `status` (e.g. *Lis Pendens*, *Sheriff Sale*, *REO*); otherwise inferred from the dates |
+| Dates | `filing date`, `sale date`/`auction date`, `reo date`, `last updated` (ISO or `M/D/YYYY`) |
+| Optional | `id`, `parcel`/`apn`, `case number`, `county`/`parish`, `beds`, `baths`, `sqft`, `year built`, `property type`, `plaintiff`/`lender`, `trustee`, `photo url` (pipe-separated) |
+
+Rows that can't be imported (missing address, coordinates, or price) are
+skipped and logged with their line number rather than failing the whole file.
+County exports usually lack coordinates; geocode the addresses once before
+importing.
+
+### Plugging in a paid data provider
 
 Everything above the repository is provider-agnostic. To switch:
 
-1. **Implement** `PropertyRepository`. Two starting points:
-   - **Paid API:** adapt `ApiPropertyRepository` (dio). If the vendor's JSON
-     differs from `Property`, add a DTO + mapper in `features/property/data/`
-     and change `_parse`. Map network failures to `OfflineException` and
-     others to `AppException` so the UI shows the right state.
-   - **County CSV import:** write `CsvPropertyRepository` that parses rows into
-     `Property`, keeps them in memory or drift, and answers queries with
-     `PropertyFilterEngine` (exactly what the mock does).
+1. **Implement** `PropertyRepository`: adapt `ApiPropertyRepository` (dio).
+   If the vendor's JSON differs from `Property`, add a DTO + mapper in
+   `features/property/data/` and change `_parse`. Map network failures to `OfflineException` and
+   others to `AppException` so the UI shows the right state.
 2. **Swap it in** at the composition root,
    `propertyRepositoryProvider` in `features/property/data/property_providers.dart`:
    ```dart
