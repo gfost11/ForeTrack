@@ -8,14 +8,12 @@ part of 'property_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root for the data layer. To use a real provider, return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Selects the explicitly requested HUD or local API mode, otherwise sample data.
 
 @ProviderFor(propertyRepository)
 final propertyRepositoryProvider = PropertyRepositoryProvider._();
 
-/// Composition root for the data layer. To use a real provider, return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Selects the explicitly requested HUD or local API mode, otherwise sample data.
 
 final class PropertyRepositoryProvider
     extends
@@ -25,8 +23,7 @@ final class PropertyRepositoryProvider
           PropertyRepository
         >
     with $Provider<PropertyRepository> {
-  /// Composition root for the data layer. To use a real provider, return e.g.
-  /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+  /// Selects the explicitly requested HUD or local API mode, otherwise sample data.
   PropertyRepositoryProvider._()
     : super(
         from: null,
@@ -62,7 +59,7 @@ final class PropertyRepositoryProvider
 }
 
 String _$propertyRepositoryHash() =>
-    r'e99da154ede14541eec39bf9ffc4fae120a03660';
+    r'b320712db6cad293e8b5c6aa50bfc25ad3a53001';
 
 /// Bumped whenever underlying data changes (background refresh), so detail
 /// and watchlist views refetch.

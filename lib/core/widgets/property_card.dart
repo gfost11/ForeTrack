@@ -52,7 +52,9 @@ class PropertyCard extends StatelessWidget {
     final p = property;
     final parts = <String>[
       p.stage.label,
-      '${p.headlinePriceLabel} ${Formatters.moneyFull(p.headlinePrice)}',
+      p.priceAvailable
+          ? '${p.headlinePriceLabel} ${Formatters.moneyFull(p.headlinePrice)}'
+          : 'Price unavailable',
       if (p.equityPercent != null)
         '${p.equityPercent!.round()} percent estimated equity',
       p.address.oneLine,
@@ -260,7 +262,9 @@ class _PriceRow extends StatelessWidget {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          Formatters.moneyCompact(property.headlinePrice),
+          property.priceAvailable
+              ? Formatters.moneyCompact(property.headlinePrice)
+              : 'Price unavailable',
           style: dense
               ? t.titleLarge!.copyWith(
                   fontWeight: FontWeight.w800,
@@ -271,7 +275,9 @@ class _PriceRow extends StatelessWidget {
         const SizedBox(width: 6),
         Flexible(
           child: Text(
-            property.headlinePriceLabel.toLowerCase(),
+            property.priceAvailable
+                ? property.headlinePriceLabel.toLowerCase()
+                : '',
             style: t.bodySmall,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -342,8 +348,10 @@ class _MetaRow extends StatelessWidget {
       if (property.propertyType == PropertyType.land)
         'Land'
       else ...[
-        '${property.beds} bd',
-        '${_baths(property.baths)} ba',
+        if (property.beds > 0 || property.sourceName == null)
+          '${property.beds} bd',
+        if (property.baths > 0 || property.sourceName == null)
+          '${_baths(property.baths)} ba',
         if (property.sqft != null) '${Formatters.number(property.sqft)} sqft',
       ],
     ].join(' · ');
@@ -354,7 +362,13 @@ class _MetaRow extends StatelessWidget {
       runSpacing: AppSpacing.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(facts, style: t.labelMedium!.copyWith(color: p.textSecondary)),
+        if (facts.isNotEmpty)
+          Text(facts, style: t.labelMedium!.copyWith(color: p.textSecondary)),
+        if (property.sourceName != null)
+          Text(
+            property.sourceName!,
+            style: t.labelMedium!.copyWith(color: p.textSecondary),
+          ),
         if (auction != null)
           AuctionUrgency(date: auction, now: now, dense: true),
       ],

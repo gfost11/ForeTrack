@@ -49,6 +49,12 @@ _Property _$PropertyFromJson(Map<String, dynamic> json) => _Property(
   lng: (json['lng'] as num).toDouble(),
   stage: $enumDecode(_$PropertyStageEnumMap, json['stage']),
   estimatedValue: (json['estimatedValue'] as num).toInt(),
+  priceAvailable: json['priceAvailable'] as bool? ?? true,
+  sourceName: json['sourceName'] as String?,
+  sourceUrl: json['sourceUrl'] as String?,
+  sourceAsOf: json['sourceAsOf'] == null
+      ? null
+      : DateTime.parse(json['sourceAsOf'] as String),
   openingBid: (json['openingBid'] as num?)?.toInt(),
   listPrice: (json['listPrice'] as num?)?.toInt(),
   estimatedEquity: (json['estimatedEquity'] as num?)?.toInt(),
@@ -91,6 +97,10 @@ Map<String, dynamic> _$PropertyToJson(_Property instance) => <String, dynamic>{
   'lng': instance.lng,
   'stage': _$PropertyStageEnumMap[instance.stage]!,
   'estimatedValue': instance.estimatedValue,
+  'priceAvailable': instance.priceAvailable,
+  'sourceName': ?instance.sourceName,
+  'sourceUrl': ?instance.sourceUrl,
+  'sourceAsOf': ?instance.sourceAsOf?.toIso8601String(),
   'openingBid': ?instance.openingBid,
   'listPrice': ?instance.listPrice,
   'estimatedEquity': ?instance.estimatedEquity,

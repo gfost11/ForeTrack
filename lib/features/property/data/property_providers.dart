@@ -4,17 +4,19 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../settings/application/settings_controller.dart';
 import '../domain/property.dart';
 import 'api_property_repository.dart';
+import 'hud_reo_property_repository.dart';
 import 'mock_property_repository.dart';
 import 'property_repository.dart';
 
 part 'property_providers.g.dart';
 
 const mockDataAsset = 'assets/data/properties.json';
+const hudDataMode = String.fromEnvironment('FORETRACK_DATA_SOURCE') == 'hud';
 
-/// Composition root for the data layer. To use a real provider, return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Selects the explicitly requested HUD or local API mode, otherwise sample data.
 @Riverpod(keepAlive: true)
 PropertyRepository propertyRepository(Ref ref) {
+  if (hudDataMode) return HudReoPropertyRepository();
   const apiUrl = String.fromEnvironment('FORETRACK_API_URL');
   if (apiUrl.isNotEmpty) {
     return ApiPropertyRepository.withBaseUrl(apiUrl);
