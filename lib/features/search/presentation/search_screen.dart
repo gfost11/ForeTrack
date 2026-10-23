@@ -181,36 +181,39 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           onPressed: _openFilters,
                           icon: const Icon(AppIcons.filters),
                           label: Text(
-                            filter.activeCount == 0
+                            hudDataMode
+                                ? 'Data limits'
+                                : filter.activeCount == 0
                                 ? 'Filters'
                                 : 'Filters (${filter.activeCount})',
                           ),
                         ),
-                        PopupMenuButton<SortOption>(
-                          tooltip: 'Sort results',
-                          initialValue: filter.sort,
-                          onSelected: (sort) => ref
-                              .read(activePropertyFilterProvider.notifier)
-                              .set(filter.copyWith(sort: sort)),
-                          itemBuilder: (_) => [
-                            for (final sort in SortOption.values)
-                              PopupMenuItem(
-                                value: sort,
-                                child: Text(sort.label),
+                        if (!hudDataMode)
+                          PopupMenuButton<SortOption>(
+                            tooltip: 'Sort results',
+                            initialValue: filter.sort,
+                            onSelected: (sort) => ref
+                                .read(activePropertyFilterProvider.notifier)
+                                .set(filter.copyWith(sort: sort)),
+                            itemBuilder: (_) => [
+                              for (final sort in SortOption.values)
+                                PopupMenuItem(
+                                  value: sort,
+                                  child: Text(sort.label),
+                                ),
+                            ],
+                            child: const Padding(
+                              padding: EdgeInsets.all(AppSpacing.sm),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(AppIcons.sort),
+                                  SizedBox(width: AppSpacing.sm),
+                                  Text('Sort'),
+                                ],
                               ),
-                          ],
-                          child: const Padding(
-                            padding: EdgeInsets.all(AppSpacing.sm),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(AppIcons.sort),
-                                SizedBox(width: AppSpacing.sm),
-                                Text('Sort'),
-                              ],
                             ),
                           ),
-                        ),
                         IconButton(
                           tooltip: 'Save search',
                           icon: const Icon(AppIcons.saveSearch),

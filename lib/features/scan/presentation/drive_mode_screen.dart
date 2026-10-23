@@ -14,6 +14,7 @@ import '../../../core/utils/haptics.dart';
 import '../../../core/widgets/app_icons.dart';
 import '../../../core/widgets/stage_badge.dart';
 import '../../property/data/property_providers.dart';
+import '../../search/domain/property_filter.dart';
 import '../../search/application/active_filter.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/drive_mode_controller.dart';
@@ -50,14 +51,26 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
 
   Future<void> _simulate() async {
     try {
-      final samples = await ref
-          .read(propertyRepositoryProvider)
-          .searchByRadius(
-            kDefaultCenter,
-            10,
-            filter: ref.read(activePropertyFilterProvider),
-          );
-      if (!mounted || samples.isEmpty) return;
+      final samples = hudDataMode
+          ? await ref
+                .read(propertyRepositoryProvider)
+                .searchByQuery('Chicago', filter: const PropertyFilter())
+          : await ref
+                .read(propertyRepositoryProvider)
+                .searchByRadius(
+                  kDefaultCenter,
+                  10,
+                  filter: const PropertyFilter(),
+                );
+      if (!mounted) return;
+      if (samples.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No properties available for a simulated drive.'),
+          ),
+        );
+        return;
+      }
       setState(() => _demo = true);
       var index = 0;
       Future<void> advance() async {
@@ -65,6 +78,8 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
         final target = samples[index++ % samples.length];
         await _drive.processPosition(
           GeoPoint(lat: target.lat, lng: target.lng),
+          force: true,
+          filterOverride: const PropertyFilter(),
         );
       }
 
@@ -126,7 +141,11 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
                     TextButton.icon(
                       onPressed: _simulate,
                       icon: const Icon(AppIcons.scanArea),
-                      label: const Text('Simulate a drive'),
+                      label: const Text(
+                        hudDataMode
+                            ? 'Simulate near HUD home'
+                            : 'Simulate a drive',
+                      ),
                     ),
                   const Spacer(),
                   SizedBox(
@@ -163,7 +182,9 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'Allow location to find foreclosures as you move. You can also try a simulated drive.',
+                hudDataMode
+                    ? 'Allow location to find HUD REO homes as you move. You can also simulate a nearby HUD home.'
+                    : 'Allow location to find foreclosures as you move. You can also try a simulated drive.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
@@ -197,7 +218,9 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            "No foreclosures within 0.25 mi. Keep driving, we'll buzz you.",
+            hudDataMode
+                ? "No HUD REO homes within 0.25 mi. Keep driving, we'll buzz you."
+                : "No foreclosures within 0.25 mi. Keep driving, we'll buzz you.",
             textAlign: TextAlign.center,
           ),
         ),
@@ -245,11 +268,14 @@ class _DriveModeScreenState extends ConsumerState<DriveModeScreen> {
                   StageBadge(stage: property.stage),
                   const SizedBox(height: 12),
                   Text(
-                    Formatters.moneyFull(property.headlinePrice),
+                    property.priceAvailable
+                        ? Formatters.moneyFull(property.headlinePrice)
+                        : 'Price unavailable',
                     style: Theme.of(context).textTheme.displaySmall
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
-                  Text(property.headlinePriceLabel),
+                  if (property.priceAvailable)
+                    Text(property.headlinePriceLabel),
                   const SizedBox(height: 8),
                   Text(
                     property.address.street,

@@ -8,6 +8,7 @@ import '../../../core/widgets/app_chips.dart';
 import '../../../core/widgets/app_icons.dart';
 import '../../../core/widgets/segmented_control.dart';
 import '../../property/domain/property_stage.dart';
+import '../../property/data/property_providers.dart';
 import '../domain/property_filter.dart';
 
 /// Opens the filter sheet; resolves to the new filter, or null if dismissed.
@@ -21,7 +22,7 @@ Future<PropertyFilter?> showFilterSheet(
     useSafeArea: true,
     showDragHandle: true,
     builder: (context) => FractionallySizedBox(
-      heightFactor: 0.92,
+      heightFactor: hudDataMode ? 0.45 : 0.92,
       child: FilterSheet(
         initial: initial,
         onApply: (f) => Navigator.of(context).pop(f),
@@ -79,7 +80,9 @@ class FilterSheet extends StatefulWidget {
 }
 
 class _FilterSheetState extends State<FilterSheet> {
-  late PropertyFilter _f = widget.initial;
+  late PropertyFilter _f = hudDataMode
+      ? PropertyFilter(query: widget.initial.query)
+      : widget.initial;
   _AuctionPreset? _preset;
 
   DateTime get _today {
@@ -144,7 +147,12 @@ class _FilterSheetState extends State<FilterSheet> {
           padding: const EdgeInsets.fromLTRB(20, 0, 8, 4),
           child: Row(
             children: [
-              Expanded(child: Text('Filters', style: t.headlineSmall)),
+              Expanded(
+                child: Text(
+                  hudDataMode ? 'HUD data limits' : 'Filters',
+                  style: t.headlineSmall,
+                ),
+              ),
               TextButton(
                 key: const Key('filter-reset'),
                 onPressed: () {
@@ -162,142 +170,151 @@ class _FilterSheetState extends State<FilterSheet> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
             children: [
-              _Section(
-                title: 'Stage',
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final s in PropertyStage.values)
-                      AppFilterChip(
-                        key: Key('stage-${s.name}'),
-                        label: s.label,
-                        color: p.stagePin(s),
-                        selected: _f.stages.contains(s),
-                        onSelected: (on) => _update(
-                          _f.copyWith(
-                            stages: on
-                                ? {..._f.stages, s}
-                                : ({..._f.stages}..remove(s)),
+              if (hudDataMode)
+                const Text(
+                  'HUD provides addresses and locations for bank-owned homes. '
+                  'Search by address, city, state, or ZIP. Price, beds, baths, '
+                  'auction dates, and equity are unavailable in this feed.',
+                ),
+              if (!hudDataMode) ...[
+                _Section(
+                  title: 'Stage',
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final s in PropertyStage.values)
+                        AppFilterChip(
+                          key: Key('stage-${s.name}'),
+                          label: s.label,
+                          color: p.stagePin(s),
+                          selected: _f.stages.contains(s),
+                          onSelected: (on) => _update(
+                            _f.copyWith(
+                              stages: on
+                                  ? {..._f.stages, s}
+                                  : ({..._f.stages}..remove(s)),
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Price',
-                trailing: _priceLabel(),
-                child: _PriceRange(
-                  minPrice: _f.minPrice,
-                  maxPrice: _f.maxPrice,
-                  onChanged: (min, max) =>
-                      _update(_f.copyWith(minPrice: min, maxPrice: max)),
+                _Section(
+                  title: 'Price',
+                  trailing: _priceLabel(),
+                  child: _PriceRange(
+                    minPrice: _f.minPrice,
+                    maxPrice: _f.maxPrice,
+                    onChanged: (min, max) =>
+                        _update(_f.copyWith(minPrice: min, maxPrice: max)),
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Bedrooms',
-                child: AppSegmentedControl<int?>(
-                  segments: const [
-                    Segment(null, 'Any'),
-                    Segment(1, '1+'),
-                    Segment(2, '2+'),
-                    Segment(3, '3+'),
-                    Segment(4, '4+'),
-                    Segment(5, '5+'),
-                  ],
-                  selected: _f.minBeds,
-                  onChanged: (v) => _update(_f.copyWith(minBeds: v)),
+                _Section(
+                  title: 'Bedrooms',
+                  child: AppSegmentedControl<int?>(
+                    segments: const [
+                      Segment(null, 'Any'),
+                      Segment(1, '1+'),
+                      Segment(2, '2+'),
+                      Segment(3, '3+'),
+                      Segment(4, '4+'),
+                      Segment(5, '5+'),
+                    ],
+                    selected: _f.minBeds,
+                    onChanged: (v) => _update(_f.copyWith(minBeds: v)),
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Bathrooms',
-                child: AppSegmentedControl<double?>(
-                  segments: const [
-                    Segment(null, 'Any'),
-                    Segment(1.0, '1+'),
-                    Segment(1.5, '1.5+'),
-                    Segment(2.0, '2+'),
-                    Segment(3.0, '3+'),
-                  ],
-                  selected: _f.minBaths,
-                  onChanged: (v) => _update(_f.copyWith(minBaths: v)),
+                _Section(
+                  title: 'Bathrooms',
+                  child: AppSegmentedControl<double?>(
+                    segments: const [
+                      Segment(null, 'Any'),
+                      Segment(1.0, '1+'),
+                      Segment(1.5, '1.5+'),
+                      Segment(2.0, '2+'),
+                      Segment(3.0, '3+'),
+                    ],
+                    selected: _f.minBaths,
+                    onChanged: (v) => _update(_f.copyWith(minBaths: v)),
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Property type',
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final type in PropertyType.values)
-                      AppFilterChip(
-                        label: type.label,
-                        selected: _f.propertyTypes.contains(type),
-                        onSelected: (on) => _update(
-                          _f.copyWith(
-                            propertyTypes: on
-                                ? {..._f.propertyTypes, type}
-                                : ({..._f.propertyTypes}..remove(type)),
+                _Section(
+                  title: 'Property type',
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final type in PropertyType.values)
+                        AppFilterChip(
+                          label: type.label,
+                          selected: _f.propertyTypes.contains(type),
+                          onSelected: (on) => _update(
+                            _f.copyWith(
+                              propertyTypes: on
+                                  ? {..._f.propertyTypes, type}
+                                  : ({..._f.propertyTypes}..remove(type)),
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Auction date',
-                trailing: _f.auctionFrom != null || _f.auctionTo != null
-                    ? '${Formatters.shortDate(_f.auctionFrom)} – ${Formatters.shortDate(_f.auctionTo)}'
-                    : null,
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final preset in _AuctionPreset.values)
-                      AppFilterChip(
-                        label: preset.label,
-                        icon: preset == _AuctionPreset.custom
-                            ? AppIcons.calendar
-                            : null,
-                        selected: _activePreset == preset,
-                        onSelected: (_) => _selectPreset(preset),
-                      ),
-                  ],
+                _Section(
+                  title: 'Auction date',
+                  trailing: _f.auctionFrom != null || _f.auctionTo != null
+                      ? '${Formatters.shortDate(_f.auctionFrom)} – ${Formatters.shortDate(_f.auctionTo)}'
+                      : null,
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final preset in _AuctionPreset.values)
+                        AppFilterChip(
+                          label: preset.label,
+                          icon: preset == _AuctionPreset.custom
+                              ? AppIcons.calendar
+                              : null,
+                          selected: _activePreset == preset,
+                          onSelected: (_) => _selectPreset(preset),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Estimated equity',
-                trailing: _f.minEquityPercent == null
-                    ? 'Any'
-                    : '${_f.minEquityPercent!.round()}%+',
-                child: Slider(
-                  key: const Key('equity-slider'),
-                  value: _f.minEquityPercent ?? 0,
-                  min: 0,
-                  max: 60,
-                  divisions: 12,
-                  label: _f.minEquityPercent == null
+                _Section(
+                  title: 'Estimated equity',
+                  trailing: _f.minEquityPercent == null
                       ? 'Any'
                       : '${_f.minEquityPercent!.round()}%+',
-                  semanticFormatterCallback: (v) =>
-                      v == 0 ? 'Any equity' : 'At least ${v.round()} percent',
-                  onChanged: (v) =>
-                      _update(_f.copyWith(minEquityPercent: v == 0 ? null : v)),
+                  child: Slider(
+                    key: const Key('equity-slider'),
+                    value: _f.minEquityPercent ?? 0,
+                    min: 0,
+                    max: 60,
+                    divisions: 12,
+                    label: _f.minEquityPercent == null
+                        ? 'Any'
+                        : '${_f.minEquityPercent!.round()}%+',
+                    semanticFormatterCallback: (v) =>
+                        v == 0 ? 'Any equity' : 'At least ${v.round()} percent',
+                    onChanged: (v) => _update(
+                      _f.copyWith(minEquityPercent: v == 0 ? null : v),
+                    ),
+                  ),
                 ),
-              ),
-              _Section(
-                title: 'Sort by',
-                child: Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final s in SortOption.values)
-                      AppFilterChip(
-                        label: s.label,
-                        icon: _f.sort == s ? AppIcons.check : null,
-                        selected: _f.sort == s,
-                        onSelected: (_) => _update(_f.copyWith(sort: s)),
-                      ),
-                  ],
+                _Section(
+                  title: 'Sort by',
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final s in SortOption.values)
+                        AppFilterChip(
+                          label: s.label,
+                          icon: _f.sort == s ? AppIcons.check : null,
+                          selected: _f.sort == s,
+                          onSelected: (_) => _update(_f.copyWith(sort: s)),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -316,7 +333,9 @@ class _FilterSheetState extends State<FilterSheet> {
                   key: const Key('filter-apply'),
                   onPressed: () => widget.onApply(_f),
                   child: Text(
-                    _f.activeCount == 0
+                    hudDataMode
+                        ? 'Show HUD properties'
+                        : _f.activeCount == 0
                         ? 'Show all properties'
                         : 'Apply ${_f.activeCount} ${_f.activeCount == 1 ? 'filter' : 'filters'}',
                   ),

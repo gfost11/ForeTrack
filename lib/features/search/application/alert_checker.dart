@@ -58,6 +58,19 @@ class AlertChecker {
                 search.filter.query,
                 filter: search.filter,
               );
+        final sourceChanged =
+            search.knownIds.any(
+              (id) => id.startsWith('hud-reo-') != hudDataMode,
+            ) ||
+            search.unseenCount > search.knownIds.length;
+        if (sourceChanged) {
+          await searches.resetBaseline(
+            search.id,
+            matches.map((p) => p.id).toList(),
+            now: now,
+          );
+          continue;
+        }
         final previous = search.knownIds.toSet();
         final fresh = matches.where((p) => !previous.contains(p.id)).toList();
         await searches.recordCheck(
@@ -70,9 +83,12 @@ class AlertChecker {
         if (fresh.isNotEmpty) {
           await notifications.show(
             id: search.id,
-            title: '${fresh.length} new foreclosures · ${search.name}',
-            body:
-                '${fresh.first.address.street} · ${Formatters.moneyCompact(fresh.first.headlinePrice)}',
+            title: hudDataMode
+                ? '${fresh.length} new HUD REO homes · ${search.name}'
+                : '${fresh.length} new foreclosures · ${search.name}',
+            body: fresh.first.priceAvailable
+                ? '${fresh.first.address.street} · ${Formatters.moneyCompact(fresh.first.headlinePrice)}'
+                : fresh.first.address.street,
             payload: 'search:${search.id}',
           );
         }
