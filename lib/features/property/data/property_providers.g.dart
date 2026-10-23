@@ -8,16 +8,16 @@ part of 'property_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root for the data layer: a county CSV when one is configured,
-/// otherwise the bundled synthetic sample data. A paid API would return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Composition root for the data layer, first match wins: the HTTP API
+/// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
+/// CSV, or the bundled synthetic sample data. The UI is unaffected.
 
 @ProviderFor(propertyRepository)
 final propertyRepositoryProvider = PropertyRepositoryProvider._();
 
-/// Composition root for the data layer: a county CSV when one is configured,
-/// otherwise the bundled synthetic sample data. A paid API would return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Composition root for the data layer, first match wins: the HTTP API
+/// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
+/// CSV, or the bundled synthetic sample data. The UI is unaffected.
 
 final class PropertyRepositoryProvider
     extends
@@ -27,9 +27,9 @@ final class PropertyRepositoryProvider
           PropertyRepository
         >
     with $Provider<PropertyRepository> {
-  /// Composition root for the data layer: a county CSV when one is configured,
-  /// otherwise the bundled synthetic sample data. A paid API would return e.g.
-  /// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+  /// Composition root for the data layer, first match wins: the HTTP API
+  /// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
+  /// CSV, or the bundled synthetic sample data. The UI is unaffected.
   PropertyRepositoryProvider._()
     : super(
         from: null,
@@ -65,7 +65,7 @@ final class PropertyRepositoryProvider
 }
 
 String _$propertyRepositoryHash() =>
-    r'659476792f7fe477559dd82eb62d02758ac1ecce';
+    r'18ef32b7e20464de9b6e6f21c9b9977b04ab38ad';
 
 /// Bumped whenever underlying data changes (background refresh), so detail
 /// and watchlist views refetch.

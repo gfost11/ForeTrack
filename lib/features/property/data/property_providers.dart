@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../settings/application/settings_controller.dart';
 import '../domain/property.dart';
+import 'api_property_repository.dart';
 import 'csv_property_repository.dart';
 import 'mock_property_repository.dart';
 import 'property_repository.dart';
@@ -19,12 +20,16 @@ const csvDataUrl = String.fromEnvironment('FORETRACK_CSV_URL');
 /// `--dart-define=FORETRACK_CSV_ASSET=assets/data/sample_county.csv`.
 const csvDataAsset = String.fromEnvironment('FORETRACK_CSV_ASSET');
 
-/// Composition root for the data layer: a county CSV when one is configured,
-/// otherwise the bundled synthetic sample data. A paid API would return e.g.
-/// `ApiPropertyRepository.withBaseUrl(...)` here — the UI is unaffected.
+/// Composition root for the data layer, first match wins: the HTTP API
+/// (`FORETRACK_API_URL`, e.g. the local `tool/serve.dart` server), a county
+/// CSV, or the bundled synthetic sample data. The UI is unaffected.
 @Riverpod(keepAlive: true)
 PropertyRepository propertyRepository(Ref ref) {
   bool isOffline() => ref.read(settingsProvider).simulateOffline;
+  const apiUrl = String.fromEnvironment('FORETRACK_API_URL');
+  if (apiUrl.isNotEmpty) {
+    return ApiPropertyRepository.withBaseUrl(apiUrl);
+  }
   if (csvDataUrl.isNotEmpty) {
     return CsvPropertyRepository.url(csvDataUrl, isOffline: isOffline);
   }
