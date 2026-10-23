@@ -72,6 +72,12 @@ class CsvPropertyRepository extends InMemoryPropertyRepository {
         'CSV import skipped ${skipped.length} rows: ${skipped.take(5).join('; ')}',
       );
     }
+    // Nothing importable (an HTML error page served with 200, or a body that
+    // went empty) is a failed load, not an empty county: replacing the data
+    // would reset every saved search and later re-alert on every row.
+    if (result.properties.isEmpty && (skipped.isNotEmpty || byId.isNotEmpty)) {
+      throw const AppException('The property file had no importable rows.');
+    }
     if (byId.isEmpty) return result.properties;
 
     return [

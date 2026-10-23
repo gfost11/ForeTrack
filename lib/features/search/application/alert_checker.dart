@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/database/database_providers.dart';
@@ -5,6 +7,7 @@ import '../../../core/services/notification_service.dart';
 import '../../../core/utils/formatters.dart';
 import '../../property/data/property_providers.dart';
 import '../../property/data/property_repository.dart';
+import '../../property/domain/property.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../watchlist/data/watchlist_repository.dart';
 import '../data/saved_search_repository.dart';
@@ -26,8 +29,8 @@ class AlertChecker {
     required this.searchAlertsEnabled,
     required this.watchlistAlertsEnabled,
     required this.onDataChanged,
-    this.loadLastWatchCheck,
-    this.saveLastWatchCheck,
+    this.loadNotifiedChanges,
+    this.saveNotifiedChanges,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -39,21 +42,31 @@ class AlertChecker {
   final bool Function() watchlistAlertsEnabled;
   final void Function() onDataChanged;
 
-  /// Persist the last watchlist check so the background task and the app
-  /// share it; without these it is kept in memory for this run only.
-  final Future<DateTime?> Function()? loadLastWatchCheck;
-  final Future<void> Function(DateTime)? saveLastWatchCheck;
+  /// Persist which watchlist changes were already announced (property id ->
+  /// [_changeKey]) so the background task and the app share it; without
+  /// these it is kept in memory for this checker only. Null means no check
+  /// has run yet.
+  final Future<Map<String, String>?> Function()? loadNotifiedChanges;
+  final Future<void> Function(Map<String, String>)? saveNotifiedChanges;
 
   final DateTime Function() _clock;
-  DateTime? _lastWatchCheck;
+  Map<String, String>? _notified;
+
+  /// The fields [WatchlistEntry.changesSince] compares, so one key per
+  /// distinct changed state.
+  static String _changeKey(Property p) => [
+    p.stage.name,
+    p.headlinePrice,
+    if (p.auctionDate case final d?) d.millisecondsSinceEpoch ~/ 1000,
+  ].join('|');
 
   Future<AlertCheckResult> run({bool simulate = false}) async {
     if (simulate && properties is SimulatesMarketActivity) {
       await (properties as SimulatesMarketActivity).simulateActivity();
     }
     final now = _clock();
-    if (loadLastWatchCheck case final load?) {
-      _lastWatchCheck = await load();
+    if (loadNotifiedChanges case final load?) {
+      _notified = await load();
     }
     var newCount = 0;
     var watchCount = 0;
@@ -89,14 +102,25 @@ class AlertChecker {
         }
       }
     }
-    if (watchlistAlertsEnabled() && _lastWatchCheck != null) {
-      final saved = await watchlist.watchAll().first;
+    // Compare saved snapshots with current data rather than relying on
+    // lastUpdated: a freshly built repository (every background run) can't
+    // tell which rows changed, and a reload can stamp rows after the check.
+    final previous = _notified;
+    final changed = <String, String>{};
+    final saved = await watchlist.watchAll().first;
+    if (saved.isNotEmpty) {
       final byId = {for (final entry in saved) entry.propertyId: entry};
-      for (final property in await properties.getUpdatesSince(
-        _lastWatchCheck!,
-      )) {
-        final entry = byId[property.id];
-        if (entry == null || !entry.changesSince(property).any) continue;
+      for (final property in await properties.getByIds(byId.keys)) {
+        if (!byId[property.id]!.changesSince(property).any) continue;
+        final key = _changeKey(property);
+        changed[property.id] = key;
+        // The first check only records a baseline; after that, announce
+        // each changed state once until the user opens the property.
+        if (previous == null ||
+            previous[property.id] == key ||
+            !watchlistAlertsEnabled()) {
+          continue;
+        }
         watchCount++;
         await notifications.show(
           id: property.id.hashCode & 0x7fffffff,
@@ -106,8 +130,8 @@ class AlertChecker {
         );
       }
     }
-    _lastWatchCheck = now;
-    await saveLastWatchCheck?.call(now);
+    _notified = changed;
+    await saveNotifiedChanges?.call(changed);
     onDataChanged();
     return AlertCheckResult(newCount, watchCount);
   }
@@ -122,16 +146,21 @@ AlertChecker alertChecker(Ref ref) => AlertChecker(
   searchAlertsEnabled: () => ref.read(settingsProvider).savedSearchAlerts,
   watchlistAlertsEnabled: () => ref.read(settingsProvider).watchlistAlerts,
   onDataChanged: () => ref.read(dataRevisionProvider.notifier).bump(),
-  loadLastWatchCheck: () async {
+  loadNotifiedChanges: () async {
     final prefs = ref.read(sharedPreferencesProvider);
     // The background task may have run in another isolate since.
     await prefs.reload();
-    final ms = prefs.getInt(_kLastWatchCheck);
-    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+    final raw = prefs.getString(_kNotifiedChanges);
+    if (raw == null) return null;
+    try {
+      return (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
+    } on Object {
+      return null;
+    }
   },
-  saveLastWatchCheck: (t) => ref
+  saveNotifiedChanges: (changes) => ref
       .read(sharedPreferencesProvider)
-      .setInt(_kLastWatchCheck, t.millisecondsSinceEpoch),
+      .setString(_kNotifiedChanges, jsonEncode(changes)),
 );
 
-const _kLastWatchCheck = 'alerts.lastWatchCheck';
+const _kNotifiedChanges = 'alerts.watchlistNotified';

@@ -60,7 +60,7 @@ void main() {
     expect(notifier.initialized, isFalse);
   });
 
-  test('runs the check and records the time', () async {
+  test('runs the check and records what was announced', () async {
     final notifier = _Notifier();
     final ok = await runBackgroundAlertCheck(
       await container(onboarded: true, notifier: notifier),
@@ -68,7 +68,7 @@ void main() {
     expect(ok, isTrue);
     expect(notifier.initialized, isTrue);
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getInt('alerts.lastWatchCheck'), isNotNull);
+    expect(prefs.getString('alerts.watchlistNotified'), isNotNull);
   });
 
   test('reports failure so the OS retries', () async {

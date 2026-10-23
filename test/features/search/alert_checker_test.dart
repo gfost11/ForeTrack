@@ -33,7 +33,9 @@ class _Repository implements PropertyRepository, SimulatesMarketActivity {
   final original = buildProperty(id: 'original');
   final fresh = buildProperty(id: 'fresh');
   bool changed = false;
-  List<Property> updates = [];
+
+  /// What the data source currently has for the watched [original].
+  late Property current = original;
 
   @override
   Future<List<Property>> simulateActivity() async {
@@ -60,9 +62,11 @@ class _Repository implements PropertyRepository, SimulatesMarketActivity {
   @override
   Future<Property?> getById(String id) async => null;
   @override
-  Future<List<Property>> getByIds(Iterable<String> ids) async => [];
+  Future<List<Property>> getByIds(Iterable<String> ids) async => [
+    if (ids.contains(current.id)) current,
+  ];
   @override
-  Future<List<Property>> getUpdatesSince(DateTime since) async => updates;
+  Future<List<Property>> getUpdatesSince(DateTime since) async => [];
 }
 
 void main() {
@@ -96,15 +100,15 @@ void main() {
     expect(notifier.messages.length, 1);
   });
 
-  test('persisted last check lets a fresh checker report watchlist '
-      'changes', () async {
+  test('a fresh checker announces each watchlist change once', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final watchlist = WatchlistRepository(db);
     final properties = _Repository();
     final notifier = _Notifier();
     await watchlist.save(properties.original);
-    DateTime? stored;
+    Map<String, String>? stored;
+    // A new checker per run, like each background task in its own isolate.
     AlertChecker checker() => AlertChecker(
       searches: SavedSearchRepository(db),
       watchlist: watchlist,
@@ -113,24 +117,36 @@ void main() {
       searchAlertsEnabled: () => false,
       watchlistAlertsEnabled: () => true,
       onDataChanged: () {},
-      loadLastWatchCheck: () async => stored,
-      saveLastWatchCheck: (t) async => stored = t,
+      loadNotifiedChanges: () async => stored,
+      saveNotifiedChanges: (changes) async => stored = changes,
     );
 
-    // First ever run (e.g. in the app) only records the time.
+    // First ever run only records the baseline.
     await checker().run();
-    expect(stored, isNotNull);
+    expect(stored, isEmpty);
 
-    // A later run in a new isolate (background task) sees the change.
-    properties.updates = [
-      properties.original.copyWith(
-        estimatedValue: properties.original.estimatedValue + 50000,
-        openingBid: null,
-        listPrice: null,
-      ),
-    ];
-    final result = await checker().run();
-    expect(result.watchlistChanges, 1);
+    // The data changes (no lastUpdated bump: a CSV reloaded from scratch).
+    properties.current = properties.original.copyWith(
+      estimatedValue: properties.original.estimatedValue + 50000,
+      openingBid: null,
+      listPrice: null,
+    );
+    expect((await checker().run()).watchlistChanges, 1);
     expect(notifier.messages, ['Watchlist property changed']);
+
+    // Unchanged since: no repeat on the next run.
+    expect((await checker().run()).watchlistChanges, 0);
+
+    // A further change is announced again.
+    properties.current = properties.current.copyWith(
+      estimatedValue: properties.current.estimatedValue + 10000,
+    );
+    expect((await checker().run()).watchlistChanges, 1);
+    expect(notifier.messages.length, 2);
+
+    // Once the user opens it, the change is no longer pending.
+    await watchlist.acknowledge(properties.current);
+    await checker().run();
+    expect(stored, isEmpty);
   });
 }

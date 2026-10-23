@@ -9,8 +9,12 @@ import 'property_repository.dart';
 ///
 /// With [reloadEvery], the dataset is fetched again once it is that old, so
 /// a remote file that changes shows up in searches and alerts. A failed
-/// reload keeps serving the last good data and retries on the next query.
+/// reload keeps serving the last good data and retries after [retryDelay].
 abstract class InMemoryPropertyRepository implements PropertyRepository {
+  /// Wait after a failed reload, so an unreachable host doesn't make every
+  /// query wait out a network timeout.
+  static const retryDelay = Duration(minutes: 1);
+
   InMemoryPropertyRepository({
     this.latency = Duration.zero,
     this.reloadEvery,
@@ -29,16 +33,19 @@ abstract class InMemoryPropertyRepository implements PropertyRepository {
 
   Future<void>? _loading;
   DateTime? _loadedAt;
+  DateTime? _retryAt;
 
   /// Fetches the full dataset. [byId] still holds the previous one, if any.
   Future<Iterable<Property>> fetchAll();
 
   Future<void> ensureLoaded() {
     final loadedAt = _loadedAt;
+    final retryAt = _retryAt;
+    final now = clock();
     if (reloadEvery != null &&
         loadedAt != null &&
-        clock().difference(loadedAt) >= reloadEvery!) {
-      _loadedAt = null;
+        now.difference(loadedAt) >= reloadEvery! &&
+        (retryAt == null || !now.isBefore(retryAt))) {
       _loading = null;
     }
     return _loading ??= _load();
@@ -51,9 +58,15 @@ abstract class InMemoryPropertyRepository implements PropertyRepository {
         ..clear()
         ..addEntries(fresh.map((p) => MapEntry(p.id, p)));
       _loadedAt = clock();
+      _retryAt = null;
     } catch (_) {
-      _loading = null;
-      if (byId.isEmpty) rethrow;
+      if (byId.isEmpty) {
+        _loading = null;
+        rethrow;
+      }
+      // Keep serving the last good data (this completed load stays cached)
+      // and only try the network again after a pause.
+      _retryAt = clock().add(retryDelay);
     }
   }
 

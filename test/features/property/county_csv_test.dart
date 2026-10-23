@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foretrackp1/core/errors.dart';
 import 'package:foretrackp1/features/property/data/county_csv.dart';
 import 'package:foretrackp1/features/property/data/csv_property_repository.dart';
+import 'package:foretrackp1/features/property/data/in_memory_property_repository.dart';
 import 'package:foretrackp1/features/property/domain/property_stage.dart';
 
 final _now = DateTime.utc(2026, 10, 20, 12);
@@ -138,5 +140,70 @@ void main() {
       now = now.add(const Duration(minutes: 2));
       expect(await repo.getById('a'), isNotNull);
     });
+
+    test('waits before retrying a failed reload', () async {
+      var now = _now;
+      var fail = false;
+      var fetches = 0;
+      final repo = CsvPropertyRepository(
+        loadCsv: () async {
+          fetches++;
+          if (fail) throw Exception('network');
+          return 'id,street,city,state,zip,lat,lng,value\n'
+              'a,1 A St,X,LA,70001,30,-91,100000\n';
+        },
+        reloadEvery: const Duration(minutes: 15),
+        clock: () => now,
+      );
+      await repo.getById('a');
+      fail = true;
+      now = now.add(const Duration(minutes: 16));
+      await repo.getById('a');
+      expect(fetches, 2);
+
+      // Host still down: queries use cached data without refetching.
+      await repo.getById('a');
+      await repo.searchByQuery('');
+      expect(fetches, 2);
+
+      fail = false;
+      now = now.add(InMemoryPropertyRepository.retryDelay);
+      await repo.getById('a');
+      expect(fetches, 3);
+    });
+
+    test(
+      'a response with no importable rows keeps the last good data',
+      () async {
+        var now = _now;
+        var body =
+            'id,street,city,state,zip,lat,lng,value\n'
+            'a,1 A St,X,LA,70001,30,-91,100000\n';
+        final repo = CsvPropertyRepository(
+          loadCsv: () async => body,
+          reloadEvery: const Duration(minutes: 1),
+          clock: () => now,
+        );
+        expect(await repo.getById('a'), isNotNull);
+
+        for (final bad in [
+          '<!DOCTYPE html>\n<html><body>Maintenance</body></html>\n',
+          '',
+        ]) {
+          body = bad;
+          now = now.add(const Duration(minutes: 2));
+          expect(await repo.getById('a'), isNotNull, reason: 'body: "$bad"');
+          // Let the retry pause pass before the next bad response.
+          now = now.add(InMemoryPropertyRepository.retryDelay);
+        }
+
+        // A first load that imports nothing reports an error.
+        final html = CsvPropertyRepository(
+          loadCsv: () async => '<html>\n<body>Error</body>\n',
+          clock: () => now,
+        );
+        expect(html.searchByQuery(''), throwsA(isA<AppException>()));
+      },
+    );
   });
 }
