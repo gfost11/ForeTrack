@@ -40,6 +40,7 @@ void main() {
       expect(p.stage, PropertyStage.auction);
       expect(p.openingBid, 95000);
       expect(p.estimatedValue, 180000);
+      expect(p.estimatedEquity, 85000, reason: 'value minus opening bid');
       expect(p.defaultDate, DateTime(2026, 3, 2));
       expect(p.auctionDate, DateTime.parse('2026-11-04'));
       expect(p.statusHistory.single.stage, PropertyStage.preForeclosure);
@@ -52,6 +53,11 @@ void main() {
         '2 A St,X,LA,70001,30,-91,100000,2026-11-01,\n'
         '3 A St,X,LA,70001,30,-91,100000,2026-01-01,2026-01-05\n',
         now: _now,
+      );
+      expect(
+        result.properties.map((p) => p.estimatedEquity),
+        everyElement(isNull),
+        reason: 'no bid or list price to compare with',
       );
       expect(result.properties.map((p) => p.stage), [
         PropertyStage.preForeclosure,

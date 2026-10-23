@@ -128,7 +128,13 @@ abstract final class CountyCsv {
       estimatedValue: value,
       openingBid: openingBid,
       listPrice: listPrice,
-      estimatedEquity: _int(get('estimatedEquity'), 'estimated equity'),
+      // Without an equity column, estimate it from the price a buyer pays.
+      estimatedEquity:
+          _int(get('estimatedEquity'), 'estimated equity') ??
+          switch (listPrice ?? openingBid) {
+            final price? when price != value => value - price,
+            _ => null,
+          },
       beds: _int(get('beds'), 'beds') ?? 0,
       baths: get('baths') == null ? 0 : _double(get('baths')!, 'baths'),
       sqft: _int(get('sqft'), 'sqft'),
