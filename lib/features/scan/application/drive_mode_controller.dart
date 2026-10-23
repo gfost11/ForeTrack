@@ -72,16 +72,22 @@ class DriveModeController extends ChangeNotifier {
     }
   }
 
-  Future<void> processPosition(GeoPoint point) async {
+  Future<void> processPosition(
+    GeoPoint point, {
+    bool force = false,
+    PropertyFilter? filterOverride,
+  }) async {
     if (_disposed) return;
     final now = _clock();
-    if (_lastUpdate != null &&
+    if (!force &&
+        _lastUpdate != null &&
         now.difference(_lastUpdate!) < const Duration(seconds: 5)) {
       return;
     }
     _lastUpdate = now;
     position = point;
-    if (_lastQueryPosition != null &&
+    if (!force &&
+        _lastQueryPosition != null &&
         Geo.distanceMiles(_lastQueryPosition!, point) < 0.06214) {
       notifyListeners();
       return;
@@ -92,7 +98,7 @@ class DriveModeController extends ChangeNotifier {
       final candidates = await repository.searchByRadius(
         point,
         0.5,
-        filter: filter,
+        filter: filterOverride ?? filter,
       );
       if (_disposed || request != _generation) return;
       final nearby = <NearbyProperty>[];

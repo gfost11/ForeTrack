@@ -113,6 +113,11 @@ void main() {
       expect(saved.unseenCount, 1);
       expect(saved.knownIds, ['a', 'b', 'c']);
 
+      await repo.resetBaseline(id, ['hud-reo-1']);
+      saved = (await repo.watchAll().first).single;
+      expect(saved.unseenCount, 0);
+      expect(saved.knownIds, ['hud-reo-1']);
+
       await repo.markSeen(id);
       await repo.setAlertsEnabled(id, false);
       saved = (await repo.watchAll().first).single;

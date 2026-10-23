@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/map_tiles.dart';
 import '../../../core/errors.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_palette.dart';
@@ -21,6 +22,7 @@ import '../../../core/widgets/results_sheet.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../property/domain/property.dart';
+import '../../property/data/property_providers.dart';
 import '../../search/application/active_filter.dart';
 import '../../search/presentation/filter_sheet.dart';
 import '../../search/presentation/save_search_sheet.dart';
@@ -265,7 +267,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final userLoc = ref.watch(lastKnownLocationProvider);
     final selected = scan.selected;
     final origin = userLoc ?? scan.area?.center;
-    final showSampleAction =
+    final showEmptyAction =
         scan.status == ScanStatus.ready && scan.results.isEmpty && !_moved;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -289,13 +291,17 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 ),
                 _ScanThisAreaPill(
                   visible:
-                      showSampleAction ||
+                      showEmptyAction ||
                       (_moved && scan.status != ScanStatus.loading),
-                  label: showSampleAction
-                      ? 'Explore sample properties'
+                  label: showEmptyAction
+                      ? (hudDataMode
+                            ? 'Search HUD properties'
+                            : 'Explore sample properties')
                       : 'Scan this area',
-                  onTap: showSampleAction
-                      ? _exploreSampleArea
+                  onTap: showEmptyAction
+                      ? (hudDataMode
+                            ? () => context.go('/search?focus=1')
+                            : _exploreSampleArea)
                       : _scanVisibleArea,
                 ),
                 _FloatingControls(
@@ -371,6 +377,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   ) {
     final p = context.palette;
     final area = scan.area;
+    final tiles = MapTiles.forTheme(dark: p.isDark);
     return FlutterMap(
       mapController: _map,
       options: MapOptions(
@@ -393,10 +400,13 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       ),
       children: [
         TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.foretrackp1',
-          maxNativeZoom: 19,
-          tileBuilder: p.isDark ? darkModeTileBuilder : null,
+          urlTemplate: tiles.urlTemplate,
+          userAgentPackageName: MapTiles.userAgentPackageName,
+          retinaMode: RetinaMode.isHighDensity(context),
+          maxNativeZoom: tiles.maxNativeZoom,
+          tileBuilder: p.isDark && !tiles.isDarkStyle
+              ? darkModeTileBuilder
+              : null,
         ),
         if (area case RadiusArea(:final center, :final radiusMiles))
           CircleLayer(
@@ -508,7 +518,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                 children: [
                   EmptyState(
                     compact: true,
-                    title: 'No foreclosures here yet',
+                    title: hudDataMode
+                        ? 'No HUD REO listings here'
+                        : 'No foreclosures here yet',
                     message: ref.read(activePropertyFilterProvider).hasCriteria
                         ? 'Nothing matches your filters in this area. Try clearing a filter or widening the radius.'
                         : 'Try widening the radius or scanning a different area.',
@@ -522,8 +534,14 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                         : null,
                   ),
                   TextButton(
-                    onPressed: _exploreSampleArea,
-                    child: const Text('Explore sample area in Baton Rouge'),
+                    onPressed: hudDataMode
+                        ? () => context.go('/search?focus=1')
+                        : _exploreSampleArea,
+                    child: const Text(
+                      hudDataMode
+                          ? 'Search nationwide HUD listings'
+                          : 'Explore sample area in Baton Rouge',
+                    ),
                   ),
                 ],
               ),
@@ -883,15 +901,16 @@ class _Attribution extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final tiles = MapTiles.forTheme(dark: p.isDark);
     return Align(
       alignment: Alignment.centerLeft,
       child: Semantics(
         link: true,
-        label: 'Map data copyright OpenStreetMap contributors',
+        label: 'Map data ${tiles.attribution.replaceAll('©', 'copyright')}',
         excludeSemantics: true,
         child: GestureDetector(
           onTap: () => launchUrl(
-            Uri.parse('https://www.openstreetmap.org/copyright'),
+            Uri.parse(tiles.attributionUrl),
             mode: LaunchMode.externalApplication,
           ),
           child: Container(
@@ -902,7 +921,7 @@ class _Attribution extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              '© OpenStreetMap contributors',
+              tiles.attribution,
               style: Theme.of(context).textTheme.labelSmall!.copyWith(
                 color: p.textSecondary,
                 fontSize: 10,

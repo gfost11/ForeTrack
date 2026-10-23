@@ -15,21 +15,41 @@ class TrackedProperty {
   WatchlistChanges get changes => entry.changesSince(property);
 }
 
+class WatchlistSnapshot {
+  const WatchlistSnapshot(this.items, this.unavailableIds);
+
+  final List<TrackedProperty> items;
+
+  /// Saved ids the data source did not return in the same fetch as [items],
+  /// e.g. after switching between sample and HUD builds.
+  final List<String> unavailableIds;
+}
+
 @riverpod
-Future<List<TrackedProperty>> watchlistItems(Ref ref) async {
+Future<WatchlistSnapshot> watchlistSnapshot(Ref ref) async {
   final entries = await ref.watch(watchlistEntriesProvider.future);
   ref.watch(dataRevisionProvider);
-  if (entries.isEmpty) return const [];
+  if (entries.isEmpty) return const WatchlistSnapshot([], []);
   final properties = await ref
       .watch(propertyRepositoryProvider)
       .getByIds(entries.map((entry) => entry.propertyId));
   final byId = {for (final property in properties) property.id: property};
-  return [
-    for (final entry in entries)
-      if (byId[entry.propertyId] case final property?)
-        TrackedProperty(entry, property),
-  ];
+  return WatchlistSnapshot(
+    [
+      for (final entry in entries)
+        if (byId[entry.propertyId] case final property?)
+          TrackedProperty(entry, property),
+    ],
+    [
+      for (final entry in entries)
+        if (!byId.containsKey(entry.propertyId)) entry.propertyId,
+    ],
+  );
 }
+
+@riverpod
+Future<List<TrackedProperty>> watchlistItems(Ref ref) async =>
+    (await ref.watch(watchlistSnapshotProvider.future)).items;
 
 @riverpod
 Future<int> unseenWatchlistCount(Ref ref) async =>

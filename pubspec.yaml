@@ -30,6 +30,7 @@ dependencies:
   material_ui: ^1.8.0
   cupertino_ui: ^1.1.4
   lucide_icons_flutter: ^4.0.0
+  workmanager: ^0.10.10
 
 dev_dependencies:
   flutter_test:

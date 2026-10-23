@@ -72,7 +72,14 @@ class SavedSearches extends Table {
 @DriftDatabase(tables: [WatchlistEntries, PropertyNotes, SavedSearches])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'foretrack'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'foretrack',
+              // The background alert task opens the database too.
+              native: const DriftNativeOptions(shareAcrossIsolates: true),
+            ),
+      );
 
   @override
   int get schemaVersion => 1;

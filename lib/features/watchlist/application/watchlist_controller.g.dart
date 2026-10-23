@@ -9,6 +9,47 @@ part of 'watchlist_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(watchlistSnapshot)
+final watchlistSnapshotProvider = WatchlistSnapshotProvider._();
+
+final class WatchlistSnapshotProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<WatchlistSnapshot>,
+          WatchlistSnapshot,
+          FutureOr<WatchlistSnapshot>
+        >
+    with
+        $FutureModifier<WatchlistSnapshot>,
+        $FutureProvider<WatchlistSnapshot> {
+  WatchlistSnapshotProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'watchlistSnapshotProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$watchlistSnapshotHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<WatchlistSnapshot> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<WatchlistSnapshot> create(Ref ref) {
+    return watchlistSnapshot(ref);
+  }
+}
+
+String _$watchlistSnapshotHash() => r'ed94027657f07f7740265fb0b29558e735da2a1a';
+
 @ProviderFor(watchlistItems)
 final watchlistItemsProvider = WatchlistItemsProvider._();
 
@@ -48,7 +89,7 @@ final class WatchlistItemsProvider
   }
 }
 
-String _$watchlistItemsHash() => r'5e5d555be9d28da33a0a2d229d1ff757f651cb3e';
+String _$watchlistItemsHash() => r'53c307928eb89102dd8ef4cdf2374c90254d6b9b';
 
 @ProviderFor(unseenWatchlistCount)
 final unseenWatchlistCountProvider = UnseenWatchlistCountProvider._();

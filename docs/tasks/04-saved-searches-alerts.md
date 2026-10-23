@@ -51,8 +51,9 @@ notification when new matching properties appear.
 3. **Mock background refresh:** in MVP, a foreground `Timer.periodic`
    (~2 min) plus a run on app resume (`AppLifecycleListener`). Before each
    check, if the repo implements `SimulatesMarketActivity`, call
-   `simulateActivity()` so there's something to find. Document in code where
-   `workmanager` would replace this for real background execution.
+   `simulateActivity()` so there's something to find. *(Done since: a
+   `workmanager` periodic task in `background_alerts.dart` runs the same
+   check while the app is closed; see README → Background alerts.)*
 4. **Saved searches list:** name, criteria summary (`filter.describe()` labels
    + area radius), "N new" badge (`unseenCount`), alerts bell toggle, swipe to
    delete. Tapping applies it: set `activePropertyFilterProvider`, then either

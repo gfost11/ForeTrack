@@ -52,6 +52,12 @@ abstract class Property with _$Property {
     required double lng,
     required PropertyStage stage,
     required int estimatedValue,
+
+    /// False when the source does not publish a price or valuation.
+    @Default(true) bool priceAvailable,
+    String? sourceName,
+    String? sourceUrl,
+    DateTime? sourceAsOf,
     int? openingBid,
     int? listPrice,
 

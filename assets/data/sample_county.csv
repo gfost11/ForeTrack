@@ -1,0 +1,6 @@
+case_number,parcel_number,property_address,city,state,zip,parish,latitude,longitude,status,filing_date,sale_date,minimum_bid,market_value,bedrooms,bathrooms,living_area,year_built,property_type,plaintiff
+C-900101 Sec. 24,0700101,"1820 Magnolia Bend Dr",Baton Rouge,LA,70808,East Baton Rouge Parish,30.4171,-91.1268,Lis Pendens,2026-08-03,,,"$214,000",3,2,1650,1978,Single Family,Fictional Federal Savings
+C-900102 Sec. 26,0700102,"4415 Cypress Hollow Ave",Baton Rouge,LA,70806,East Baton Rouge Parish,30.4423,-91.1312,Sheriff Sale,2026-03-11,2027-01-13,"$96,500","$171,000",3,1.5,1380,1964,Single Family,Example Mortgage Co.
+C-900103 Sec. 21,0700103,"77 Pelican Crossing, Unit 4",Baton Rouge,LA,70810,East Baton Rouge Parish,30.3735,-91.0921,Sheriff Sale,2026-04-22,2027-02-10,"$118,000","$189,000",2,2,1120,2006,Condo,Sample Bank N.A.
+C-900104 Sec. 23,0700104,"9302 Live Oak Trace",Baton Rouge,LA,70817,East Baton Rouge Parish,30.3896,-91.0174,Notice of Default,2026-09-15,,,"$298,000",4,2.5,2410,1999,Single Family,Placeholder Home Loans LLC
+C-900105 Sec. 25,0700105,"2610 Bayou Court",Baton Rouge,LA,70805,East Baton Rouge Parish,30.4862,-91.1509,Lis Pendens,2026-07-28,,,"$126,000",3,1,1210,1958,Duplex,Fictional Federal Savings

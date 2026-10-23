@@ -87,7 +87,8 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final items = ref.watch(watchlistItemsProvider);
+    final snapshot = ref.watch(watchlistSnapshotProvider);
+    final items = snapshot.whenData((s) => s.items);
     final searches = ref.watch(savedSearchesProvider).value ?? const [];
     final count = ref.watch(watchlistEntriesProvider).value?.length ?? 0;
     return Scaffold(
@@ -149,11 +150,12 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
             Expanded(
               child: _segment == 1
                   ? const SavedSearchesList()
-                  : items.when(
+                  : snapshot.when(
                       loading: () => const SkeletonList(),
                       error: (error, _) => ErrorState(
                         error: error,
-                        onRetry: () => ref.invalidate(watchlistItemsProvider),
+                        onRetry: () =>
+                            ref.invalidate(watchlistSnapshotProvider),
                       ),
                       data: _savedList,
                     ),
@@ -164,13 +166,25 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
     );
   }
 
-  Widget _savedList(List<TrackedProperty> items) {
+  Widget _savedList(WatchlistSnapshot snapshot) {
+    // Both lists come from one fetch, so a just-saved property can't be
+    // reported as unavailable while its details are still loading.
+    final items = snapshot.items;
+    final unavailableIds = snapshot.unavailableIds;
     if (items.isEmpty) {
-      return EmptyState(
-        title: 'No saved properties yet',
-        message: 'Save properties while browsing the map or search results.',
-        actionLabel: 'Open the map',
-        onAction: () => context.go(Routes.scan),
+      return Column(
+        children: [
+          if (unavailableIds.isNotEmpty) _unavailableNotice(unavailableIds),
+          Expanded(
+            child: EmptyState(
+              title: 'No available saved properties',
+              message:
+                  'Save properties while browsing the map or search results.',
+              actionLabel: 'Open the map',
+              onAction: () => context.go(Routes.scan),
+            ),
+          ),
+        ],
       );
     }
     final allTags = {for (final item in items) ...item.entry.tags}.toList()
@@ -182,6 +196,7 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
     final notes = ref.watch(latestWatchlistNotesProvider).value ?? const {};
     return Column(
       children: [
+        if (unavailableIds.isNotEmpty) _unavailableNotice(unavailableIds),
         if (allTags.isNotEmpty)
           SizedBox(
             height: 54,
@@ -238,6 +253,27 @@ class _WatchlistScreenState extends ConsumerState<WatchlistScreen> {
       ],
     );
   }
+
+  Widget _unavailableNotice(List<String> ids) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
+    child: ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(
+        '${ids.length} saved ${ids.length == 1 ? 'property is' : 'properties are'} unavailable in this data source',
+      ),
+      subtitle: const Text(
+        'This can happen after switching between sample and HUD builds.',
+      ),
+      trailing: TextButton(
+        onPressed: () async {
+          for (final id in ids) {
+            await ref.read(watchlistRepositoryProvider).remove(id);
+          }
+        },
+        child: const Text('Remove'),
+      ),
+    ),
+  );
 
   Widget _card(TrackedProperty item, String? latestNote) {
     final property = item.property;
