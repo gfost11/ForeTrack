@@ -44,7 +44,7 @@ the current data.
 ```bash
 flutter pub get
 flutter run                 # pick a device (see "Emulators" below)
-flutter test                # 73 tests
+flutter test                # 86 tests
 flutter analyze             # must stay clean
 ```
 
@@ -69,8 +69,9 @@ release. For a smaller class APK, run `flutter build apk --release` and install
 debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
 exercise Android location, haptics, or notifications).
 
-The PR's **Flutter checks** workflow also builds the Android APK, so teammates
-can verify the build on GitHub Actions. Actions artifact storage is currently
+The PR's **Flutter checks** workflow also builds the Android APK and an
+unsigned iOS release build, so teammates can verify both on GitHub Actions
+(the iOS job runs on a macOS runner). Actions artifact storage is currently
 full, so the APK is not attached to the run; build from the PR branch with the
 command above to get an installable copy.
 
