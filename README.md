@@ -63,8 +63,9 @@ For an installable debug APK, run `flutter build apk --debug` and copy
 device connected by USB, `adb install -r build/app/outputs/flutter-apk/app-debug.apk`
 installs it. The APK is a debug build for class testing, not a Play Store
 release. For a smaller class APK, run `flutter build apk --release` and install
-`build/app/outputs/flutter-apk/app-release.apk`; it is currently signed with
-the debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
+`build/app/outputs/flutter-apk/app-release.apk`; without a release key (see
+[Android release signing](#android-release-signing)) it is signed with the
+debug key and is not a Play Store release. Run `flutter build web` for a web build in `build/web` (web cannot
 exercise Android location, haptics, or notifications).
 
 The PR's **Flutter checks** workflow also builds the Android APK, so teammates
@@ -89,6 +90,31 @@ and then rerun `flutter pub get`. Use a normal `flutter run` or
 `flutter build apk --debug` for the first Android build so Flutter generates
 the Android plugin registrant. Re-enable Windows builds later with
 `flutter config --enable-windows-desktop`.
+
+### Android release signing
+
+The app ID is `com.gfost11.foretrack` on Android and iOS. Release builds are
+signed with an upload key when `android/key.properties` exists; otherwise they
+fall back to the debug key so CI and demos still build. Both the properties
+file and keystores are git-ignored. Never commit them, and back the keystore
+up: Play Store updates must be signed with the same key.
+
+```bash
+keytool -genkey -v -keystore ~/foretrack-upload.jks -keyalg RSA \
+  -keysize 2048 -validity 10000 -alias upload
+```
+
+Create `android/key.properties`:
+
+```properties
+storePassword=...
+keyPassword=...
+keyAlias=upload
+storeFile=/absolute/path/to/foretrack-upload.jks
+```
+
+Then `flutter build appbundle --release --dart-define=MAPTILER_KEY=...` gives
+the `.aab` to upload to Google Play.
 
 ### Code generation
 
