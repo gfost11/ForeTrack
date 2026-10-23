@@ -22,13 +22,14 @@ a new one.**
 | Property Detail + deal calculator | ✅ Implemented | Workstream A | [01](docs/tasks/01-property-detail.md) |
 | Search & Filters screen | ✅ Implemented | Workstream B | [02](docs/tasks/02-search.md) |
 | Watchlist | ✅ Implemented | Workstream B | [03](docs/tasks/03-watchlist.md) |
-| Saved Searches & Alerts | ✅ Foreground MVP | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
+| Saved Searches & Alerts | ✅ Implemented | Workstream C | [04](docs/tasks/04-saved-searches-alerts.md) |
 | Drive Mode | ✅ Implemented | Workstream A | [05](docs/tasks/05-drive-mode.md) |
 | Onboarding & Settings | ✅ Implemented | Workstream C | [06](docs/tasks/06-onboarding-settings.md) |
 
-Alerts are checked while the app is open (every two minutes and on resume).
-Background delivery while the app is closed requires a platform scheduler and
-a production data source. GPS, haptics, and notification presentation need a
+Alerts are checked while the app is open (every two minutes and on resume)
+and, on Android and iOS, by a background task while it is closed (see
+[Background alerts](#background-alerts)). New matches need a data source that
+changes, such as a hosted county CSV. GPS, haptics, and notification presentation need a
 device or emulator for final platform verification.
 With the sample data source, Settings → **Run alert check now** injects a
 synthetic change for a repeatable notification demo; timed checks only read
@@ -81,8 +82,8 @@ search, and open **Drive Mode**. Grant location when Android asks;
 **Simulate a drive** works without a real trip. To demonstrate a guaranteed
 new-match notification, save an unfiltered Search with alerts on, allow
 notifications, then tap **Settings → Run alert check now**. The properties
-are synthetic sample data. Alerts are checked while the app is open; they do
-not arrive while the app is closed.
+are synthetic sample data, which only change when you tap **Run alert check
+now**, so closed-app alerts have nothing new to report with them.
 
 On Windows, if Flutter requests Developer Mode for desktop plugin symlinks
 while you only need Android, run `flutter config --no-enable-windows-desktop`
@@ -115,6 +116,24 @@ storeFile=/absolute/path/to/foretrack-upload.jks
 
 Then `flutter build appbundle --release --dart-define=MAPTILER_KEY=...` gives
 the `.aab` to upload to Google Play.
+
+### Background alerts
+
+`lib/features/search/application/background_alerts.dart` registers a periodic
+[`workmanager`](https://pub.dev/packages/workmanager) task at startup that runs
+the same `AlertChecker` as the app, then exits.
+
+- **Android:** about every 30 minutes on a network connection. The OS may
+  batch or delay it, especially in battery saver or Doze.
+- **iOS:** a `BGAppRefreshTask` (`com.gfost11.foretrack.alertCheck`, listed in
+  `Info.plist`). iOS decides when it runs based on how often the app is used,
+  and never after the user force-quits the app. To trigger it in the
+  simulator, pause the app in Xcode and run
+  `e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@"com.gfost11.foretrack.alertCheck"]`.
+
+The background task and the app share the database (drift
+`shareAcrossIsolates`) and the last watchlist check time (shared preferences),
+so a change is reported once whichever side sees it first.
 
 ### Code generation
 
@@ -305,8 +324,9 @@ Everything above the repository is provider-agnostic. To switch:
        );
    ```
    Pass secrets with `--dart-define`; never commit keys.
-3. **Real alerts** need `getUpdatesSince` backed by the provider plus a real
-   background scheduler (e.g. `workmanager`); see task 04.
+3. **Real alerts** need `getUpdatesSince` backed by the provider; the
+   background task already calls it (see
+   [Background alerts](#background-alerts)).
 4. Run `flutter test`. The repository tests document the expected behavior.
 
 ---

@@ -33,6 +33,7 @@ class _Repository implements PropertyRepository, SimulatesMarketActivity {
   final original = buildProperty(id: 'original');
   final fresh = buildProperty(id: 'fresh');
   bool changed = false;
+  List<Property> updates = [];
 
   @override
   Future<List<Property>> simulateActivity() async {
@@ -61,7 +62,7 @@ class _Repository implements PropertyRepository, SimulatesMarketActivity {
   @override
   Future<List<Property>> getByIds(Iterable<String> ids) async => [];
   @override
-  Future<List<Property>> getUpdatesSince(DateTime since) async => [];
+  Future<List<Property>> getUpdatesSince(DateTime since) async => updates;
 }
 
 void main() {
@@ -93,5 +94,43 @@ void main() {
     final second = await checker.run();
     expect(second.newMatches, 0);
     expect(notifier.messages.length, 1);
+  });
+
+  test('persisted last check lets a fresh checker report watchlist '
+      'changes', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final watchlist = WatchlistRepository(db);
+    final properties = _Repository();
+    final notifier = _Notifier();
+    await watchlist.save(properties.original);
+    DateTime? stored;
+    AlertChecker checker() => AlertChecker(
+      searches: SavedSearchRepository(db),
+      watchlist: watchlist,
+      properties: properties,
+      notifications: notifier,
+      searchAlertsEnabled: () => false,
+      watchlistAlertsEnabled: () => true,
+      onDataChanged: () {},
+      loadLastWatchCheck: () async => stored,
+      saveLastWatchCheck: (t) async => stored = t,
+    );
+
+    // First ever run (e.g. in the app) only records the time.
+    await checker().run();
+    expect(stored, isNotNull);
+
+    // A later run in a new isolate (background task) sees the change.
+    properties.updates = [
+      properties.original.copyWith(
+        estimatedValue: properties.original.estimatedValue + 50000,
+        openingBid: null,
+        listPrice: null,
+      ),
+    ];
+    final result = await checker().run();
+    expect(result.watchlistChanges, 1);
+    expect(notifier.messages, ['Watchlist property changed']);
   });
 }

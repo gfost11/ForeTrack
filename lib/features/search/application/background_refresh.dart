@@ -8,8 +8,8 @@ import '../../../core/services/notification_service.dart';
 import '../../settings/application/settings_controller.dart';
 import 'alert_checker.dart';
 
-/// Foreground-only MVP refresh. A production background worker can replace
-/// this host once the app has a real data feed and platform scheduling.
+/// Checks alerts while the app is open. `background_alerts.dart` covers the
+/// time the app is closed.
 class BackgroundRefresh extends ConsumerStatefulWidget {
   const BackgroundRefresh({super.key, required this.child});
   final Widget child;

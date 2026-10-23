@@ -26,6 +26,8 @@ class AlertChecker {
     required this.searchAlertsEnabled,
     required this.watchlistAlertsEnabled,
     required this.onDataChanged,
+    this.loadLastWatchCheck,
+    this.saveLastWatchCheck,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -36,6 +38,12 @@ class AlertChecker {
   final bool Function() searchAlertsEnabled;
   final bool Function() watchlistAlertsEnabled;
   final void Function() onDataChanged;
+
+  /// Persist the last watchlist check so the background task and the app
+  /// share it; without these it is kept in memory for this run only.
+  final Future<DateTime?> Function()? loadLastWatchCheck;
+  final Future<void> Function(DateTime)? saveLastWatchCheck;
+
   final DateTime Function() _clock;
   DateTime? _lastWatchCheck;
 
@@ -44,6 +52,9 @@ class AlertChecker {
       await (properties as SimulatesMarketActivity).simulateActivity();
     }
     final now = _clock();
+    if (loadLastWatchCheck case final load?) {
+      _lastWatchCheck = await load();
+    }
     var newCount = 0;
     var watchCount = 0;
     if (searchAlertsEnabled()) {
@@ -96,6 +107,7 @@ class AlertChecker {
       }
     }
     _lastWatchCheck = now;
+    await saveLastWatchCheck?.call(now);
     onDataChanged();
     return AlertCheckResult(newCount, watchCount);
   }
@@ -110,4 +122,16 @@ AlertChecker alertChecker(Ref ref) => AlertChecker(
   searchAlertsEnabled: () => ref.read(settingsProvider).savedSearchAlerts,
   watchlistAlertsEnabled: () => ref.read(settingsProvider).watchlistAlerts,
   onDataChanged: () => ref.read(dataRevisionProvider.notifier).bump(),
+  loadLastWatchCheck: () async {
+    final prefs = ref.read(sharedPreferencesProvider);
+    // The background task may have run in another isolate since.
+    await prefs.reload();
+    final ms = prefs.getInt(_kLastWatchCheck);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  },
+  saveLastWatchCheck: (t) => ref
+      .read(sharedPreferencesProvider)
+      .setInt(_kLastWatchCheck, t.millisecondsSinceEpoch),
 );
+
+const _kLastWatchCheck = 'alerts.lastWatchCheck';

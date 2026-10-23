@@ -48,4 +48,4 @@ final class AlertCheckerProvider
   }
 }
 
-String _$alertCheckerHash() => r'654b808db50ddb4f0aafb675ce5f8860719bc214';
+String _$alertCheckerHash() => r'9a1eb9ce866c5021f681be21f98acb8b1db42a24';
