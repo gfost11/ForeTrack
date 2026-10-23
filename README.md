@@ -150,10 +150,21 @@ blank while the log shows `CERTIFICATE_VERIFY_FAILED` for tiles.
 - Android apps don't trust user-installed CAs, so map tiles on the emulator
   need the antivirus setting changed. Real phones are unaffected.
 
-> Before release, move off the public OpenStreetMap tile servers. Their
-> [usage policy](https://operations.osmfoundation.org/policies/tiles) doesn't
-> allow app traffic at scale. Use a hosted tile provider (MapTiler, Stadia,
-> Thunderforest...) by changing `urlTemplate` in `scan_screen.dart`.
+### Map tiles
+
+The Scan map uses [MapTiler](https://www.maptiler.com/) tiles (light and dark
+styles). Create a free MapTiler key and pass it at build time; never commit it:
+
+```bash
+flutter run --dart-define=MAPTILER_KEY=your_key
+flutter build apk --release --dart-define=MAPTILER_KEY=your_key
+```
+
+Without a key the app falls back to the public OpenStreetMap servers. That's
+fine for development, but their
+[usage policy](https://operations.osmfoundation.org/policies/tiles) doesn't
+allow app traffic at scale, so release builds should always pass a key. The
+tile source lives in `lib/core/config/map_tiles.dart`.
 
 **iOS (macOS only):** install Xcode, run `open -a Simulator`, then
 `flutter run`. Fake location via *Features → Location* (try *City Run* for
